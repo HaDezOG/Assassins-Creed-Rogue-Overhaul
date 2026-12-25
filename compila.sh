@@ -1,6 +1,7 @@
 #!/bin/sh
 # Builds the small plugins from their source. Same compiler, same bytes: the files have no date inside, so anybody can check them.
 # Compiler of the published files: x86_64-w64-mingw32-gcc 13-win32 (Ubuntu 24.04, package gcc-mingw-w64-x86-64). The debug menu has its own trucos/haz.sh
+# The copyright line still names the old repository: changing it would change the files of 2.11.1. It changes with the next version
 set -e; cd "$(dirname "$0")"; S=${1:-.}; V=2.11.0; N=2,11,0,0
 hace() { # source name description extra
   t=$(mktemp -d); printf '1 VERSIONINFO\nFILEVERSION %s\nPRODUCTVERSION %s\nFILEOS 0x4\nFILETYPE 0x2\nBEGIN\nBLOCK "StringFileInfo"\nBEGIN\nBLOCK "040904b0"\nBEGIN\nVALUE "CompanyName","HaDezOG"\nVALUE "FileDescription","%s"\nVALUE "FileVersion","%s"\nVALUE "ProductName","Rogue Overhaul"\nVALUE "LegalCopyright","MIT - github.com/RFC12/Latinizalo"\nVALUE "OriginalFilename","%s"\nEND\nEND\nBLOCK "VarFileInfo"\nBEGIN\nVALUE "Translation",0x409,1200\nEND\nEND\n' $N $N "$3" $V "$(basename "$2")" > $t/v.rc
