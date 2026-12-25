@@ -42,6 +42,6 @@ ab986da0f50eb13f81ef46947a8326cef161a46ff013a329f2cc1005b48ecb3a  AC-Rogue-Cheat
 
 **4. The files of 2.11.0 and 2.11.1.** On VirusTotal, 25 December 2026, no engine flags the [Menu background](https://www.virustotal.com/gui/file/b0775785cd6b35f14ddaa263bea7aeba61e74b4c590483d9af93ade074587947), and only Microsoft flags the [Red blades](https://www.virustotal.com/gui/file/47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826), with the same guess.
 
-![VirusTotal: only Microsoft flags the two files](docs/antivirus-virustotal.jpg)
+![VirusTotal: only Microsoft flags the red blades](docs/virustotal.jpg)
 
 If you are not comfortable with a file, don't run it: every part works without the others.
