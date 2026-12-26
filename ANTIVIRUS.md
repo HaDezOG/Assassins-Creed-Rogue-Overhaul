@@ -1,3 +1,5 @@
+[English](#trojanwin32wacatacbml-what-it-is-and-how-to-check-the-files) | [Español](#español) | [Rogue Overhaul](README.md)
+
 # "Trojan:Win32/Wacatac.B!ml": what it is and how to check the files
 
 Windows Defender can flag some plugins of Rogue Overhaul, most often `AC-Rogue-Red-Blades.asi` and `AC-Rogue-Menu-Background.asi`. The `!ml` at the end means that no known virus was matched: it is the guess of an automatic model. These files look unusual to it because they are small, not signed, new, and they do what every mod of this kind does: load inside the game and change what it draws.
@@ -44,4 +46,20 @@ ab986da0f50eb13f81ef46947a8326cef161a46ff013a329f2cc1005b48ecb3a  AC-Rogue-Cheat
 
 ![VirusTotal: only Microsoft flags the red blades](docs/virustotal.jpg)
 
+The files were sent to Microsoft for review on 25 December 2026, as a wrong detection.
+
 If you are not comfortable with a file, don't run it: every part works without the others.
+
+---
+
+## Español
+
+Windows Defender puede marcar algunos complementos de Rogue Overhaul, sobre todo `AC-Rogue-Red-Blades.asi` y `AC-Rogue-Menu-Background.asi`. El `!ml` del final significa que no coinciden con ningún virus conocido: es la suposición de un modelo automático. Le parecen raros porque son pequeños, nuevos, no están firmados y se cargan dentro de un juego, como todos los mods de este tipo.
+
+**No** se conectan a internet, no ejecutan comandos, no arrancan con Windows y no tocan nada fuera del juego. No hace falta que te fíes de mi palabra:
+
+1. **Lee el código.** La tabla de arriba dice qué carpeta corresponde a cada archivo.
+2. **Compílalo y compara.** `sh compila.sh /tmp/prueba` da los mismos archivos, byte a byte. Los SHA-256 están arriba.
+3. **Míralo en VirusTotal.** El 25 de diciembre de 2026, el [mapa y menús](https://www.virustotal.com/gui/file/b0775785cd6b35f14ddaa263bea7aeba61e74b4c590483d9af93ade074587947) de la 2.11.1 no lo marcaba ningún antivirus, y las [espadas rojas](https://www.virustotal.com/gui/file/47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826) solo Microsoft. Los archivos están enviados a Microsoft para que los revise.
+
+Si no te quedas tranquilo con un archivo, no lo uses: las demás partes funcionan sin él.
