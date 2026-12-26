@@ -241,7 +241,10 @@ All the settings: [docs/settings.md](docs/settings.md).
 2. Open `INSTALL.bat` > **1**, or copy `dinput8.dll` and the whole `plugins` folder next to `ACC.exe`. Replace every file: do not mix versions. If Windows asks for permission to copy to that folder, accept.
 3. Use the `dinput8.dll` of this download. One from another site may be for 32-bit games, and then nothing loads.
 4. You don't need ReShade. If you already use it, you can keep it.
-5. If a file disappears from `plugins`, look in Windows Security > Protection history. Don't turn your antivirus off: [check the file](ANTIVIRUS.md) first, or play without that part, the others work the same.
+5. If a file disappears from `plugins`, Windows Defender may have removed it. Don't turn your antivirus off:
+   - [Check the file](ANTIVIRUS.md) first. If you don't trust it, play without that part, the others work the same.
+   - If you trust it, restore only that file: Windows Security > Protection history > the file > Actions.
+   - If it is removed again, you can exclude the game folder: Windows Security > Virus & threat protection > Manage settings > Add or remove exclusions > Add an exclusion > Folder. Windows stops scanning everything in that folder, so do it only with files from this page or from our Nexus page, choose only the game folder, and take the exclusion off if you remove the mod.
 6. Play once and open `plugins\AC-Rogue-Menu-Background.log`. It has to say `Rogue Overhaul 2.11.2` and `map: nautical chart ON`.
 
 Tested on Windows 11.
@@ -493,7 +496,10 @@ Todos los ajustes: [docs/ajustes.md](docs/ajustes.md).
 2. Abre `INSTALL.bat` > **1**, o copia `dinput8.dll` y la carpeta `plugins` entera junto a `ACC.exe`. Reemplaza todos los archivos: no mezcles versiones. Si Windows pide permiso para copiar en esa carpeta, acepta.
 3. Usa el `dinput8.dll` de esta descarga. Uno de otra página puede ser para juegos de 32 bits, y entonces no carga nada.
 4. No necesitas ReShade. Si ya lo usas, puedes dejarlo.
-5. Si desaparece un archivo de `plugins`, mira en Seguridad de Windows > Historial de protección. No apagues el antivirus: [comprueba el archivo](ANTIVIRUS.md#español), o juega sin esa parte, que las demás funcionan igual.
+5. Si desaparece un archivo de `plugins`, puede que lo haya quitado Windows Defender. No apagues el antivirus:
+   - [Comprueba el archivo](ANTIVIRUS.md#español) primero. Si no te fías, juega sin esa parte, que las demás funcionan igual.
+   - Si te fías, restaura solo ese archivo: Seguridad de Windows > Historial de protección > el archivo > Acciones.
+   - Si lo vuelve a quitar, puedes excluir la carpeta del juego: Seguridad de Windows > Protección contra virus y amenazas > Administrar la configuración > Agregar o quitar exclusiones > Agregar una exclusión > Carpeta. Windows deja de analizar todo lo que haya en esa carpeta, así que hazlo solo con archivos de esta página o de la nuestra en Nexus, elige solo la carpeta del juego y quita la exclusión si quitas el mod.
 6. Juega una vez y abre `plugins\AC-Rogue-Menu-Background.log`. Tiene que decir `Rogue Overhaul 2.11.2` y `map: nautical chart ON`.
 
 Probado en Windows 11.
