@@ -19,7 +19,17 @@
 
 A free single-player mod for Assassin's Creed Rogue on PC. It does not change `ACC.exe`, it does not include files of the game, and every part can be taken off again.
 
-<p align="center"><a href="#en-see-it">See it</a> &nbsp;·&nbsp; <a href="#en-made">How it was made</a> &nbsp;·&nbsp; <a href="#en-care">What was taken into account</a> &nbsp;·&nbsp; <a href="#en-tested">How it was tested</a> &nbsp;·&nbsp; <a href="#en-install">Install</a></p>
+<p align="center"><a href="#en-born">How it was born</a> &nbsp;·&nbsp; <a href="#en-see-it">See it</a> &nbsp;·&nbsp; <a href="#en-made">How it was made</a> &nbsp;·&nbsp; <a href="#en-care">What was taken into account</a> &nbsp;·&nbsp; <a href="#en-tested">How it was tested</a> &nbsp;·&nbsp; <a href="#en-trust">Why trust it</a> &nbsp;·&nbsp; <a href="#en-install">Install</a></p>
+
+<a name="en-born"></a>
+
+### How it was born
+
+Rogue is a great game that has deserved something at its level for years. This project began with something small: its menus did not fill an ultrawide screen. Fixing that led to the maps, the maps to the HUD, and the HUD to a menu that opens while you play.
+
+The first version came out on 22 December 2026, and since then the people who play it have shaped it. The menu that works on any copy of the game, the mask that really protects from smoke, the weather and the tougher enemies all come from their comments.
+
+**The goal:** give everyone the best experience of Rogue, free, without touching what already makes it great. The story, the characters and the progress stay yours.
 
 <a name="en-see-it"></a>
 
@@ -145,6 +155,16 @@ The blue frames, the bars and more than 100 icons were recoloured one by one. Th
 
 </details>
 
+<a name="en-trust"></a>
+
+### Why trust it
+
+- **All the code is here.** You can read every line, and since 2.11.0 you can build the small plugins and get the same files, byte by byte.
+- **It stays inside the game.** It does not connect to the internet, start with Windows or collect anything about you.
+- **It is free.** No ads, no payments, no accounts.
+- **It tells you what went wrong.** Each plugin writes a log in plain text, and only on your PC.
+- **It says what it does not know.** What has not been tested or could not be done is written on this page.
+
 <a name="en-install"></a>
 
 ### Install
@@ -189,7 +209,17 @@ By hand: copy `dinput8.dll` and the `plugins` folder next to `ACC.exe`.
 
 Un mod gratuito para un jugador de Assassin's Creed Rogue en PC. No modifica `ACC.exe`, no incluye archivos del juego y cada parte se puede quitar.
 
-<p align="center"><a href="#es-see-it">Míralo</a> &nbsp;·&nbsp; <a href="#es-made">Cómo se hizo</a> &nbsp;·&nbsp; <a href="#es-care">Qué se tuvo en cuenta</a> &nbsp;·&nbsp; <a href="#es-tested">Cómo se probó</a> &nbsp;·&nbsp; <a href="#es-install">Instalar</a></p>
+<p align="center"><a href="#es-born">Cómo nació</a> &nbsp;·&nbsp; <a href="#es-see-it">Míralo</a> &nbsp;·&nbsp; <a href="#es-made">Cómo se hizo</a> &nbsp;·&nbsp; <a href="#es-care">Qué se tuvo en cuenta</a> &nbsp;·&nbsp; <a href="#es-tested">Cómo se probó</a> &nbsp;·&nbsp; <a href="#es-trust">Por qué fiarte</a> &nbsp;·&nbsp; <a href="#es-install">Instalar</a></p>
+
+<a name="es-born"></a>
+
+### Cómo nació
+
+Rogue es un gran juego que llevaba años mereciendo algo a su altura. Este proyecto empezó por algo pequeño: sus menús no llenaban una pantalla ancha. Arreglar eso llevó a los mapas, los mapas al HUD y el HUD a un menú que se abre mientras juegas.
+
+La primera versión salió el 22 de diciembre de 2026, y desde entonces le ha dado forma la gente que lo juega. El menú que funciona en cualquier copia, la máscara que de verdad protege del humo, el clima y los enemigos más duros salieron de sus comentarios.
+
+**El objetivo:** que cualquiera disfrute Rogue como se merece, gratis y sin tocar lo que ya lo hace grande. La historia, los personajes y tu progreso siguen siendo tuyos.
 
 <a name="es-see-it"></a>
 
@@ -314,6 +344,16 @@ Los marcos azules, las barras y más de 100 iconos se recolorearon uno por uno. 
 | **1.x** | HUD de carta náutica, menús en rojo y negro, pantalla ancha |
 
 </details>
+
+<a name="es-trust"></a>
+
+### Por qué fiarte
+
+- **Todo el código está aquí.** Puedes leer cada línea y, desde la 2.11.0, compilar los complementos pequeños y obtener los mismos archivos, byte a byte.
+- **No sale del juego.** No se conecta a internet, no arranca con Windows y no recoge nada tuyo.
+- **Es gratis.** Sin anuncios, pagos ni cuentas.
+- **Te dice qué falló.** Cada complemento escribe un registro en texto normal, y solo en tu PC.
+- **Dice lo que no sabe.** Lo que no se ha probado o no se pudo hacer está escrito en esta página.
 
 <a name="es-install"></a>
 
