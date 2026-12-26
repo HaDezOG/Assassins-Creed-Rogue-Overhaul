@@ -235,7 +235,16 @@ All the settings: [docs/settings.md](docs/settings.md).
 - **The antivirus warns, or Nexus doesn't let you download a file.** Some antivirus flag small unsigned plugins with generic names. Since 26 December 2026 Nexus is reviewing the All in one and the Sharp textures files for that reason. [What each file does and how to check it](ANTIVIRUS.md).
 - **Your saves:** the mod does not delete them, and removing it leaves them where they are.
 
-**What to do:** close the game, install 2.11.2 replacing every file, and play. `plugins\AC-Rogue-Menu-Background.log` has to say `Rogue Overhaul 2.11.2` and `map: nautical chart ON`.
+### How to make it work on Windows
+
+1. Close the game and extract the whole zip first. Do not run or copy files from inside the zip window.
+2. Open `INSTALL.bat` > **1**, or copy `dinput8.dll` and the whole `plugins` folder next to `ACC.exe`. Replace every file: do not mix versions. If Windows asks for permission to copy to that folder, accept.
+3. Use the `dinput8.dll` of this download. One from another site may be for 32-bit games, and then nothing loads.
+4. You don't need ReShade. If you already use it, you can keep it.
+5. If a file disappears from `plugins`, look in Windows Security > Protection history. Don't turn your antivirus off: [check the file](ANTIVIRUS.md) first, or play without that part, the others work the same.
+6. Play once and open `plugins\AC-Rogue-Menu-Background.log`. It has to say `Rogue Overhaul 2.11.2` and `map: nautical chart ON`.
+
+Tested on Windows 11.
 
 ### If something fails
 
@@ -478,7 +487,16 @@ Todos los ajustes: [docs/ajustes.md](docs/ajustes.md).
 - **El antivirus avisa, o Nexus no deja descargar un archivo.** Algunos antivirus marcan con nombres genéricos los complementos pequeños y sin firmar. Por eso, desde el 26 de diciembre de 2026, Nexus está revisando la All in one y la de texturas nítidas. [Qué hace cada archivo y cómo comprobarlo](ANTIVIRUS.md#español).
 - **Tus partidas:** el mod no las borra, y al quitarlo se quedan donde están.
 
-**Qué hacer:** cierra el juego, instala la 2.11.2 reemplazando todos los archivos y juega. `plugins\AC-Rogue-Menu-Background.log` tiene que decir `Rogue Overhaul 2.11.2` y `map: nautical chart ON`.
+### Para que te funcione en Windows
+
+1. Cierra el juego y extrae primero todo el zip. No abras ni copies archivos desde la ventana del zip.
+2. Abre `INSTALL.bat` > **1**, o copia `dinput8.dll` y la carpeta `plugins` entera junto a `ACC.exe`. Reemplaza todos los archivos: no mezcles versiones. Si Windows pide permiso para copiar en esa carpeta, acepta.
+3. Usa el `dinput8.dll` de esta descarga. Uno de otra página puede ser para juegos de 32 bits, y entonces no carga nada.
+4. No necesitas ReShade. Si ya lo usas, puedes dejarlo.
+5. Si desaparece un archivo de `plugins`, mira en Seguridad de Windows > Historial de protección. No apagues el antivirus: [comprueba el archivo](ANTIVIRUS.md#español), o juega sin esa parte, que las demás funcionan igual.
+6. Juega una vez y abre `plugins\AC-Rogue-Menu-Background.log`. Tiene que decir `Rogue Overhaul 2.11.2` y `map: nautical chart ON`.
+
+Probado en Windows 11.
 
 ### Si algo falla
 
