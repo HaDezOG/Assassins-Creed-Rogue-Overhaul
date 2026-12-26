@@ -16,7 +16,7 @@
 
 A free single-player mod for Assassin's Creed Rogue on PC. It does not change `ACC.exe`, it does not include files of the game, and every part can be taken off again.
 
-<p align="center"><a href="#en-born">How it was born</a> &nbsp;·&nbsp; <a href="#en-before">Before and after</a> &nbsp;·&nbsp; <a href="#en-see-it">See it</a> &nbsp;·&nbsp; <a href="#en-made">How it was made</a> &nbsp;·&nbsp; <a href="#en-care">What was taken into account</a> &nbsp;·&nbsp; <a href="#en-tested">How it was tested</a> &nbsp;·&nbsp; <a href="#en-trust">Why trust it</a> &nbsp;·&nbsp; <a href="#en-install">Install</a></p>
+<p align="center"><a href="#en-born">How it was born</a> &nbsp;·&nbsp; <a href="#en-before">Before and after</a> &nbsp;·&nbsp; <a href="#en-see-it">See it</a> &nbsp;·&nbsp; <a href="#en-made">How it was made</a> &nbsp;·&nbsp; <a href="#en-care">What was taken into account</a> &nbsp;·&nbsp; <a href="#en-tested">How it was tested</a> &nbsp;·&nbsp; <a href="#en-trust">Why trust it</a> &nbsp;·&nbsp; <a href="#en-install">Install</a> &nbsp;·&nbsp; <a href="#en-why">Not working?</a></p>
 
 <a name="en-born"></a>
 
@@ -187,7 +187,7 @@ The blue frames, the bars and more than 100 icons were recoloured one by one. Th
 
 ### Why trust it
 
-- **All the code is here.** You can read every line, and since 2.11.0 you can build the small plugins and get the same files, byte by byte.
+- **All the code is here.** You can read every line, and build the plugins yourself. Since 2.11.0 most come out identical, byte by byte; the sharp textures one only differs in its date. [How to check each file](ANTIVIRUS.md).
 - **It stays inside the game.** It does not connect to the internet, start with Windows or collect anything about you.
 - **It is free.** No ads, no payments, no accounts.
 - **It tells you what went wrong.** Each plugin writes a log in plain text, and only on your PC.
@@ -224,6 +224,19 @@ sh compila.sh /tmp/check
 
 All the settings: [docs/settings.md](docs/settings.md).
 
+<a name="en-why"></a>
+
+### Why didn't it work for some people?
+
+**The fault was in the mod, not in your game, your PC or the way you installed it.** It is fixed in 2.11.2.
+
+- **The map, the HUD and the menus did not change.** The mod was made on a PC with ReShade installed, and there everything worked. Without ReShade or a similar overlay, Windows undid those changes while the game was drawing. The debug menu and the outfits did work, so it looked like a bad install. 2.11.2 was tested on a clean game, with nothing else installed.
+- **The game closed while loading.** 2.11.1 fixed two causes, both in the Character option. 2.11.2 fixes a fault that may have been another. Not every reported crash could be repeated here, so if yours still closes, [open an issue](https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/issues) with `AC-Rogue-Cheats.log` and `AC.Rogue.PatchFix.log`.
+- **The antivirus warns, or Nexus doesn't let you download a file.** Some antivirus flag small unsigned plugins with generic names. Since 26 December 2026 Nexus is reviewing the All in one and the Sharp textures files for that reason. [What each file does and how to check it](ANTIVIRUS.md).
+- **Your saves:** the mod does not delete them, and removing it leaves them where they are.
+
+**What to do:** close the game, install 2.11.2 replacing every file, and play. `plugins\AC-Rogue-Menu-Background.log` has to say `Rogue Overhaul 2.11.2` and `map: nautical chart ON`.
+
 ### If something fails
 
 - **Windows Defender, `Wacatac.B!ml`:** it is a false positive. [What it is and how to check every file](ANTIVIRUS.md).
@@ -246,7 +259,7 @@ All the settings: [docs/settings.md](docs/settings.md).
 
 Un mod gratuito para un jugador de Assassin's Creed Rogue en PC. No modifica `ACC.exe`, no incluye archivos del juego y cada parte se puede quitar.
 
-<p align="center"><a href="#es-born">Cómo nació</a> &nbsp;·&nbsp; <a href="#es-before">Antes y después</a> &nbsp;·&nbsp; <a href="#es-see-it">Míralo</a> &nbsp;·&nbsp; <a href="#es-made">Cómo se hizo</a> &nbsp;·&nbsp; <a href="#es-care">Qué se tuvo en cuenta</a> &nbsp;·&nbsp; <a href="#es-tested">Cómo se probó</a> &nbsp;·&nbsp; <a href="#es-trust">Por qué fiarte</a> &nbsp;·&nbsp; <a href="#es-install">Instalar</a></p>
+<p align="center"><a href="#es-born">Cómo nació</a> &nbsp;·&nbsp; <a href="#es-before">Antes y después</a> &nbsp;·&nbsp; <a href="#es-see-it">Míralo</a> &nbsp;·&nbsp; <a href="#es-made">Cómo se hizo</a> &nbsp;·&nbsp; <a href="#es-care">Qué se tuvo en cuenta</a> &nbsp;·&nbsp; <a href="#es-tested">Cómo se probó</a> &nbsp;·&nbsp; <a href="#es-trust">Por qué fiarte</a> &nbsp;·&nbsp; <a href="#es-install">Instalar</a> &nbsp;·&nbsp; <a href="#es-why">¿No te funciona?</a></p>
 
 <a name="es-born"></a>
 
@@ -417,7 +430,7 @@ Los marcos azules, las barras y más de 100 iconos se recolorearon uno por uno. 
 
 ### Por qué fiarte
 
-- **Todo el código está aquí.** Puedes leer cada línea y, desde la 2.11.0, compilar los complementos pequeños y obtener los mismos archivos, byte a byte.
+- **Todo el código está aquí.** Puedes leer cada línea y compilar los complementos tú mismo. Desde la 2.11.0 casi todos salen idénticos, byte a byte; el de texturas nítidas solo cambia en la fecha. [Cómo comprobar cada archivo](ANTIVIRUS.md#español).
 - **No sale del juego.** No se conecta a internet, no arranca con Windows y no recoge nada tuyo.
 - **Es gratis.** Sin anuncios, pagos ni cuentas.
 - **Te dice qué falló.** Cada complemento escribe un registro en texto normal, y solo en tu PC.
@@ -453,6 +466,19 @@ sh compila.sh /tmp/prueba
 ```
 
 Todos los ajustes: [docs/ajustes.md](docs/ajustes.md).
+
+<a name="es-why"></a>
+
+### ¿Por qué a algunos no les funcionaba?
+
+**El fallo era del mod, no de tu juego, de tu PC ni de cómo lo instalaste.** Está arreglado en la 2.11.2.
+
+- **No cambiaban el mapa, el HUD ni los menús.** El mod se hizo en un PC con ReShade instalado, y ahí todo funcionaba. Sin ReShade u otra capa parecida, Windows deshacía esos cambios mientras el juego dibujaba. El menú debug y los trajes sí funcionaban, y por eso parecía una mala instalación. La 2.11.2 se probó en un juego limpio, sin nada más instalado.
+- **El juego se cerraba al cargar.** La 2.11.1 arregló dos causas, las dos de la opción Personaje. La 2.11.2 arregla un fallo que podía ser otra. Aquí no se pudieron repetir todos los cierres, así que, si el tuyo sigue, [abre un issue](https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/issues) con `AC-Rogue-Cheats.log` y `AC.Rogue.PatchFix.log`.
+- **El antivirus avisa, o Nexus no deja descargar un archivo.** Algunos antivirus marcan con nombres genéricos los complementos pequeños y sin firmar. Por eso, desde el 26 de diciembre de 2026, Nexus está revisando la All in one y la de texturas nítidas. [Qué hace cada archivo y cómo comprobarlo](ANTIVIRUS.md#español).
+- **Tus partidas:** el mod no las borra, y al quitarlo se quedan donde están.
+
+**Qué hacer:** cierra el juego, instala la 2.11.2 reemplazando todos los archivos y juega. `plugins\AC-Rogue-Menu-Background.log` tiene que decir `Rogue Overhaul 2.11.2` y `map: nautical chart ON`.
 
 ### Si algo falla
 
