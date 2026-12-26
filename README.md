@@ -45,7 +45,7 @@ The first version came out on 22 December 2026, and since then the people who pl
 
 <p align="center"><img src="docs/ba-menu.jpg" alt="The main menu" width="1000"></p>
 
-Left, the game as it comes. Right, with the mod and the settings it brings; the hood and the neckerchief are switched on in the debug menu.
+Left, the game with only the ultrawide part, so that both fill the same screen. Right, with the mod and the settings it brings; the hood and the neckerchief are switched on in the debug menu.
 
 <a name="en-see-it"></a>
 
@@ -264,7 +264,7 @@ La primera versión salió el 22 de diciembre de 2026, y desde entonces le ha da
 
 <p align="center"><img src="docs/ba-menu.jpg" alt="El menú principal" width="1000"></p>
 
-A la izquierda, el juego tal como viene. A la derecha, con el mod y los ajustes que trae; la capucha y el pañuelo se activan en el menú debug.
+A la izquierda, el juego solo con la parte de pantalla ancha, para que las dos llenen lo mismo. A la derecha, con el mod y los ajustes que trae; la capucha y el pañuelo se activan en el menú debug.
 
 <a name="es-see-it"></a>
 
