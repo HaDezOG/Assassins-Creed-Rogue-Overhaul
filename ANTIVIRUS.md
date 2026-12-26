@@ -26,14 +26,14 @@ sudo apt install gcc-mingw-w64-x86-64 libz-mingw-w64-dev
 sh compila.sh /tmp/check
 ```
 
-It prints the SHA-256 of each file (the debug menu has its own script, `trucos/haz.sh`, and needs an `ACC.exe` to take its landmarks from). They have to be these (2.11.2; the red blades, the outfit and the pointer are the same files as in 2.11.0):
+It prints the SHA-256 of each file (the debug menu has its own script, `trucos/haz.sh`, and needs an `ACC.exe` to take its landmarks from). They have to be these (2.11.3; the map is the one of 2.11.2, and the red blades, the outfit and the pointer are the same files as in 2.11.0):
 
 ```
 47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826  AC-Rogue-Red-Blades.asi
 f34565b85cd126626b76f5b5ad8a6d7d9b997d57d996bc7d616aec5a23ed905c  AC-Rogue-Menu-Background.asi
 acfba77b43b5f366f67aa8d8d775a8e7d0a971602d47590dbfd24c7937dcbd9f  AC-Rogue-Templar-Outfit.asi
 bac634fdea348df1fb1550575321b1a2c8f5f0d6121684a7b5612593171edc1f  AC-Rogue-Menu-Pointer.asi
-6f301e8bf7220dbf782bc7990a0815443b8636ddfd93a66ae9eb642dec291eb8  AC-Rogue-Cheats.asi
+8f6c1a2a690275a901fbf77039b7fed41f387a52766a45f9417df70d0c64ad3c  AC-Rogue-Cheats.asi
 ```
 
 `AC-Rogue-Sharp-Textures.asi` is older and carries the date it was built, so it is not in `compila.sh`. Build it with:

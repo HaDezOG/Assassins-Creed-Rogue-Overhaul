@@ -81,7 +81,7 @@ def porRef(rva,quiere=5):
         if len(ok)>=quiere: break
     return ok
 SALTAR={0x142351000,0x142cff000,0x142d00000,0x144000000}
-fs=[f for f in glob.glob(src+'/*') if f.endswith(('.c','.h')) and os.path.basename(f) in('trucos.c','viaje.h','menu.h','opciones.h','gente.h','busca.h')]
+fs=[f for f in glob.glob(src+'/*') if f.endswith(('.c','.h')) and os.path.basename(f) not in('prueba.c','textos.h','textos_menu.h')]   # every source: one left out keeps addresses of a single build
 rx=re.compile(r'0x14[0-9a-f]{7}(?:ull)?\b'); todo={}
 txts={f:open(f).read() for f in fs if not f.endswith('busca.h')}
 def sinlab(s): # what only the test builds use is not looked for

@@ -171,6 +171,7 @@ The blue frames, the bars and more than 100 icons were recoloured one by one. Th
 
 | Version | What came |
 | --- | --- |
+| **2.11.3** | The debug menu no longer closes the game in versions of it other than the one it was made with |
 | **2.11.2** | The map, the HUD and the menus work again on a clean game |
 | **2.11** | 35 characters, your own key and buttons, parts that come off one by one |
 | **2.10** | Dynamic weather, enemy strength, statistics |
@@ -228,10 +229,10 @@ All the settings: [docs/settings.md](docs/settings.md).
 
 ### Why didn't it work for some people?
 
-**The fault was in the mod, not in your game, your PC or the way you installed it.** It is fixed in 2.11.2.
+**The fault was in the mod, not in your game, your PC or the way you installed it.** It is fixed in 2.11.3.
 
 - **The map, the HUD and the menus did not change.** The mod was made on a PC with ReShade installed, and there everything worked. Without ReShade or a similar overlay, Windows undid those changes while the game was drawing. The debug menu and the outfits did work, so it looked like a bad install. 2.11.2 was tested on a clean game, with nothing else installed.
-- **The game closed while loading.** 2.11.1 fixed two causes, both in the Character option. 2.11.2 fixes a fault that may have been another. Not every reported crash could be repeated here, so if yours still closes, [open an issue](https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/issues) with `AC-Rogue-Cheats.log` and `AC.Rogue.PatchFix.log`.
+- **The game closed when a game loaded.** There is more than one version of `ACC.exe`. The debug menu looks for each thing inside yours, but the weather, the weapons, the characters and the red blades of the menu were left out of that search and used the places of a single version. The weather starts on, so in the other versions it could close the game by itself. Fixed in 2.11.3. If yours still closes, [open an issue](https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/issues) with `AC-Rogue-Cheats.log` and `AC.Rogue.PatchFix.log`.
 - **The antivirus warns, or Nexus doesn't let you download a file.** Some antivirus flag small unsigned plugins with generic names. Since 26 December 2026 Nexus is reviewing the All in one and the Sharp textures files for that reason. [What each file does and how to check it](ANTIVIRUS.md).
 - **Your saves:** the mod does not delete them, and removing it leaves them where they are.
 
@@ -255,6 +256,22 @@ Tested on Windows 11.
 - **Other mods with `.asi` files:** one `dinput8.dll` is enough for all. Use the one of this download.
 - **A menu looks wrong in ultrawide:** `WidescreenMenus=false` in `plugins\AC.Rogue.PatchFix.ini`.
 - **Anything else:** [open an issue](https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/issues) with the `.log` files of `plugins`.
+
+### Made better by the community
+
+This mod gets better because people try it, say what fails and send their logs. In alphabetical order:
+
+- **Agent471965**: asked for a key of your own to open the menu.
+- **ARTABANUSS** and **Chr0m8**: their support in the comments.
+- **BigJubs**: the log that showed why the game closed in other versions of `ACC.exe` (2.11.3).
+- **brianMoser1989**: the logs of the Ubisoft Connect version, the idea of playing as other characters, and telling people about the mod.
+- **CristianZ**: found the conflict with other `.asi` mods and how the outfit was taken off badly.
+- **DerAlteFuchs**: the first log of the Steam version, Shay's hair through the hood, and the antivirus warning.
+- **Igor4Gunner** and **sam12212**: warned about the game closing.
+- **renisdue**: the log that showed why the map did not change (2.11.2).
+- **Tyugf1999**: the idea of the mask that protects from smoke.
+
+And everybody who downloads it, endorses it and comments on [Nexus Mods](https://www.nexusmods.com/assassinscreedrogue/mods/502).
 
 ### Credits
 
@@ -426,6 +443,7 @@ Los marcos azules, las barras y más de 100 iconos se recolorearon uno por uno. 
 
 | Versión | Qué llegó |
 | --- | --- |
+| **2.11.3** | El menú debug ya no cierra el juego en versiones distintas a la que se usó para hacerlo |
 | **2.11.2** | El mapa, el HUD y los menús vuelven a funcionar en un juego limpio |
 | **2.11** | 35 personajes, tu propia tecla y botones, partes que se quitan una por una |
 | **2.10** | Clima dinámico, fuerza de los enemigos, estadísticas |
@@ -483,10 +501,10 @@ Todos los ajustes: [docs/ajustes.md](docs/ajustes.md).
 
 ### ¿Por qué a algunos no les funcionaba?
 
-**El fallo era del mod, no de tu juego, de tu PC ni de cómo lo instalaste.** Está arreglado en la 2.11.2.
+**El fallo era del mod, no de tu juego, de tu PC ni de cómo lo instalaste.** Está arreglado en la 2.11.3.
 
 - **No cambiaban el mapa, el HUD ni los menús.** El mod se hizo en un PC con ReShade instalado, y ahí todo funcionaba. Sin ReShade u otra capa parecida, Windows deshacía esos cambios mientras el juego dibujaba. El menú debug y los trajes sí funcionaban, y por eso parecía una mala instalación. La 2.11.2 se probó en un juego limpio, sin nada más instalado.
-- **El juego se cerraba al cargar.** La 2.11.1 arregló dos causas, las dos de la opción Personaje. La 2.11.2 arregla un fallo que podía ser otra. Aquí no se pudieron repetir todos los cierres, así que, si el tuyo sigue, [abre un issue](https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/issues) con `AC-Rogue-Cheats.log` y `AC.Rogue.PatchFix.log`.
+- **El juego se cerraba al cargar partida.** Hay más de una versión de `ACC.exe`. El menú debug busca cada cosa dentro de la tuya, pero el clima, las armas, los personajes y las espadas rojas del menú se quedaron fuera de esa búsqueda y usaban los sitios de una sola versión. El clima viene encendido, así que en las otras versiones podía cerrar el juego él solo. Arreglado en la 2.11.3. Si el tuyo sigue, [abre un issue](https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/issues) con `AC-Rogue-Cheats.log` y `AC.Rogue.PatchFix.log`.
 - **El antivirus avisa, o Nexus no deja descargar un archivo.** Algunos antivirus marcan con nombres genéricos los complementos pequeños y sin firmar. Por eso, desde el 26 de diciembre de 2026, Nexus está revisando la All in one y la de texturas nítidas. [Qué hace cada archivo y cómo comprobarlo](ANTIVIRUS.md#español).
 - **Tus partidas:** el mod no las borra, y al quitarlo se quedan donde están.
 
@@ -510,6 +528,22 @@ Probado en Windows 11.
 - **Otros mods con archivos `.asi`:** basta un `dinput8.dll` para todos. Usa el de esta descarga.
 - **Un menú se ve mal en pantalla ancha:** `WidescreenMenus=false` en `plugins\AC.Rogue.PatchFix.ini`.
 - **Otra cosa:** [abre un issue](https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/issues) con los archivos `.log` de `plugins`.
+
+### Mejorado por la comunidad
+
+Este mod mejora porque la gente lo prueba, dice qué falla y manda sus registros. En orden alfabético:
+
+- **Agent471965**: pidió una tecla propia para abrir el menú.
+- **ARTABANUSS** y **Chr0m8**: su apoyo en los comentarios.
+- **BigJubs**: el registro que enseñó por qué se cerraba el juego en otras versiones de `ACC.exe` (2.11.3).
+- **brianMoser1989**: los registros de la versión de Ubisoft Connect, la idea de jugar con otros personajes y dar a conocer el mod.
+- **CristianZ**: encontró el conflicto con otros mods `.asi` y que el traje no se quitaba bien.
+- **DerAlteFuchs**: el primer registro de la versión de Steam, el pelo de Shay que atravesaba la capucha y el aviso del antivirus.
+- **Igor4Gunner** y **sam12212**: avisaron de que el juego se cerraba.
+- **renisdue**: el registro que enseñó por qué no cambiaba el mapa (2.11.2).
+- **Tyugf1999**: la idea de la máscara que protege del humo.
+
+Y todos los que lo descargan, lo recomiendan y comentan en [Nexus Mods](https://www.nexusmods.com/assassinscreedrogue/mods/502).
 
 ### Créditos
 
