@@ -25,14 +25,14 @@ sudo apt install gcc-mingw-w64-x86-64 libz-mingw-w64-dev
 sh compila.sh /tmp/check
 ```
 
-It prints the SHA-256 of each file (the debug menu has its own script, `trucos/haz.sh`, and needs an `ACC.exe` to take its landmarks from). They have to be these:
+It prints the SHA-256 of each file (the debug menu has its own script, `trucos/haz.sh`, and needs an `ACC.exe` to take its landmarks from). They have to be these (2.11.2; the red blades, the outfit and the pointer are the same files as in 2.11.0):
 
 ```
 47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826  AC-Rogue-Red-Blades.asi
-b0775785cd6b35f14ddaa263bea7aeba61e74b4c590483d9af93ade074587947  AC-Rogue-Menu-Background.asi
+f34565b85cd126626b76f5b5ad8a6d7d9b997d57d996bc7d616aec5a23ed905c  AC-Rogue-Menu-Background.asi
 acfba77b43b5f366f67aa8d8d775a8e7d0a971602d47590dbfd24c7937dcbd9f  AC-Rogue-Templar-Outfit.asi
 bac634fdea348df1fb1550575321b1a2c8f5f0d6121684a7b5612593171edc1f  AC-Rogue-Menu-Pointer.asi
-ab986da0f50eb13f81ef46947a8326cef161a46ff013a329f2cc1005b48ecb3a  AC-Rogue-Cheats.asi
+6f301e8bf7220dbf782bc7990a0815443b8636ddfd93a66ae9eb642dec291eb8  AC-Rogue-Cheats.asi
 ```
 
 **3. The 2.9.0 and 2.10.0 files.** They carry the date they were built, so they can't come out identical. Built again from [the source of `v2.10.0`](https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/tree/v2.10.0), only 9 bytes change in each: the date (twice) and the checksum that depends on it. All the code is the same.
@@ -42,7 +42,7 @@ ab986da0f50eb13f81ef46947a8326cef161a46ff013a329f2cc1005b48ecb3a  AC-Rogue-Cheat
 | `AC-Rogue-Red-Blades.asi` | `ffea97dc…20fb374` | [1 of 70](https://www.virustotal.com/gui/file/ffea97dcec2466283d76d4944f36a4d567345484938ec165d9d90699720fb374), only Microsoft |
 | `AC-Rogue-Menu-Background.asi` | `c484d688…7f610ee` | [1 of 66](https://www.virustotal.com/gui/file/c484d68895a53e7be71007387aeae75ab32d7bd281d65e72778256eaf7f610ee), only Microsoft |
 
-**4. The files of 2.11.0 and 2.11.1.** On VirusTotal, 25 December 2026, no engine flags the [Menu background](https://www.virustotal.com/gui/file/b0775785cd6b35f14ddaa263bea7aeba61e74b4c590483d9af93ade074587947), and only Microsoft flags the [Red blades](https://www.virustotal.com/gui/file/47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826), with the same guess.
+**4. The files of 2.11.0 and 2.11.1.** On VirusTotal, 25 December 2026, no engine flags the [Menu background](https://www.virustotal.com/gui/file/b0775785cd6b35f14ddaa263bea7aeba61e74b4c590483d9af93ade074587947), and only Microsoft flags the [Red blades](https://www.virustotal.com/gui/file/47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826), with the same guess. In 2.11.2 the Menu background and the debug menu are new builds; Microsoft Defender found nothing in them on 26 December 2026.
 
 ![VirusTotal: only Microsoft flags the red blades](docs/virustotal.jpg)
 
@@ -60,6 +60,6 @@ Windows Defender puede marcar algunos complementos de Rogue Overhaul, sobre todo
 
 1. **Lee el código.** La tabla de arriba dice qué carpeta corresponde a cada archivo.
 2. **Compílalo y compara.** `sh compila.sh /tmp/prueba` da los mismos archivos, byte a byte. Los SHA-256 están arriba.
-3. **Míralo en VirusTotal.** El 25 de diciembre de 2026, el [mapa y menús](https://www.virustotal.com/gui/file/b0775785cd6b35f14ddaa263bea7aeba61e74b4c590483d9af93ade074587947) de la 2.11.1 no lo marcaba ningún antivirus, y las [espadas rojas](https://www.virustotal.com/gui/file/47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826) solo Microsoft. Los archivos están enviados a Microsoft para que los revise.
+3. **Míralo en VirusTotal.** El 25 de diciembre de 2026, el [mapa y menús](https://www.virustotal.com/gui/file/b0775785cd6b35f14ddaa263bea7aeba61e74b4c590483d9af93ade074587947) de la 2.11.1 no lo marcaba ningún antivirus, y las [espadas rojas](https://www.virustotal.com/gui/file/47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826) solo Microsoft. En la 2.11.2 el mapa y el menú de trucos son nuevos: Microsoft Defender no encontró nada en ellos el 26 de diciembre de 2026. Los archivos están enviados a Microsoft para que los revise.
 
 Si no te quedas tranquilo con un archivo, no lo uses: las demás partes funcionan sin él.

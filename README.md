@@ -157,6 +157,7 @@ The blue frames, the bars and more than 100 icons were recoloured one by one. Th
 | | |
 | --- | --- |
 | **Characters** | All 35 photographed front and back. 370 changes in random order, in two sessions, without a crash |
+| **Clean game** | Tested with the downloads as they are, with nothing else in the game folder, and again with ReShade |
 | **Loading** | Loaded and reloaded with four different settings, with and without a character |
 | **Templar outfit** | Put on and taken off: the game file ends up identical, byte by byte |
 | **Removing parts** | Each part taken off on its own, with the rest left in place |
@@ -170,6 +171,7 @@ The blue frames, the bars and more than 100 icons were recoloured one by one. Th
 
 | Version | What came |
 | --- | --- |
+| **2.11.2** | The map, the HUD and the menus work again on a clean game |
 | **2.11** | 35 characters, your own key and buttons, parts that come off one by one |
 | **2.10** | Dynamic weather, enemy strength, statistics |
 | **2.9** | 24 outfits and all the weapons, with pictures. Allies who climb |
@@ -385,6 +387,7 @@ Los marcos azules, las barras y más de 100 iconos se recolorearon uno por uno. 
 | | |
 | --- | --- |
 | **Personajes** | Los 35 fotografiados por delante y por detrás. 370 cambios al azar, en dos sesiones, sin ningún cierre |
+| **Juego limpio** | Probado con las descargas tal cual, sin nada más en la carpeta del juego, y otra vez con ReShade |
 | **Cargar** | Cargas y recargas con cuatro configuraciones, con y sin personaje |
 | **Traje templario** | Puesto y quitado: el archivo del juego queda idéntico, byte a byte |
 | **Quitar partes** | Cada parte quitada por separado, con el resto puesto |
@@ -398,6 +401,7 @@ Los marcos azules, las barras y más de 100 iconos se recolorearon uno por uno. 
 
 | Versión | Qué llegó |
 | --- | --- |
+| **2.11.2** | El mapa, el HUD y los menús vuelven a funcionar en un juego limpio |
 | **2.11** | 35 personajes, tu propia tecla y botones, partes que se quitan una por una |
 | **2.10** | Clima dinámico, fuerza de los enemigos, estadísticas |
 | **2.9** | 24 trajes y todas las armas, con imagen. Aliados que trepan |
