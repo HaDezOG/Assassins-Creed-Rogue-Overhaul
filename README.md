@@ -1,5 +1,7 @@
 <p align="center"><img src="docs/logo.svg" alt="Rogue Overhaul" width="100%"></p>
 
+<p align="center"><img src="docs/hero-2.10.jpg" alt="Shay with his hood and neckerchief" width="100%"></p>
+
 <p align="center">
 <img alt="2.10.0" src="https://img.shields.io/badge/source%20of-2.10.0-5b6b7a?style=for-the-badge&labelColor=0b1219">
 <a href="https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul"><img alt="Current version" src="https://img.shields.io/github/v/release/RFC12/Assassins-Creed-Rogue-Overhaul?style=for-the-badge&labelColor=0b1219&color=9c1f22&label=current%20version"></a>
@@ -19,7 +21,7 @@
 
 A free single-player mod for Assassin's Creed Rogue on PC. It does not change `ACC.exe`, it does not include files of the game, and every part can be taken off again.
 
-<p align="center"><a href="#en-born">How it was born</a> &nbsp;·&nbsp; <a href="#en-see-it">See it</a> &nbsp;·&nbsp; <a href="#en-made">How it was made</a> &nbsp;·&nbsp; <a href="#en-care">What was taken into account</a> &nbsp;·&nbsp; <a href="#en-tested">How it was tested</a> &nbsp;·&nbsp; <a href="#en-trust">Why trust it</a> &nbsp;·&nbsp; <a href="#en-install">Install</a></p>
+<p align="center"><a href="#en-born">How it was born</a> &nbsp;·&nbsp; <a href="#en-before">Before and after</a> &nbsp;·&nbsp; <a href="#en-see-it">See it</a> &nbsp;·&nbsp; <a href="#en-made">How it was made</a> &nbsp;·&nbsp; <a href="#en-care">What was taken into account</a> &nbsp;·&nbsp; <a href="#en-tested">How it was tested</a> &nbsp;·&nbsp; <a href="#en-trust">Why trust it</a> &nbsp;·&nbsp; <a href="#en-install">Install</a></p>
 
 <a name="en-born"></a>
 
@@ -30,6 +32,20 @@ Rogue is a great game that has deserved something at its level for years. This p
 The first version came out on 22 December 2026, and since then the people who play it have shaped it. The menu that works on any copy of the game, the mask that really protects from smoke, the weather and the tougher enemies all come from their comments.
 
 **The goal:** give everyone the best experience of Rogue, free, without touching what already makes it great. The story, the characters and the progress stay yours.
+
+<a name="en-before"></a>
+
+### Before and after
+
+<p align="center"><img src="docs/ba-shay.jpg" alt="Shay and the HUD, before and with the mod" width="1000"></p>
+
+<p align="center"><img src="docs/ba-map.jpg" alt="The map, before and with the mod" width="1000"></p>
+
+<table><tr><td width="50%" valign="top"><img src="docs/ba-title.jpg" alt="The title screen"></td><td width="50%" valign="top"><img src="docs/ba-pause.jpg" alt="The pause menu"></td></tr></table>
+
+<p align="center"><img src="docs/ba-menu.jpg" alt="The main menu" width="1000"></p>
+
+Left, the game as it comes. Right, with the mod and the settings it brings; the hood and the neckerchief are switched on in the debug menu.
 
 <a name="en-see-it"></a>
 
@@ -201,7 +217,7 @@ By hand: copy `dinput8.dll` and the `plugins` folder next to `ACC.exe`.
 
 Un mod gratuito para un jugador de Assassin's Creed Rogue en PC. No modifica `ACC.exe`, no incluye archivos del juego y cada parte se puede quitar.
 
-<p align="center"><a href="#es-born">Cómo nació</a> &nbsp;·&nbsp; <a href="#es-see-it">Míralo</a> &nbsp;·&nbsp; <a href="#es-made">Cómo se hizo</a> &nbsp;·&nbsp; <a href="#es-care">Qué se tuvo en cuenta</a> &nbsp;·&nbsp; <a href="#es-tested">Cómo se probó</a> &nbsp;·&nbsp; <a href="#es-trust">Por qué fiarte</a> &nbsp;·&nbsp; <a href="#es-install">Instalar</a></p>
+<p align="center"><a href="#es-born">Cómo nació</a> &nbsp;·&nbsp; <a href="#es-before">Antes y después</a> &nbsp;·&nbsp; <a href="#es-see-it">Míralo</a> &nbsp;·&nbsp; <a href="#es-made">Cómo se hizo</a> &nbsp;·&nbsp; <a href="#es-care">Qué se tuvo en cuenta</a> &nbsp;·&nbsp; <a href="#es-tested">Cómo se probó</a> &nbsp;·&nbsp; <a href="#es-trust">Por qué fiarte</a> &nbsp;·&nbsp; <a href="#es-install">Instalar</a></p>
 
 <a name="es-born"></a>
 
@@ -212,6 +228,20 @@ Rogue es un gran juego que llevaba años mereciendo algo a su altura. Este proye
 La primera versión salió el 22 de diciembre de 2026, y desde entonces le ha dado forma la gente que lo juega. El menú que funciona en cualquier copia, la máscara que de verdad protege del humo, el clima y los enemigos más duros salieron de sus comentarios.
 
 **El objetivo:** que cualquiera disfrute Rogue como se merece, gratis y sin tocar lo que ya lo hace grande. La historia, los personajes y tu progreso siguen siendo tuyos.
+
+<a name="es-before"></a>
+
+### Antes y después
+
+<p align="center"><img src="docs/ba-shay.jpg" alt="Shay y el HUD, antes y con el mod" width="1000"></p>
+
+<p align="center"><img src="docs/ba-map.jpg" alt="El mapa, antes y con el mod" width="1000"></p>
+
+<table><tr><td width="50%" valign="top"><img src="docs/ba-title.jpg" alt="La pantalla de inicio"></td><td width="50%" valign="top"><img src="docs/ba-pause.jpg" alt="El menú de pausa"></td></tr></table>
+
+<p align="center"><img src="docs/ba-menu.jpg" alt="El menú principal" width="1000"></p>
+
+A la izquierda, el juego tal como viene. A la derecha, con el mod y los ajustes que trae; la capucha y el pañuelo se activan en el menú debug.
 
 <a name="es-see-it"></a>
 
