@@ -16,6 +16,7 @@ What they do **not** do: connect to the internet, run commands, start with Windo
 | `AC-Rogue-Menu-Background.asi` | [`fondo/`](fondo) |
 | `AC-Rogue-Menu-Pointer.asi` | [`puntero.c`](puntero.c) |
 | `AC-Rogue-Templar-Outfit.asi` | [`traje/`](traje) |
+| `AC-Rogue-Sharp-Textures.asi` | [`nitidez.c`](nitidez.c) |
 | `AC-Rogue-Cheats.asi` | [`trucos/`](trucos) |
 
 **2. Build it and compare.** Since 2.11.0 the same source gives the same file, byte by byte. On Ubuntu 24.04:
@@ -34,6 +35,14 @@ acfba77b43b5f366f67aa8d8d775a8e7d0a971602d47590dbfd24c7937dcbd9f  AC-Rogue-Templ
 bac634fdea348df1fb1550575321b1a2c8f5f0d6121684a7b5612593171edc1f  AC-Rogue-Menu-Pointer.asi
 6f301e8bf7220dbf782bc7990a0815443b8636ddfd93a66ae9eb642dec291eb8  AC-Rogue-Cheats.asi
 ```
+
+`AC-Rogue-Sharp-Textures.asi` is older and carries the date it was built, so it is not in `compila.sh`. Build it with:
+
+```
+x86_64-w64-mingw32-gcc -O2 -s -shared -static nitidez.c -o AC-Rogue-Sharp-Textures.asi
+```
+
+Only the date (twice) and the checksum that depends on it change, 8 bytes in all. The published file is `90a927772f5ae39edfd7c0929dd32700fca86d88e7d8cd4888075aa0f1641549`. On 26 December 2026, [5 of 66 engines](https://www.virustotal.com/gui/file/90a927772f5ae39edfd7c0929dd32700fca86d88e7d8cd4888075aa0f1641549) flag it with generic names (ESET, Google, Ikarus and the two of K7), and Nexus holds the two downloads that carry it until it reviews them.
 
 **3. The 2.9.0 and 2.10.0 files.** They carry the date they were built, so they can't come out identical. Built again from [the source of `v2.10.0`](https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/tree/v2.10.0), only 9 bytes change in each: the date (twice) and the checksum that depends on it. All the code is the same.
 
@@ -59,7 +68,7 @@ Windows Defender puede marcar algunos complementos de Rogue Overhaul, sobre todo
 **No** se conectan a internet, no ejecutan comandos, no arrancan con Windows y no tocan nada fuera del juego. No hace falta que te fíes de mi palabra:
 
 1. **Lee el código.** La tabla de arriba dice qué carpeta corresponde a cada archivo.
-2. **Compílalo y compara.** `sh compila.sh /tmp/prueba` da los mismos archivos, byte a byte. Los SHA-256 están arriba.
+2. **Compílalo y compara.** `sh compila.sh /tmp/prueba` da los mismos archivos, byte a byte. Los SHA-256 están arriba. El de texturas nítidas (`nitidez.c`) se compila aparte, con la orden de arriba: solo cambian la fecha y su suma, 8 bytes. El 26 de diciembre de 2026 lo marcan 5 de 66 antivirus con nombres genéricos, y Nexus retiene las dos descargas que lo llevan hasta revisarlas.
 3. **Míralo en VirusTotal.** El 25 de diciembre de 2026, el [mapa y menús](https://www.virustotal.com/gui/file/b0775785cd6b35f14ddaa263bea7aeba61e74b4c590483d9af93ade074587947) de la 2.11.1 no lo marcaba ningún antivirus, y las [espadas rojas](https://www.virustotal.com/gui/file/47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826) solo Microsoft. En la 2.11.2 el mapa y el menú de trucos son nuevos: Microsoft Defender no encontró nada en ellos el 26 de diciembre de 2026. Los archivos están enviados a Microsoft para que los revise.
 
 Si no te quedas tranquilo con un archivo, no lo uses: las demás partes funcionan sin él.
