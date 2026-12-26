@@ -92,21 +92,9 @@ Allies run, climb and fight at your pace, and come back to you after a fight. Ev
 
 ### How it was made
 
-The mod is a set of small plugins in C. `dinput8.dll` loads them when the game starts, and everything happens in memory: when you close the game, nothing is left. Only the Templar outfits write in a game file, and they undo it exactly.
+The mod is a set of small plugins in C. `dinput8.dll` loads them when the game starts, and almost everything happens in memory: when you close the game, only your settings and the logs are left. Only the Templar outfits write in a game file, and they undo it exactly.
 
-```mermaid
-flowchart LR
-  A["ACC.exe<br>never changed"] --> B["dinput8.dll<br>loads the plugins"]
-  B --> C["Debug menu"]
-  B --> D["Map, HUD, menus"]
-  B --> E["Templar outfits"]
-  B --> F["Ultrawide, textures, controller"]
-  C --> G["Looks for each function inside your own game"]
-  G -->|found| H["The option works"]
-  G -->|not found| I["Only that option stays off"]
-  D --> J["Repaints what the game draws"]
-  E --> K["Draws on the cloth you already have"]
-```
+<p align="center"><img src="docs/how-en.svg" alt="How the parts work" width="1000"></p>
 
 #### A menu for every copy of the game
 
@@ -148,10 +136,10 @@ The blue frames, the bars and more than 100 icons were recoloured one by one. Th
 
 | | |
 | --- | --- |
-| **Characters** | All 35 photographed front and back. 370 changes in a row, in random order, without a crash |
+| **Characters** | All 35 photographed front and back. 370 changes in random order, in two sessions, without a crash |
 | **Loading** | Loaded and reloaded with four different settings, with and without a character |
 | **Templar outfit** | Put on and taken off: the game file ends up identical, byte by byte |
-| **Removing parts** | Each part taken off on its own, with the rest still working |
+| **Removing parts** | Each part taken off on its own, with the rest left in place |
 | **Antivirus** | Scanned with Windows Defender and looked up on [VirusTotal](ANTIVIRUS.md) |
 
 **Tested on** Windows 11 at 2560x1080, with an RTX 5060 Ti and a DualSense. Other resolutions and cards have not been tried here: if something looks wrong on yours, open an issue.
@@ -314,21 +302,9 @@ Los aliados corren, trepan y pelean a tu ritmo, y vuelven contigo después. Cada
 
 ### Cómo se hizo
 
-El mod es un conjunto de complementos pequeños en C. `dinput8.dll` los carga al abrir el juego y todo ocurre en memoria: al cerrarlo no queda nada. Solo los trajes templarios escriben en un archivo del juego, y lo deshacen exactamente.
+El mod es un conjunto de complementos pequeños en C. `dinput8.dll` los carga al abrir el juego y casi todo ocurre en memoria: al cerrarlo solo quedan tus ajustes y los registros. Solo los trajes templarios escriben en un archivo del juego, y lo deshacen exactamente.
 
-```mermaid
-flowchart LR
-  A["ACC.exe<br>nunca se modifica"] --> B["dinput8.dll<br>carga los complementos"]
-  B --> C["Menú debug"]
-  B --> D["Mapa, HUD, menús"]
-  B --> E["Trajes templarios"]
-  B --> F["Pantalla ancha, texturas, mando"]
-  C --> G["Busca cada función dentro de tu propio juego"]
-  G -->|la encuentra| H["La opción funciona"]
-  G -->|no está| I["Solo esa opción queda apagada"]
-  D --> J["Repinta lo que dibuja el juego"]
-  E --> K["Dibuja sobre la tela que ya tienes"]
-```
+<p align="center"><img src="docs/how-es.svg" alt="Cómo funcionan las partes" width="1000"></p>
 
 #### Un menú para cualquier copia del juego
 
@@ -370,7 +346,7 @@ Los marcos azules, las barras y más de 100 iconos se recolorearon uno por uno. 
 
 | | |
 | --- | --- |
-| **Personajes** | Los 35 fotografiados por delante y por detrás. 370 cambios al azar sin ningún cierre |
+| **Personajes** | Los 35 fotografiados por delante y por detrás. 370 cambios al azar, en dos sesiones, sin ningún cierre |
 | **Cargar** | Cargas y recargas con cuatro configuraciones, con y sin personaje |
 | **Traje templario** | Puesto y quitado: el archivo del juego queda idéntico, byte a byte |
 | **Quitar partes** | Cada parte quitada por separado, con el resto puesto |
