@@ -72,7 +72,11 @@ Allies run, climb and fight at your pace, and come back to you after a fight. Ev
 
 #### Maps and HUD
 
-<table><tr><td width="60%" valign="top"><img src="docs/maps.gif" alt="Sea chart, dark Templar and classic"><br>Three maps, or the one of the game. You change them from the menu.</td><td valign="top"><img src="docs/minimap.gif" alt="The minimap before and after"><br>Brass compass ring, coloured icons and a red health bar.</td></tr></table>
+<p align="center"><img src="docs/maps.gif" alt="Sea chart, dark Templar and classic" width="820"></p>
+
+Three maps, or the one of the game. You change them from the menu, and the minimap goes with them: compass ring and coloured icons.
+
+<p align="center"><img src="docs/minimap.jpg" alt="The minimap of the game and the three of the mod" width="1000"></p>
 
 #### Templar outfits
 
@@ -250,7 +254,11 @@ Los aliados corren, trepan y pelean a tu ritmo, y vuelven contigo después. Cada
 
 #### Mapas y HUD
 
-<table><tr><td width="60%" valign="top"><img src="docs/maps.gif" alt="Carta náutica, templario oscuro y clásico"><br>Tres mapas, o el del juego. Se cambian desde el menú.</td><td valign="top"><img src="docs/minimap.gif" alt="El minimapa antes y después"><br>Aro de latón con brújula, iconos a color y vida en rojo.</td></tr></table>
+<p align="center"><img src="docs/maps.gif" alt="Carta náutica, templario oscuro y clásico" width="820"></p>
+
+Tres mapas, o el del juego. Se cambian desde el menú, y el minimapa va con ellos: aro con brújula e iconos a color.
+
+<p align="center"><img src="docs/minimap.jpg" alt="El minimapa del juego y los tres del mod" width="1000"></p>
 
 #### Trajes templarios
 
