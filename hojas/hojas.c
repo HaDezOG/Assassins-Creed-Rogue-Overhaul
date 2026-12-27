@@ -6,6 +6,7 @@
 #include <d3d11.h>
 #include <stdio.h>
 #include "../common/bc1_safety.h"
+#include "../common/red_blades_mode.h"
 #include <share.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -13,7 +14,7 @@ typedef ID3D11DeviceContext C; typedef uint32_t u32; typedef uint8_t u8;
 typedef HRESULT (WINAPI *Dev)(IDXGIAdapter *, D3D_DRIVER_TYPE, HMODULE, UINT, const D3D_FEATURE_LEVEL *, UINT, UINT, ID3D11Device **, D3D_FEATURE_LEVEL *, ID3D11DeviceContext **);
 static void **DV[4]; static int nDV; static volatile LONG delJuego; static Dev oCrea; static wchar_t base[MAX_PATH]; static CRITICAL_SECTION cs;
 #define SLOT(T, m) (int)(offsetof(T##Vtbl, m) / sizeof(void *))
-static void di(const char *f, ...) { static FILE *h; EnterCriticalSection(&cs); if (!h) { wchar_t p[MAX_PATH]; swprintf(p, MAX_PATH, L"%ls.log", base); if ((h = _wfsopen(p, L"w", _SH_DENYNO))) fprintf(h, "Rogue Overhaul 2.9.0, red blades\n"); } if (h) { va_list a; va_start(a, f); vfprintf(h, f, a); va_end(a); fputc('\n', h); fflush(h); } LeaveCriticalSection(&cs); }
+static void di(const char *f, ...) { static FILE *h; EnterCriticalSection(&cs); if (!h) { wchar_t p[MAX_PATH]; swprintf(p, MAX_PATH, L"%ls.log", base); if ((h = _wfsopen(p, L"w", _SH_DENYNO))) fprintf(h, "Rogue Overhaul 2.11.4-beta, red blades\n"); } if (h) { va_list a; va_start(a, f); vfprintf(h, f, a); va_end(a); fputc('\n', h); fflush(h); } LeaveCriticalSection(&cs); }
 static void *cambiaV(void **v, int s, void *n) { DWORD o; void *a = v[s]; if (VirtualProtect(v + s, 8, PAGE_READWRITE, &o)) { InterlockedExchangePointer(v + s, n); VirtualProtect(v + s, 8, o, &o); } return a; }
 typedef HRESULT (STDMETHODCALLTYPE *FT2)(ID3D11Device *, const D3D11_TEXTURE2D_DESC *, const D3D11_SUBRESOURCE_DATA *, ID3D11Texture2D **); static FT2 vT2[4];
 /* where the blades are in the two sheets of the game */
@@ -38,7 +39,6 @@ static HRESULT WINAPI hCrea(IDXGIAdapter *a, D3D_DRIVER_TYPE t, HMODULE m, UINT 
 /* the game asks Windows for its device through a table of its own: ours goes first, so no texture is missed */
 static void porTabla(void) { u8 *b = (u8 *)GetModuleHandleW(NULL); IMAGE_NT_HEADERS *n = (void *)(b + ((IMAGE_DOS_HEADER *)b)->e_lfanew); IMAGE_DATA_DIRECTORY *q = &n->OptionalHeader.DataDirectory[1]; HMODULE m = GetModuleHandleW(L"d3d11.dll"); void *f = m ? (void *)GetProcAddress(m, "D3D11CreateDevice") : NULL; if (!q->VirtualAddress) return; for (IMAGE_IMPORT_DESCRIPTOR *i = (void *)(b + q->VirtualAddress); i->Name; i++) if (!lstrcmpiA((char *)b + i->Name, "d3d11.dll")) { void **p = (void **)(b + i->FirstThunk); IMAGE_THUNK_DATA *z = (void *)(b + (i->OriginalFirstThunk ? i->OriginalFirstThunk : i->FirstThunk)); for (; *p; p++, z++) if (*p == f || (i->OriginalFirstThunk && !(z->u1.Ordinal >> 63) && !strcmp((char *)b + z->u1.AddressOfData + 2, "D3D11CreateDevice"))) { DWORD o; oCrea = (Dev)*p; if (VirtualProtect(p, 8, PAGE_READWRITE, &o)) { InterlockedExchangePointer(p, (void *)hCrea); VirtualProtect(p, 8, o, &o); } return; } } }
 static DWORD WINAPI hilo(void *x) { (void)x; HMODULE m = NULL; for (int i = 0; i < 1200 && !(m = GetModuleHandleW(L"d3d11.dll")); i++) Sleep(10); if (!m) { di("the game is not using DirectX 11"); return 0; } Dev c = (Dev)(void *)GetProcAddress(m, "D3D11CreateDevice"); ID3D11Device *d = NULL; C *k = NULL; D3D_FEATURE_LEVEL l; if (!delJuego) { if (!c || FAILED(c(NULL, D3D_DRIVER_TYPE_HARDWARE, NULL, 0, NULL, 0, D3D11_SDK_VERSION, &d, &l, &k))) di("no device of our own"); else engancha(d, 0); } di("ready"); return 0; }
-BOOL WINAPI DllMain(HINSTANCE h, DWORD r, LPVOID x) { (void)x; if (r != DLL_PROCESS_ATTACH) return TRUE; InitializeCriticalSection(&cs); GetModuleFileNameW(h, base, MAX_PATH); wchar_t *e = wcsrchr(base, L'.'), o[MAX_PATH]; if (e) *e = 0;
-  /* the map plugin can dye them too (RedBlades = 1): once is enough */ lstrcpyW(o, base); if ((e = wcsrchr(o, L'\\'))) { lstrcpyW(e + 1, L"AC-Rogue-Menu-Background.asi"); if (GetFileAttributesW(o) != INVALID_FILE_ATTRIBUTES) { lstrcpyW(wcsrchr(o, L'.'), L".ini"); if (GetPrivateProfileIntW(L"Weapons", L"RedBlades", 0, o)) { di("the map plugin already does it (RedBlades = 1), nothing to do here"); return TRUE; } } }
-  /* with the debug menu it is done there, only on Shay's own sword and dagger */ lstrcpyW(o, base); if ((e = wcsrchr(o, L'\\'))) { lstrcpyW(e + 1, L"AC-Rogue-Cheats.asi"); if (GetFileAttributesW(o) != INVALID_FILE_ATTRIBUTES) { di("the debug menu does it, only for Shay: nothing to do here"); return TRUE; } }
+BOOL WINAPI DllMain(HINSTANCE h, DWORD r, LPVOID x) { (void)x; if (r != DLL_PROCESS_ATTACH) return TRUE; InitializeCriticalSection(&cs); GetModuleFileNameW(h, base, MAX_PATH); wchar_t *e = wcsrchr(base, L'.'); if (e) *e = 0;
+  if (rogue_red_config(base) != ROGUE_RED_STANDALONE) { di("Red blades atlas owner: other/disabled"); return TRUE; }
   porTabla(); CloseHandle(CreateThread(NULL, 0, hilo, NULL, 0, NULL)); return TRUE; }

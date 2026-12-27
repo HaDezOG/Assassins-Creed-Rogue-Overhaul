@@ -35,7 +35,7 @@ typedef int(*Mete)(Q*,int,int,B,B,B); typedef int(*Eq)(Q*,int,int); typedef int(
 #define F_METE ((Mete)0x1412fb4c0)
 #define F_CUENTA ((Cu)0x1412fbc70)
 #define F_TOPE ((Cu)0x1412fbce0)
-static volatile int telaAhora;
+static volatile int telaAhora; static int playerOnlyRedBlades;
 #define VERSION_MENU "2.11.4-beta"
 #include "busca.h"
 static volatile ULONGLONG tViva; static volatile Q objeto; static volatile LONG ticks; static DWORD tidP; static volatile LONG nP;
@@ -224,7 +224,7 @@ static void trabaja(void){
 #ifdef LAB
   { static ULONGLONG tl; if(t-tl>700){ tl=t; int l=snprintf(labo,sizeof labo,"inv=%d aire=%d barco=%llx pos=%.1f %.1f %.1f ",E_INV(e),E_AIRE(e),barco(c),*(float*)(c+0x50),*(float*)(c+0x54),*(float*)(c+0x58)); Q z=((Q(*)(Q))0x141e7ee40)(objeto); l+=snprintf(labo+l,sizeof labo-l,"invis=%d ",z?*(B*)(z+0x48):-1); { Q a=barco(c); if(a){ Q s=((Q(*)(Q,int))0x140f23980)(a,0); l+=snprintf(labo+l,sizeof labo-l,"bvisible=%d ",s?*(B*)(s+0x7e4):-1); s=((Q(*)(Q,Q))0x1400be260)(a,((Q(*)(void))0x141002040)()); if(s) l+=snprintf(labo+l,sizeof labo-l,"viento=%d ",(*(B(***)(Q))s)[0x3b0/8](s)); } { Q t2=((Q(*)(Q))0x141e57b80)(objeto); l+=snprintf(labo+l,sizeof labo-l,"timon=%llx ",t2); if(t2)a=t2; } if(a){ Q s=((Q(*)(Q,int))0x140f78760)(a,0); if(s) l+=snprintf(labo+l,sizeof labo-l,"binv=%d ",(*(B(***)(Q))s)[0x338/8](s)); } } for(int k=1;k<81;k++){ int n=0,m=0; ee=e; if(F_CUENTA(&ee,k,&n)==3) continue; ee=e; F_TOPE(&ee,k,&m); if(n||m) l+=snprintf(labo+l,sizeof labo-l,"%d=%d/%d ",k,n,m); } } }
 #endif
-  culpa=P_VIAJA; if(roto[culpa]<3) sigue(c); culpa=P_CAPUCHA; if(roto[culpa]<3){ cuidaCap(c); sigueGesto(c); } culpa=P_TODAS; if(roto[culpa]<3&&!lookId) capTodas(c,quiero[T_CTOD]); culpa=P_CARA; if(roto[culpa]<3) disSigue(c); culpa=P_GENTE; if(roto[culpa]<3){ llegan(c); if(quiero[T_SINR]) sinMarcas(c); abrigo(c,quiero[T_ABRI]); panuelo(c,quiero[T_PANU]&&!lookId); cuidaRopa(c); cuidaArmas(c); } culpa=P_ROJAS; if(roto[culpa]<3 && !cine(0)){ cuidaRojas(c); } culpa=P_CIELO; if(roto[culpa]<3) cielo(c); culpa=P_CUENTA; if(roto[culpa]<3) lleva(c); culpa=P_EMPUJA; if(roto[culpa]<3) sinEmpujar(c); culpa=P_SOCIO; if(roto[culpa]<3) socios(c,quiero[T_SOCIO]); culpa=P_OBJETIVO;
+  culpa=P_VIAJA; if(roto[culpa]<3) sigue(c); culpa=P_CAPUCHA; if(roto[culpa]<3){ cuidaCap(c); sigueGesto(c); } culpa=P_TODAS; if(roto[culpa]<3&&!lookId) capTodas(c,quiero[T_CTOD]); culpa=P_CARA; if(roto[culpa]<3) disSigue(c); culpa=P_GENTE; if(roto[culpa]<3){ llegan(c); if(quiero[T_SINR]) sinMarcas(c); abrigo(c,quiero[T_ABRI]); panuelo(c,quiero[T_PANU]&&!lookId); cuidaRopa(c); cuidaArmas(c); } culpa=P_ROJAS; if(playerOnlyRedBlades && roto[culpa]<3 && !cine(0)){ cuidaRojas(c); } culpa=P_CIELO; if(roto[culpa]<3) cielo(c); culpa=P_CUENTA; if(roto[culpa]<3) lleva(c); culpa=P_EMPUJA; if(roto[culpa]<3) sinEmpujar(c); culpa=P_SOCIO; if(roto[culpa]<3) socios(c,quiero[T_SOCIO]); culpa=P_OBJETIVO;
 #ifdef LAB
   labPiezas(c);
 #endif

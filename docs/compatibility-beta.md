@@ -25,12 +25,12 @@ overwrite the shipped ASIs until the runtime matrix below is green.
   BC1 endpoint order and transparent index meaning are maintained. The debug
   menu waits for streamed texture references (bounded retry), avoids caching
   an empty material before streaming, and skips new red-material mutations
-  during detected cinematics. A missing or unrecognized signature is not
+  during detected cinematics. Since recent crashes also followed material replacement, the default is now the safer shared atlas route; NPC blades may be tinted too. The original player-only clone feature is disabled by default and opt-in via [Compatibility] PlayerOnlyRedBlades=1. A missing or unrecognized signature is not
   treated as proof that a texture should be modified.
 - Crash log: execute access violation 0xC0000005 at 0x40125E20. This is a bad
   branch target, not proof that PatchFix caused the crash. An ambiguous signature
   now fails closed; startup callback targets must be executable, and a bad
-  weather/red-blades operation is quarantined after its first caught fault.
+  weather/red-blades operation is quarantined after its first caught fault. The local installation also logged an execute fault at 0x100000001 after material replacement; this is correlation, not proof of causation.
   The actual root cause of this crash is still unconfirmed.
 - Installer: preserves ChartMinimap=0 rather than overriding the user.
 
@@ -41,7 +41,7 @@ overwrite the shipped ASIs until the runtime matrix below is green.
 2. ASI loader only; then each plugin separately: Menu-Background, Cheats,
    Red-Blades, Sharp-Textures, Templar-Outfit and PatchFix. Restart between
    configurations. Do not combine the standalone red-blades plugin with debug
-   menu red blades; they are two alternative implementations.
+   menu red blades in player-only experimental mode. In safe mode the HUD or standalone plugin is elected as the sole atlas owner automatically.
 3. Each prior combination with Steam Overlay (Shift+Tab + FPS counter), RTSS,
    ReShade, Resorep PS buttons, AC5Tool and trainer, one additional mod at a time.
 4. For the HUD: open map, pause, inventory, map again, fast travel, naval combat,
@@ -62,7 +62,7 @@ Use INIs in plugins/ and restart when changing the rendering stack:
   another controller texture mod; [Weapons] RedBlades=0; [Outfit]
   BlackNeckerchief=0. Stop the game before changing .asi files.
 - Cheats INI: [Compatibility] DirectInputHooks=0 avoids the shared DirectInput
-  hook (keyboard/mouse capture may be less complete). [Menu] RedBlades=0.
+  hook (keyboard/mouse capture may be less complete). [Menu] RedBlades=0. [Compatibility] PlayerOnlyRedBlades=0 is the default safe atlas mode; setting 1 is experimental and should not be used for release testing. Restart after toggling.
 - If cutscenes remain pink, isolate the outfit plugin as it modifies the forge
   archive. Restore the archive using the mod's documented undo procedure or
   a verified backup; simply removing its ASI does not undo file changes.
