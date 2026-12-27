@@ -176,9 +176,9 @@ if (-not $same) {
   } elseif (-not (Test-Path -LiteralPath $dll)) { [IO.File]::Copy($src, $dll, $true) }
 }
 Unblock-File -LiteralPath $dll -ErrorAction SilentlyContinue
-# the map on, whatever an older ini said
+# Set a default only for old INIs without the key; preserve explicit opt-out.
 $k = Join-Path $plug 'AC-Rogue-Menu-Background.ini'
-if ((Test-Path -LiteralPath $k) -and ($mine.Name -contains 'AC-Rogue-Menu-Background.asi')) { $t = [IO.File]::ReadAllText($k); $n = $t -replace '(?m)^(\s*ChartMinimap\s*=\s*)0+(\.0*)?\s*$', '${1}1'; if ($t -notmatch '(?m)^\s*ChartMinimap\s*=') { $n = $t.TrimEnd() + "`r`n`r`n[HUD]`r`nChartMinimap = 1`r`n" }; if ($n -ne $t) { [IO.File]::WriteAllText($k, $n) } }
+if ((Test-Path -LiteralPath $k) -and ($mine.Name -contains 'AC-Rogue-Menu-Background.asi')) { $t = [IO.File]::ReadAllText($k); $n = $t; if ($t -notmatch '(?m)^\s*ChartMinimap\s*=') { $n = $t.TrimEnd() + "`r`n`r`n[HUD]`r`nChartMinimap = 1`r`n" }; if ($n -ne $t) { [IO.File]::WriteAllText($k, $n) } }
 foreach ($n in $names) { $l = Join-Path $plug "$n.log"; if (Test-Path -LiteralPath $l) { try { [IO.File]::Delete($l) } catch {} } }
 foreach ($m in $mine | Where-Object { $_.Extension -eq '.asi' }) { if (-not (Test-Path -LiteralPath (Join-Path $plug $m.Name))) { Bad "$(T 'Your antivirus removed' 'Tu antivirus ha quitado') $($m.Name)"; End 1 }; Ok $m.Name }
 if ($old) { Ok "$(T 'Older files replaced' 'Archivos viejos reemplazados'): $old" }

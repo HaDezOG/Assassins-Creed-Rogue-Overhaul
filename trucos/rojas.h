@@ -5,7 +5,7 @@
 #define VT_GTEX 0x14287cb80ull
 #define VT_MATERIAL 0x142879940ull
 typedef struct { Q p; int debil; unsigned fuerte; Q id; } Asa;
-static struct Roja { Q M; volatile LONG fase; Q asa; int n; Q tex[8]; void *volatile srv[8]; Asa am, at[8], as_; Q nuevo; B ser[0x80] __attribute__((aligned(16))); B txt[8][0xa8], g[8][0x108]; } RJ[24] __attribute__((aligned(16))); static volatile LONG nRJ;
+static struct Roja { Q M; volatile LONG fase; unsigned retries; ULONGLONG nextTry; Q asa; int n; Q tex[8]; void *volatile srv[8]; Asa am, at[8], as_; Q nuevo; B ser[0x80] __attribute__((aligned(16))); B txt[8][0xa8], g[8][0x108]; } RJ[24] __attribute__((aligned(16))); static volatile LONG nRJ;
 static Q texDe(Q h) { Q d, v; return h > 0x10000 && leeq(h, &d) && d > 0x10000 && leeq(d, &v) && v == VT_TEXTURA ? d : 0; }
 static int hojaDe(Q M, Q *t, int m) { Q s, x, d; int i, j, n = 0; if (!leeq(M + 0x68, &s) || s < 0x10000) return 0; for (i = 0; i < 0x300 && n < m; i += 8) { if (!leeq(s + i, &x)) break; if ((d = texDe(x))) { for (j = 0; j < n && t[j] != d; j++); if (j == n) t[n++] = d; } } return n; }
 /* game side: the copy of the material, once its red sheets are ready */
@@ -14,7 +14,7 @@ static int copiaMat(struct Roja *r) { Q M2, s, x, d; int i, j, k = 0; ((void (*)
   { Q ts; if (leeq(r->M + 0x20, &x) && x > 0x10000 && leeq(x, &ts) && ts > 0x10000) { memcpy(r->ser, (void *)ts, 0x78); for (i = 0x10; i < 0x68; i += 8) if ((d = texDe(*(Q *)(r->ser + i)))) for (j = 0; j < r->n; j++) if (r->tex[j] == d && r->srv[j]) { *(Q *)(r->ser + i) = (Q)&r->at[j]; k++; } r->as_.p = (Q)r->ser; r->as_.debil = 1 << 20; r->as_.fuerte = 0x80100000u; *(Q *)(M2 + 0x20) = (Q)&r->as_; nota("  %d places in its set", k); } }
   nota("  %d places look at the red sheet", k); if (!k) return 0; r->nuevo = M2; r->am.p = M2; r->am.debil = 1 << 20; r->am.fuerte = 0x80100000u; r->am.id = 0; return 1; }
 static void sujeta(Q h) { if (h > 0x10000) InterlockedIncrement((LONG *)(h + 0xc)); } /* kept loaded for good: the copy looks at the same things */
-static struct Roja *rojaDe(Q h, Q M) { int i, k, n; Q x, ts, s; struct Roja *r; for (i = 0; i < nRJ; i++) if (RJ[i].asa == h) return RJ[i].M == M ? &RJ[i] : 0; if (nRJ == 24) return 0; r = &RJ[nRJ]; memset(r, 0, sizeof *r); r->M = M; r->asa = h; r->n = hojaDe(M, r->tex, 8); r->fase = r->n ? 1 : 9;
+static struct Roja *rojaDe(Q h, Q M) { int i, k, n; Q x, ts, s; struct Roja *r; for (i = 0; i < nRJ; i++) if (RJ[i].asa == h) return RJ[i].M == M ? &RJ[i] : 0; if (nRJ == 24) return 0; r = &RJ[nRJ]; memset(r, 0, sizeof *r); r->M = M; r->asa = h; r->n = hojaDe(M, r->tex, 8); if (!r->n) return NULL; r->fase = 1;
   if (r->n) { sujeta(h); if (leeq(M + 0x18, &x)) sujeta(x); if (leeq(M + 0x20, &x) && x > 0x10000) { sujeta(x); if (leeq(x, &ts) && ts) for (k = 0x10; k < 0x68; k += 8) if (leeq(ts + k, &x) && texDe(x)) sujeta(x); } if (leeq(M + 0x68, &s)) for (n = 0; n < 0x300; n += 8) if (leeq(s + n, &x) && texDe(x)) sujeta(x); } MemoryBarrier(); nRJ++; return r; }
 static int esMia(Q M) { int i; for (i = 0; i < nRJ; i++) if (RJ[i].nuevo == M && M) return 1; return 0; }
 /* one weapon of his: every material of it goes to its red copy, or back */

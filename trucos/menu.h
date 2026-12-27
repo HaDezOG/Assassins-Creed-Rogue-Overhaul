@@ -6,11 +6,12 @@
 #define DIRECTINPUT_VERSION 0x0800
 #include <initguid.h>
 #include <d3d11_1.h>
-#include <dxgi1_2.h>
+#include <dxgi1_6.h>
 #include <d3dcompiler.h>
 #include <dinput.h>
 #include <xinput.h>
 #include <math.h>
+#include "../common/bc1_safety.h"
 #include <wchar.h>
 #include "opciones.h"
 static wchar_t ini[MAX_PATH]; static volatile LONG abierto; static int cat, sel[NC], mi, usaMando = 1, estilo, detec, teclaAbrir = VK_F1, teclaMas, mFalla; static unsigned padAbrir = 0x30; static volatile LONG mListo;
@@ -55,7 +56,7 @@ static void cuentaIni(int guarda) { static const wchar_t *K[5] = { L"Seconds", L
 /* ---- What each option does ---- */
 static void abre(int); static void chispa(void) { tFx = GetTickCount(); fxI = sel[cat]; }
 static void ejecuta(Op *o) { const wchar_t *n = o->n[mi]; if (!(o->marca & SINJUEGO) && !vivo()) { mdi(1, U_PLAY[mi]); return; }
-  if (o->tipo == SINO) { int si = !quiero[o->t]; quiero[o->t] = si; if (o->t == T_SINR) WritePrivateProfileStringW(L"Menu", L"ClearEagleMarks", si ? L"1" : L"0", ini); if (o->t == T_PANU) WritePrivateProfileStringW(L"Menu", L"Neckerchief", si ? L"1" : L"0", ini); if (o->t == T_ROJA) WritePrivateProfileStringW(L"Menu", L"RedBlades", si ? L"1" : L"0", ini); if (o->t == T_ABRI) WritePrivateProfileStringW(L"Menu", L"TemplarCoat", si ? L"1" : L"0", ini); if (o->t == T_CTOD) WritePrivateProfileStringW(L"Menu", L"HoodEveryOutfit", si ? L"1" : L"0", ini); if (o->t >= T_CPEL && o->t <= T_CTIM) { wchar_t v[8]; int i, g = 0; for (i = 0; i < 5; i++) g |= (quiero[T_CPEL + i] != 0) << i; wsprintfW(v, L"%d", g); WritePrivateProfileStringW(L"Menu", L"HoodWhen", v, ini); if (capucha != 1) { CAPA[0].val = capucha = 1; WritePrivateProfileStringW(L"Menu", L"Hood", L"1", ini); } } if (si) chispa(); mdi(0, L"%ls: %ls", n, (si ? U_ON : U_OFF)[mi]); return; }
+  if (o->tipo == SINO) { int si = !quiero[o->t]; quiero[o->t] = si; if (o->t == T_SINR) WritePrivateProfileStringW(L"Menu", L"ClearEagleMarks", si ? L"1" : L"0", ini); if (o->t == T_PANU) WritePrivateProfileStringW(L"Menu", L"Neckerchief", si ? L"1" : L"0", ini); if (o->t == T_ROJA) { WritePrivateProfileStringW(L"Menu", L"RedBlades", si ? L"1" : L"0", ini); if (!playerOnlyRedBlades) { nota("Red blades atlas changed: restart the game to apply"); mdi(0,L"Red blades: restart game"); return; } } if (o->t == T_ABRI) WritePrivateProfileStringW(L"Menu", L"TemplarCoat", si ? L"1" : L"0", ini); if (o->t == T_CTOD) WritePrivateProfileStringW(L"Menu", L"HoodEveryOutfit", si ? L"1" : L"0", ini); if (o->t >= T_CPEL && o->t <= T_CTIM) { wchar_t v[8]; int i, g = 0; for (i = 0; i < 5; i++) g |= (quiero[T_CPEL + i] != 0) << i; wsprintfW(v, L"%d", g); WritePrivateProfileStringW(L"Menu", L"HoodWhen", v, ini); if (capucha != 1) { CAPA[0].val = capucha = 1; WritePrivateProfileStringW(L"Menu", L"Hood", L"1", ini); } } if (si) chispa(); mdi(0, L"%ls: %ls", n, (si ? U_ON : U_OFF)[mi]); return; }
   if (o->tipo == DAR) { if (topeMat[o->t] > 0 && hayMat[o->t] >= topeMat[o->t]) { mdi(1, L"%ls: %ls", n, U_FULL[mi]); return; } pide(o->q, CANTN[o->val]); mdi(0, L"%ls %ls", n, CANT[o->val]); chispa(); tDar[o->t] = tFx; return; }
   if (o->q && !strcmp(o->q, "@cine")) { if (cine(1)) { chispa(); mdi(0, L"%ls", n); abre(0); } else mdi(1, U_NOCINE[mi]); return; }
   if (o->tipo == ACC && CATS[cat].o == VIAJE) { int k = o == VIAJE ? hayObj : o == VIAJE + 1 ? hayMarca : o == VIAJE + 2 ? hayBarco : hayVuelta; float d = o == VIAJE ? dObj : o == VIAJE + 1 ? dMarca : dBarco; if (!k) { mdi(1, L"%ls", o == VIAJE ? U_NOGOAL[mi] : o->d[mi]); return; } if (o == VIAJE && esPuerta && !((Q (*)(Q))TIMON)(objeto)) { mdi(1, L"%ls", U_HELM[mi]); return; } if (o != VIAJE + 3 && d < 12) { mdi(1, L"%ls", U_NEAR[mi]); return; } pide(o->q, 1); mdi(0, L"%ls", n); abre(0); return; }
@@ -252,15 +253,36 @@ static volatile LONG nCuadro;
 static const short HOJ[2][8][4] = { { {0, 224, 1024, 278}, {470, 278, 1024, 286}, {640, 286, 1024, 291}, {415, 753, 1024, 776}, {760, 803, 1024, 849}, {795, 850, 1024, 870}, {288, 432, 614, 474}, {372, 997, 730, 1021} }, { {0, 0, 617, 55}, {580, 122, 780, 146} } };
 static unsigned tineC(unsigned c, int brillo) { float r = (c >> 11) / 31.f, g = (c >> 5 & 63) / 63.f, b = (c & 31) / 31.f, l = r * .3f + g * .59f + b * .11f; if (brillo) { r = l; g = l * .16f; b = l * .15f; } else { r = .16f + l * .95f; g = l * l * .22f; b = l * l * .20f; } if (r > 1) r = 1; return (unsigned)(r * 31 + .5f) << 11 | (unsigned)(g * 63 + .5f) << 5 | (unsigned)(b * 31 + .5f); }
 static void *hojaRoja(ID3D11Device *d, ID3D11DeviceContext *x, void *obj) { ID3D11ShaderResourceView *v = NULL, *r = NULL; ID3D11Resource *re = NULL; ID3D11Texture2D *t = NULL, *s = NULL, *n = NULL; D3D11_TEXTURE2D_DESC q; D3D11_SHADER_RESOURCE_VIEW_DESC w; D3D11_SUBRESOURCE_DATA z[14]; B *m[14] = { 0 }; UINT k, i; unsigned h = 2166136261u; int cual = -1, esp;
-  ((IUnknown *)obj)->lpVtbl->QueryInterface((IUnknown *)obj, &IID_ID3D11ShaderResourceView, (void **)&v); if (v) ID3D11ShaderResourceView_GetResource(v, &re); else ((IUnknown *)obj)->lpVtbl->QueryInterface((IUnknown *)obj, &IID_ID3D11Resource, (void **)&re); if (re) ID3D11Resource_QueryInterface(re, &IID_ID3D11Texture2D, (void **)&t); if (!t) goto fin; ID3D11Texture2D_GetDesc(t, &q); nota("  sheet %ux%u format %d levels %u view %d", q.Width, q.Height, q.Format, q.MipLevels, v != NULL); if (!v || q.Format < 70 || q.Format > 72 || q.Width != 1024 || q.ArraySize != 1 || q.MipLevels > 12) goto fin; ID3D11ShaderResourceView_GetDesc(v, &w);
+  ((IUnknown *)obj)->lpVtbl->QueryInterface((IUnknown *)obj, &IID_ID3D11ShaderResourceView, (void **)&v); if (v) ID3D11ShaderResourceView_GetResource(v, &re); else ((IUnknown *)obj)->lpVtbl->QueryInterface((IUnknown *)obj, &IID_ID3D11Resource, (void **)&re); if (re) ID3D11Resource_QueryInterface(re, &IID_ID3D11Texture2D, (void **)&t); if (!t) goto fin; ID3D11Texture2D_GetDesc(t, &q); nota("  sheet %ux%u format %d levels %u view %d", q.Width, q.Height, q.Format, q.MipLevels, v != NULL); if (!v || q.Format < 70 || q.Format > 72 || q.Width != 1024 || (q.Height != 1024 && q.Height != 256) || q.ArraySize != 1 || q.SampleDesc.Count != 1 || !q.MipLevels || q.MipLevels > 12) goto fin; ID3D11ShaderResourceView_GetDesc(v, &w);
   q.Usage = D3D11_USAGE_STAGING; q.BindFlags = 0; q.MiscFlags = 0; q.CPUAccessFlags = D3D11_CPU_ACCESS_READ; if (FAILED(ID3D11Device_CreateTexture2D(d, &q, NULL, &s))) goto fin; ID3D11DeviceContext_CopyResource(x, (ID3D11Resource *)s, (ID3D11Resource *)t);
-  for (k = 0; k < q.MipLevels; k++) { D3D11_MAPPED_SUBRESOURCE a; UINT bw = ((q.Width >> k ? q.Width >> k : 1) + 3) / 4, bh = ((q.Height >> k ? q.Height >> k : 1) + 3) / 4, y, X_; if (FAILED(ID3D11DeviceContext_Map(x, (ID3D11Resource *)s, k, D3D11_MAP_READ, 0, &a))) goto fin; if ((m[k] = malloc(bw * bh * 8))) for (y = 0; y < bh; y++) memcpy(m[k] + y * bw * 8, (B *)a.pData + y * a.RowPitch, bw * 8); ID3D11DeviceContext_Unmap(x, (ID3D11Resource *)s, k); if (!m[k]) goto fin; z[k].pSysMem = m[k]; z[k].SysMemPitch = bw * 8; z[k].SysMemSlicePitch = 0;
-    if (!k) { for (i = 0; i < 1024; i++) h = (h ^ m[0][i]) * 16777619u; cual = h == 0x8162b964 || h == 0x63b75c00 ? 0 : h == 0x47ae0a98 || h == 0x37b87ec7 ? 1 : -1; esp = h == 0x63b75c00 || h == 0x37b87ec7; nota("  its mark %08x: %d", h, cual); if (cual < 0) goto fin; }
-    for (y = 0; y < bh; y++) for (X_ = 0; X_ < bw; X_++) { float X = (X_ * 4 + 2) * (1 << k), Y = (y * 4 + 2) * (1 << k); int o, si = 0; for (o = 0; o < 8; o++) si |= X >= HOJ[cual][o][0] && X < HOJ[cual][o][2] && Y >= HOJ[cual][o][1] && Y < HOJ[cual][o][3]; if (!si) continue; B *e = m[k] + (y * bw + X_) * 8; unsigned short *c = (unsigned short *)e; unsigned *I = (unsigned *)(e + 4), c0 = tineC(c[0], esp), c1 = tineC(c[1], esp); if (c[0] > c[1]) { if (c0 == c1) { if (c1) c1--; else c0++; } if (c0 < c1) { unsigned u = c0; c0 = c1; c1 = u; *I ^= 0x55555555u; } } else if (c0 > c1) { if (c[0] == c[1]) c0 = c1; else c1 = c0; } c[0] = (unsigned short)c0; c[1] = (unsigned short)c1; } }
+  for (k = 0; k < q.MipLevels; k++) { D3D11_MAPPED_SUBRESOURCE a; UINT bw = ((q.Width >> k ? q.Width >> k : 1) + 3) / 4, bh = ((q.Height >> k ? q.Height >> k : 1) + 3) / 4, y, X_; if (FAILED(ID3D11DeviceContext_Map(x, (ID3D11Resource *)s, k, D3D11_MAP_READ, 0, &a))) goto fin; if (a.RowPitch >= bw * 8 && (m[k] = malloc(bw * bh * 8))) for (y = 0; y < bh; y++) memcpy(m[k] + y * bw * 8, (B *)a.pData + y * a.RowPitch, bw * 8); ID3D11DeviceContext_Unmap(x, (ID3D11Resource *)s, k); if (!m[k]) goto fin; z[k].pSysMem = m[k]; z[k].SysMemPitch = bw * 8; z[k].SysMemSlicePitch = 0;
+    if (!k) { for (i = 0; i < 1024; i++) h = (h ^ m[0][i]) * 16777619u; cual = h == 0x8162b964 || h == 0x63b75c00 ? 0 : h == 0x47ae0a98 || h == 0x37b87ec7 ? 1 : -1; esp = h == 0x63b75c00 || h == 0x37b87ec7; nota("  its mark %08x: %d", h, cual); if (cual < 0 || q.Height != (cual == 0 ? 1024u : 256u)) goto fin; }
+    for (y = 0; y < bh; y++) for (X_ = 0; X_ < bw; X_++) { float X = (X_ * 4 + 2) * (1 << k), Y = (y * 4 + 2) * (1 << k); int o, si = 0; for (o = 0; o < 8; o++) si |= X >= HOJ[cual][o][0] && X < HOJ[cual][o][2] && Y >= HOJ[cual][o][1] && Y < HOJ[cual][o][3]; if (!si) continue; B *e = m[k] + (y * bw + X_) * 8; unsigned short *c = (unsigned short *)e; unsigned *I = (unsigned *)(e + 4), c0 = tineC(c[0], esp), c1 = tineC(c[1], esp); rogue_bc1_endpoints(c[0],c[1],&c0,&c1,I); c[0] = (unsigned short)c0; c[1] = (unsigned short)c1; } }
   q.Usage = D3D11_USAGE_IMMUTABLE; q.BindFlags = D3D11_BIND_SHADER_RESOURCE; q.CPUAccessFlags = 0; if (SUCCEEDED(ID3D11Device_CreateTexture2D(d, &q, z, &n))) ID3D11Device_CreateShaderResourceView(d, (ID3D11Resource *)n, &w, &r);
 fin: for (k = 0; k < 14; k++) free(m[k]); SUELTA(n); SUELTA(s); SUELTA(t); SUELTA(re); SUELTA(v); return r; }
-static void hazRojas(IDXGISwapChain *c) { int i, j, algo = 0; ID3D11Device *d = NULL; ID3D11DeviceContext *x = NULL; for (i = 0; i < nRJ; i++) if (RJ[i].fase == 1) algo = 1; if (!algo || FAILED(IDXGISwapChain_GetDevice(c, &IID_ID3D11Device, (void **)&d))) return; ID3D11Device_GetImmediateContext(d, &x); for (i = 0; i < nRJ; i++) if (RJ[i].fase == 1) { int n = 0; for (j = 0; j < RJ[i].n; j++) { Q g, o; if (leeq(RJ[i].tex[j] + 0xa0, &g) && g && leeq(g, &o) && o == VT_GTEX && leeq(g + 0x90, &o) && o && (RJ[i].srv[j] = hojaRoja(d, x, (void *)o))) n++; } nota("Red blades: %d of %d sheets", n, RJ[i].n); MemoryBarrier(); RJ[i].fase = n ? 3 : 9; } ID3D11DeviceContext_Release(x); ID3D11Device_Release(d); }
-static void cuadro(IDXGISwapChain *c) { static DWORD tMal; static int nMal; static int avisado, malos; static DWORD tJ; DXGI_SWAP_CHAIN_DESC q; ID3D11Device *d = NULL; ID3D11Texture2D *bb = NULL; ID3D11RenderTargetView *rt = NULL; D3D11_RENDER_TARGET_VIEW_DESC r; DWORD t = GetTickCount(); int n, W, H; DWORD p = 0; if (mFalla || FAILED(IDXGISwapChain_GetDesc(c, &q)) || q.BufferDesc.Height < 480) return; GetWindowThreadProcessId(q.OutputWindow, &p); if (p != GetCurrentProcessId()) return; W = q.BufferDesc.Width; H = q.BufferDesc.Height; if (juego != q.OutputWindow && IsWindow(q.OutputWindow)) juego = q.OutputWindow; nCuadro++; if (nRJ) hazRojas(c);
+static void hazRojas(IDXGISwapChain *c) {
+  ID3D11Device *d = NULL; ID3D11DeviceContext *x = NULL; ULONGLONG now = GetTickCount64();
+  int algo = 0; for (int i = 0; i < nRJ; i++) if (RJ[i].fase == 1 && now >= RJ[i].nextTry) algo = 1;
+  if (!algo || FAILED(IDXGISwapChain_GetDevice(c,&IID_ID3D11Device,(void **)&d))) return;
+  ID3D11Device_GetImmediateContext(d,&x);
+  if (!x) { ID3D11Device_Release(d); return; }
+  for (int i = 0; i < nRJ; i++) if (RJ[i].fase == 1 && now >= RJ[i].nextTry) {
+    int n = 0, pending = 0;
+    for (int j = 0; j < RJ[i].n; j++) {
+      Q g, o;
+      if (RJ[i].srv[j]) { n++; continue; }
+      if (!leeq(RJ[i].tex[j]+0xa0,&g) || !g || !leeq(g,&o) || o != VT_GTEX || !leeq(g+0x90,&o) || !o) { pending++; continue; }
+      RJ[i].srv[j] = hojaRoja(d,x,(void *)o);
+      if (RJ[i].srv[j]) n++;
+    }
+    if (pending && ++RJ[i].retries < 20) { RJ[i].nextTry = now+500; continue; }
+    nota("Red blades: %d of %d sheets (%d pending)",n,RJ[i].n,pending);
+    if (pending) for (int j = 0; j < RJ[i].n; j++) if (RJ[i].srv[j]) { ((IUnknown *)RJ[i].srv[j])->lpVtbl->Release((IUnknown *)RJ[i].srv[j]); RJ[i].srv[j]=NULL; }
+    MemoryBarrier(); InterlockedExchange(&RJ[i].fase, !pending && n ? 3 : 9);
+  }
+  ID3D11DeviceContext_Release(x); ID3D11Device_Release(d);
+}
+static void cuadro(IDXGISwapChain *c) { static DWORD tMal; static int nMal; static int avisado, malos; static DWORD tJ; DXGI_SWAP_CHAIN_DESC q; ID3D11Device *d = NULL; ID3D11Texture2D *bb = NULL; ID3D11RenderTargetView *rt = NULL; D3D11_RENDER_TARGET_VIEW_DESC r; DWORD t = GetTickCount(); int n, W, H; DWORD p = 0; if (mFalla || !mListo || FAILED(IDXGISwapChain_GetDesc(c, &q)) || q.BufferDesc.Height < 480) return; GetWindowThreadProcessId(q.OutputWindow, &p); if (p != GetCurrentProcessId()) return; W = q.BufferDesc.Width; H = q.BufferDesc.Height; if (juego != q.OutputWindow && IsWindow(q.OutputWindow)) juego = q.OutputWindow; nCuadro++; if (nRJ) hazRojas(c);
   n = idioma(); if (n != mi) { mi = n; if (aviI != mi) avi[0] = 0; } if (abierto) avisado = 1; if (!avisado && vivo()) { if (!tJ) tJ = t; if (t - tJ > 1500) { avisado = 1; mdi(0, U_HINT[mi], nomPad(), nomTecla()); tAv += 2500; } }
   entradas(W, H); if (!abierto && t - tCierra > 200 && !(avi[0] && (int)(t - tAv) < 2600)) return;
   if (FAILED(IDXGISwapChain_GetDevice(c, &IID_ID3D11Device, (void **)&d))) { if (!malos++) nota("This picture is not Direct3D 11"); return; } if (d != dv && t - tMal < 2000) { ID3D11Device_Release(d); return; } if (d != dv && !crea(d)) { limpia(); dv = NULL; tMal = t; if (++nMal > 15) mFalla = 1; ID3D11Device_Release(d); nota("Could not prepare the drawing (try %d of 15)", nMal); return; }
@@ -277,31 +299,133 @@ static void labOrden(char *v, int n) { if (!strncmp(v, "mando:", 6)) { labPadM =
 #endif
 /* Clothes and weapons are changed from the game's own thread while another one is drawing, and both may talk to the graphics card at once: Windows has a lock for exactly that, and the game leaves it off */
 static void candado(IDXGISwapChain *c) { static const GUID MT = { 0x9b7e4e00, 0x342c, 0x4106, { 0xa1, 0x9f, 0x4f, 0x27, 0x04, 0xf6, 0x89, 0xf0 } }; static void *hecho; ID3D11Device *d = NULL; struct Mt { struct { void *q, *a, *r, *en, *le; BOOL (WINAPI *pon)(struct Mt *, BOOL); } *v; } *m = NULL; if (FAILED(IDXGISwapChain_GetDevice(c, &IID_ID3D11Device, (void **)&d))) return; if (d != hecho) { hecho = d; ((IUnknown *)d)->lpVtbl->QueryInterface((IUnknown *)d, &MT, (void **)&m); if (m) { BOOL antes = m->v->pon(m, TRUE); nota("Graphics lock on (it was %s)", antes ? "on" : "off"); ((IUnknown *)m)->lpVtbl->Release((IUnknown *)m); } else nota("No graphics lock"); } ID3D11Device_Release(d); }
-static HRESULT (WINAPI *oPr)(IDXGISwapChain *, UINT, UINT); static HRESULT (WINAPI *oP1)(IDXGISwapChain1 *, UINT, UINT, const DXGI_PRESENT_PARAMETERS *); static __thread int enP;
-static HRESULT WINAPI hPr(IDXGISwapChain *c, UINT a, UINT f) { HRESULT h; if (!enP && !(f & DXGI_PRESENT_TEST)) { candado(c); cuadro(c); LABF(c); posaDib(); } enP++; h = oPr(c, a, f); enP--; return h; }
-static HRESULT WINAPI hP1(IDXGISwapChain1 *c, UINT a, UINT f, const DXGI_PRESENT_PARAMETERS *p) { HRESULT h; if (!enP && !(f & DXGI_PRESENT_TEST)) { candado((IDXGISwapChain *)c); cuadro((IDXGISwapChain *)c); LABF((IDXGISwapChain *)c); posaDib(); } enP++; h = oP1(c, a, f, p); enP--; return h; }
-/* The table of the system itself: that way it doesn't matter if ReShade or another overlay is in between */
-static int deSistema(void **t) { HMODULE m = NULL; wchar_t n[MAX_PATH], s[MAX_PATH]; void *f = NULL; SIZE_T k; if (!ReadProcessMemory(GetCurrentProcess(), t, &f, 8, &k) || !f || !GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, (LPCWSTR)t, &m)) return 0; GetModuleFileNameW(m, n, MAX_PATH); GetSystemDirectoryW(s, MAX_PATH); return !_wcsnicmp(n, s, wcslen(s)); }
+/* A separate original per swap chain prevents another overlay or recreated window
+ * from replacing the original Present with an unrelated function. Never patch the
+ * shared DXGI table; only the game-owned swap chain returned by its factory. */
+typedef HRESULT (WINAPI *PresentFn)(IDXGISwapChain *, UINT, UINT);
+typedef HRESULT (WINAPI *Present1Fn)(IDXGISwapChain1 *, UINT, UINT, const DXGI_PRESENT_PARAMETERS *);
+static struct { IDXGISwapChain *chain; void **table; PresentFn present; Present1Fn present1; } chains[32];
+static SRWLOCK chainLock = SRWLOCK_INIT;
 static volatile LONG enganchado;
-/* Only the picture of the game is taken, not the table that every picture shares. With the shared one, when another mod made a picture of its own the Steam overlay found ours in the table, put itself on top, and both called each other until the game closed */
-static void **suTabla(void **t) { void **n = malloc(130 * sizeof *n); int i; SIZE_T k; if (!n) return 0; for (i = 0; i < 130; i++) if (!ReadProcessMemory(GetCurrentProcess(), t + i - 1, n + i, 8, &k)) n[i] = 0; return n[9] ? n + 1 : 0; }
-static void enCadena(IDXGISwapChain *c) { IDXGISwapChain *g; void **t = *(void ***)c, **n; int i, dos; IDXGISwapChain1 *c1 = NULL; if (t[8] == (void *)hPr) return; for (i = 0, g = c; i < 4 && !deSistema(t); i++) { SIZE_T k; IDXGISwapChain *u = NULL; void **t2 = NULL; if (!ReadProcessMemory(GetCurrentProcess(), (void **)g + 1, &u, 8, &k) || !u || !ReadProcessMemory(GetCurrentProcess(), u, &t2, 8, &k) || !t2) break; if (t2[8] == (void *)hPr) return; g = u; t = t2; } if (!deSistema(t)) { t = *(void ***)c; g = c; nota("The swap chain of the system was not found: using the first one"); }
-  dos = SUCCEEDED(IDXGISwapChain_QueryInterface(c, &IID_IDXGISwapChain1, (void **)&c1)); SUELTA(c1); if (!(n = suTabla(t))) return; oPr = t[8]; n[8] = hPr; if (dos) { oP1 = t[22]; n[22] = hP1; } InterlockedExchangePointer(*(void *volatile **)&g, n); nota("Picture ready (%d in between), only the one of the game", i); enganchado = 1; }
-static HRESULT (WINAPI *oFab)(REFIID, void **); static HRESULT (WINAPI *oCS)(IDXGIFactory *, IUnknown *, DXGI_SWAP_CHAIN_DESC *, IDXGISwapChain **);
-static HRESULT WINAPI hCS(IDXGIFactory *f, IUnknown *d, DXGI_SWAP_CHAIN_DESC *q, IDXGISwapChain **c) { HRESULT h = oCS(f, d, q, c); if (SUCCEEDED(h) && c && *c && q && !(q->BufferDesc.Height && q->BufferDesc.Height < 400)) enCadena(*c); return h; }
-static HRESULT WINAPI hFab(REFIID r, void **o) { HRESULT h = oFab(r, o); if (SUCCEEDED(h) && o && *o) { void **t = *(void ***)*o, **n; if (t && t[10] != (void *)hCS && (!oCS || oCS == t[10]) && (n = suTabla(t))) { oCS = t[10]; n[10] = hCS; *(void ***)*o = n; } } return h; }
-static void esperaCadena(void) { B *b = (B *)GetModuleHandleW(NULL); IMAGE_NT_HEADERS64 *n = (void *)(b + ((IMAGE_DOS_HEADER *)b)->e_lfanew); IMAGE_IMPORT_DESCRIPTOR *d; DWORD v = n->OptionalHeader.DataDirectory[1].VirtualAddress; if (!v) return; for (d = (void *)(b + v); d->Name; d++) if (!_stricmp((char *)b + d->Name, "dxgi.dll") && d->OriginalFirstThunk) { ULONGLONG *o = (void *)(b + d->OriginalFirstThunk), *a = (void *)(b + d->FirstThunk); for (; *o; o++, a++) if (!(*o >> 63) && !strncmp((char *)b + *o + 2, "CreateDXGIFactory", 17) && !oFab) { oFab = (void *)*a; pon((Q)a, hFab); } } }
-static int engancha(void) { WNDCLASSW w = { 0 }; HWND h; HMODULE m; HRESULT (WINAPI *f)(void *, D3D_DRIVER_TYPE, HMODULE, UINT, const D3D_FEATURE_LEVEL *, UINT, UINT, const DXGI_SWAP_CHAIN_DESC *, IDXGISwapChain **, ID3D11Device **, D3D_FEATURE_LEVEL *, ID3D11DeviceContext **); DXGI_SWAP_CHAIN_DESC q = { 0 }; IDXGISwapChain *c = NULL; ID3D11Device *d = NULL; HRESULT r = E_FAIL; int i; char p[MAX_PATH]; (void)p; m = trae_("d3d11.dll"); f = m ? (void *)GetProcAddress(m, "D3D11CreateDeviceAndSwapChain") : NULL; if (!f) return 0; w.lpfnWndProc = DefWindowProcW; w.hInstance = yo; w.lpszClassName = L"RogueDebugMenu"; RegisterClassW(&w); h = CreateWindowExW(0, w.lpszClassName, L"", WS_POPUP, 0, 0, 64, 64, 0, 0, yo, 0);
-  q.BufferCount = 1; q.BufferDesc.Width = q.BufferDesc.Height = 64; q.BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM; q.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT; q.OutputWindow = h; q.SampleDesc.Count = 1; q.Windowed = TRUE; for (i = 0; i < 2 && FAILED(r); i++) r = f(NULL, i ? D3D_DRIVER_TYPE_WARP : D3D_DRIVER_TYPE_HARDWARE, NULL, 0, NULL, 0, D3D11_SDK_VERSION, &q, &c, &d, NULL, NULL);
-  if (SUCCEEDED(r) && c) { void **t = *(void ***)c; IDXGISwapChain *g; for (i = 0, g = c; i < 4 && !deSistema(t); i++) { SIZE_T k; IDXGISwapChain *u = NULL; void **t2 = NULL; if (!ReadProcessMemory(GetCurrentProcess(), (void **)g + 1, &u, 8, &k) || !u || !ReadProcessMemory(GetCurrentProcess(), u, &t2, 8, &k) || !t2) break; g = u; t = t2; } if (!deSistema(t)) t = *(void ***)c; { IDXGISwapChain1 *c1 = NULL; int dos = SUCCEEDED(IDXGISwapChain_QueryInterface(c, &IID_IDXGISwapChain1, (void **)&c1)); SUELTA(c1); if (t[8] != (void *)hPr) { oPr = t[8]; pon((Q)(t + 8), hPr); } if (dos && t[22] != (void *)hP1) { oP1 = t[22]; pon((Q)(t + 22), hP1); } } nota("Picture ready (%d in between), the shared one", i); i = 1; } else { nota("Could not reach the picture: %lx", r); i = 0; } SUELTA(c); SUELTA(d); DestroyWindow(h); return i; }
+static __thread int enP;
+static int lookupChain(IDXGISwapChain *c, PresentFn *p, Present1Fn *p1) {
+  int found = 0; AcquireSRWLockShared(&chainLock);
+  for (int i = 0; i < 32; i++) if (chains[i].chain == c) { *p = chains[i].present; *p1 = chains[i].present1; found = 1; break; }
+  ReleaseSRWLockShared(&chainLock); return found;
+}
+static HRESULT WINAPI hPr(IDXGISwapChain *c, UINT a, UINT f) {
+  PresentFn p = NULL; Present1Fn p1 = NULL; HRESULT h;
+  if (!lookupChain(c, &p, &p1) || !p) return DXGI_ERROR_INVALID_CALL;
+  if (enP >= 8) return DXGI_ERROR_INVALID_CALL;
+  int outer = !enP++; if (outer && mListo && !(f & DXGI_PRESENT_TEST)) { candado(c); cuadro(c); LABF(c); posaDib(); }
+  h = p(c,a,f); enP--; return h;
+}
+static HRESULT WINAPI hP1(IDXGISwapChain1 *c, UINT a, UINT f, const DXGI_PRESENT_PARAMETERS *param) {
+  PresentFn p = NULL; Present1Fn p1 = NULL; HRESULT h;
+  if (!lookupChain((IDXGISwapChain *)c, &p, &p1) || !p1) return DXGI_ERROR_INVALID_CALL;
+  if (enP >= 8) return DXGI_ERROR_INVALID_CALL;
+  int outer = !enP++; if (outer && mListo && !(f & DXGI_PRESENT_TEST)) { candado((IDXGISwapChain *)c); cuadro((IDXGISwapChain *)c); LABF((IDXGISwapChain *)c); posaDib(); }
+  h = p1(c,a,f,param); enP--; return h;
+}
+/* Copy only a documented interface extent, never read arbitrary adjacent vtables. */
+static void **suTabla(void **t, size_t count) {
+  void **base = calloc(count + 1,sizeof *base); void **n = base ? base+1 : NULL; SIZE_T got = 0;
+  if (!n) return NULL;
+  ReadProcessMemory(GetCurrentProcess(),t-1,base,sizeof *base,&got);
+  if (!ReadProcessMemory(GetCurrentProcess(), t, n, count * sizeof *n, &got) || got != count * sizeof *n) { free(base); return NULL; }
+  return n;
+}
+static void enCadena(IDXGISwapChain *c) {
+  IDXGISwapChain1 *c1 = NULL; DXGI_SWAP_CHAIN_DESC q; RECT rect; DWORD pid = 0;
+  if (FAILED(IDXGISwapChain_GetDesc(c,&q)) || !q.OutputWindow ||
+      !GetWindowThreadProcessId(q.OutputWindow,&pid) || pid != GetCurrentProcessId() ||
+      !GetClientRect(q.OutputWindow,&rect) || rect.right < 400 || rect.bottom < 400) return;
+  /* Determine the supported interface extent without truncating a newer vtable. */
+  const GUID *newer[] = { &IID_IDXGISwapChain2, &IID_IDXGISwapChain3, &IID_IDXGISwapChain4 };
+  int newest = 0; void *extra = NULL;
+  for (int j = 0; j < 3; j++) if (SUCCEEDED(IDXGISwapChain_QueryInterface(c,newer[j],&extra))) {
+    int same = extra == (void *)c; ((IUnknown *)extra)->lpVtbl->Release((IUnknown *)extra); extra = NULL;
+    if (same) newest = j + 2;
+  }
+  int dos = SUCCEEDED(IDXGISwapChain_QueryInterface(c,&IID_IDXGISwapChain1,(void **)&c1)) && (void *)c1 == (void *)c;
+  SUELTA(c1);
+  AcquireSRWLockExclusive(&chainLock);
+  void **t = *(void ***)c;
+  int i; for (i = 0; i < 32; i++) if (chains[i].chain == c || !chains[i].chain) break;
+  if (i == 32 || chains[i].chain || t[8] == (void *)hPr) { ReleaseSRWLockExclusive(&chainLock); return; }
+  /* SwapChain1 has methods 0..28; base SwapChain has methods 0..17. */
+  /* SwapChain2/3/4 have 36/40/41 methods. */
+  void **n = suTabla(t, newest == 4 ? 41 : newest == 3 ? 40 : newest == 2 ? 36 : dos ? 29 : 18);
+  if (!n || !n[8] || (dos && !n[22])) { if (n) free(n-1); ReleaseSRWLockExclusive(&chainLock); return; }
+  chains[i].chain = c; chains[i].table = n; chains[i].present = (PresentFn)n[8]; chains[i].present1 = dos ? (Present1Fn)n[22] : NULL;
+  n[8] = (void *)hPr; if (dos) n[22] = (void *)hP1;
+  if (InterlockedCompareExchangePointer((void *volatile *)c,n,t) != t) { memset(&chains[i],0,sizeof chains[i]); if (n) free(n-1); ReleaseSRWLockExclusive(&chainLock); return; }
+  InterlockedExchange(&enganchado,1); ReleaseSRWLockExclusive(&chainLock);
+  nota("Picture ready (game swap chain only; shared overlay table untouched)");
+}
+static HRESULT (WINAPI *oFab)(REFIID, void **);
+static HRESULT (WINAPI *oCS)(IDXGIFactory *, IUnknown *, DXGI_SWAP_CHAIN_DESC *, IDXGISwapChain **);
+static HRESULT WINAPI hCS(IDXGIFactory *f, IUnknown *d, DXGI_SWAP_CHAIN_DESC *q, IDXGISwapChain **c) { HRESULT h = oCS(f,d,q,c); if (SUCCEEDED(h) && c && *c && q) enCadena(*c); return h; }
+static HRESULT WINAPI hFab(REFIID r, void **o) {
+  HRESULT h = oFab(r,o);
+  if (SUCCEEDED(h) && o && *o) {
+    /* Patch only the factory instance, and keep its complete existing method
+     * table. Its table is shared with no other factory after replacement. */
+    AcquireSRWLockExclusive(&chainLock);
+    void **t = *(void ***)*o;
+    if (t && t[10] != (void *)hCS && (!oCS || oCS == t[10])) {
+      /* Factory interfaces can expose newer methods; preserve the original
+       * factory table using the known vtable size from QueryInterface. */
+      struct { const GUID *iid; size_t count; } interfaces[] = {
+        { &IID_IDXGIFactory7,32 }, { &IID_IDXGIFactory6,30 }, { &IID_IDXGIFactory5,29 },
+        { &IID_IDXGIFactory4,28 }, { &IID_IDXGIFactory3,26 }, { &IID_IDXGIFactory2,25 },
+        { &IID_IDXGIFactory1,14 }
+      };
+      size_t count = 12;
+      for (int j = 0; j < sizeof interfaces / sizeof interfaces[0]; j++) {
+        IUnknown *x = NULL;
+        if (SUCCEEDED(((IUnknown *)*o)->lpVtbl->QueryInterface((IUnknown *)*o,interfaces[j].iid,(void **)&x))) {
+          int same = x == (IUnknown *)*o; x->lpVtbl->Release(x);
+          if (same) { count = interfaces[j].count; break; }
+        }
+      }
+      void **n = suTabla(t,count);
+      if (n) { oCS = (void *)t[10]; n[10] = (void *)hCS; if (InterlockedCompareExchangePointer((void *volatile *)*o,n,t) != t) free(n-1); }
+    }
+    ReleaseSRWLockExclusive(&chainLock);
+  }
+  return h;
+}
+typedef HRESULT (WINAPI *CreateSwapFn)(IDXGIAdapter *,D3D_DRIVER_TYPE,HMODULE,UINT,const D3D_FEATURE_LEVEL *,UINT,UINT,const DXGI_SWAP_CHAIN_DESC *,IDXGISwapChain **,ID3D11Device **,D3D_FEATURE_LEVEL *,ID3D11DeviceContext **);
+static CreateSwapFn oldCreateSwap;
+static HRESULT WINAPI gameCreateSwap(IDXGIAdapter *a,D3D_DRIVER_TYPE t,HMODULE m,UINT f,const D3D_FEATURE_LEVEL *l,UINT n,UINT ver,const DXGI_SWAP_CHAIN_DESC *q,IDXGISwapChain **c,ID3D11Device **d,D3D_FEATURE_LEVEL *fl,ID3D11DeviceContext **x) {
+  HRESULT h = oldCreateSwap(a,t,m,f,l,n,ver,q,c,d,fl,x);
+  if (SUCCEEDED(h) && c && *c) enCadena(*c);
+  return h;
+}
+static void esperaCadena(void) {
+  B *b = (B *)GetModuleHandleW(NULL); IMAGE_NT_HEADERS64 *n = (void *)(b + ((IMAGE_DOS_HEADER *)b)->e_lfanew); IMAGE_IMPORT_DESCRIPTOR *d; DWORD v = n->OptionalHeader.DataDirectory[1].VirtualAddress;
+  if (!v) return;
+  for (d = (void *)(b + v); d->Name; d++) if (d->OriginalFirstThunk) {
+    const char *dll = (char *)b + d->Name;
+    int dxgi = !_stricmp(dll,"dxgi.dll"), d3d = !_stricmp(dll,"d3d11.dll");
+    if (!dxgi && !d3d) continue;
+    ULONGLONG *o = (void *)(b+d->OriginalFirstThunk), *a = (void *)(b+d->FirstThunk);
+    for (; *o; o++,a++) if (!(*o >> 63)) {
+      const char *name = (char *)b+*o+2;
+      if (dxgi && !oFab && (!strcmp(name,"CreateDXGIFactory") || !strcmp(name,"CreateDXGIFactory1"))) { oFab = (void *)*a; pon((Q)a,hFab); }
+      if (d3d && !oldCreateSwap && !strcmp(name,"D3D11CreateDeviceAndSwapChain")) { oldCreateSwap = (CreateSwapFn)*a; pon((Q)a,gameCreateSwap); }
+    }
+  }
+}
 static void queMando(void) { UINT n = 0, i; RAWINPUTDEVICELIST *l; int s = 0, otro = 0; GetRawInputDeviceList(NULL, &n, sizeof *l); if (n && (l = malloc(n * sizeof *l))) { n = GetRawInputDeviceList(l, &n, sizeof *l); for (i = 0; n != (UINT)-1 && i < n; i++) { RID_DEVICE_INFO d; UINT z = d.cbSize = sizeof d; if (l[i].dwType == RIM_TYPEHID && GetRawInputDeviceInfoW(l[i].hDevice, RIDI_DEVICEINFO, &d, &z) != (UINT)-1 && d.hid.usUsagePage == 1 && (d.hid.usUsage == 5 || d.hid.usUsage == 4)) { if (d.hid.dwVendorId == 0x54c) s = 1; else if (d.hid.dwVendorId == 0x57e) otro = 3; } } free(l); } detec = s ? 1 : otro; ponBotones(0); }
 #ifndef MANDOS
 #define MANDOS 0x142351ac0ull
 #define SCE 0x1432db0c0ull
 #endif
-static void menuPrepara(void) { wchar_t *b; esperaCadena(); GetModuleFileNameW(yo, ini, MAX_PATH - 5); b = wcsrchr(ini, L'.'); if (b) *b = 0; wcscat(ini, L".ini"); AJUSTES[0].val = GetPrivateProfileIntW(L"Menu", L"Language", 0, ini); if (AJUSTES[0].val < 0 || AJUSTES[0].val > NI) AJUSTES[0].val = 0; CAPA[0].val = GetPrivateProfileIntW(L"Menu", L"Hood", 1, ini) & 3; capucha = CAPA[0].val; { int i, g = GetPrivateProfileIntW(L"Menu", L"HoodWhen", 15, ini); for (i = 0; i < 5; i++) quiero[T_CPEL + i] = g >> i & 1; } quiero[T_PANU] = GetPrivateProfileIntW(L"Menu", L"Neckerchief", 0, ini) != 0; quiero[T_ABRI] = GetPrivateProfileIntW(L"Menu", L"TemplarCoat", 0, ini) != 0; /* the game starts with its own outfit */ { wchar_t f_[MAX_PATH], *b_; int de = 0; wcscpy(f_, ini); if ((b_ = wcsrchr(f_, L'\\'))) { wcscpy(b_ + 1, L"AC-Rogue-Menu-Background.ini"); de = GetPrivateProfileIntW(L"Weapons", L"RedBlades", 0, f_); wcscpy(b_ + 1, L"AC-Rogue-Red-Blades.asi"); if (GetFileAttributesW(f_) != INVALID_FILE_ATTRIBUTES) de = 1; } quiero[T_ROJA] = GetPrivateProfileIntW(L"Menu", L"RedBlades", de, ini) != 0; } ROPERO[0].val = ropaK = GetPrivateProfileIntW(L"Menu", L"Outfit", 0, ini) % LISTAS[0].n; ROPERO[1].val = armaK[0] = GetPrivateProfileIntW(L"Menu", L"Sword", 0, ini) % LISTAS[1].n; ROPERO[2].val = armaK[1] = GetPrivateProfileIntW(L"Menu", L"Pistols", 0, ini) % LISTAS[2].n; quiero[T_SINR] = GetPrivateProfileIntW(L"Menu", L"ClearEagleMarks", 0, ini) != 0; quiero[T_CTOD] = GetPrivateProfileIntW(L"Menu", L"HoodEveryOutfit", 1, ini) != 0; _snwprintf(iniHud, MAX_PATH, L"%ls", ini); b = wcsrchr(iniHud, L'\\'); if (b) wcscpy(b + 1, L"AC-Rogue-Menu-Background.ini"); { int g = GetPrivateProfileIntW(L"Menu", L"Buttons", -1, iniHud); OPMAPA->val = GetPrivateProfileIntW(L"HUD", L"ChartMinimap", 1, iniHud) & 3; AJUSTES[1].val = GetPrivateProfileIntW(L"Menu", L"Follow", 0, ini) ? 0 : g >= 0 && g < 4 ? g + 1 : GetPrivateProfileIntW(L"Menu", L"Buttons", 0, ini) % 5; estilo = AJUSTES[1].val ? AJUSTES[1].val - 1 : 0; } teclaAbrir = GetPrivateProfileIntW(L"Menu", L"Key", VK_F1, ini); if (teclaAbrir < 1 || teclaAbrir > 254) teclaAbrir = VK_F1; teclaMas = GetPrivateProfileIntW(L"Menu", L"KeyWith", 0, ini) & 7; padAbrir = GetPrivateProfileIntW(L"Menu", L"Controller", 0x30, ini) & 0x3f3ff; if (!padAbrir) padAbrir = 0x30; { wchar_t v[24]; int i; Q x; GetPrivateProfileStringW(L"Menu", L"Character", L"0", v, 24, ini); x = _wcstoui64(v, 0, 10); for (i = 1; i < NCARAS; i++) if (CARAS[i].id == x) { OPCARA->val = i; lookId = x; } } clima = OPCLIMA->val = GetPrivateProfileIntW(L"Menu", L"Weather", 5, ini) % 6; dureza = OPDUREZA->val = GetPrivateProfileIntW(L"Menu", L"EnemyStrength", 0, ini) % 3; cuentaIni(0); cuentaLista = 1; oGS = *(GetSt *)MANDOS; pon(MANDOS, hGS);
+static void menuPrepara(void) { wchar_t *b; esperaCadena(); GetModuleFileNameW(yo, ini, MAX_PATH - 5); b = wcsrchr(ini, L'.'); if (b) *b = 0; wcscat(ini, L".ini"); playerOnlyRedBlades = GetPrivateProfileIntW(L"Compatibility",L"PlayerOnlyRedBlades",0,ini)!=0; nota("Red blades mode: %s",playerOnlyRedBlades ? "experimental player-only" : "safe atlas; restart after toggling"); AJUSTES[0].val = GetPrivateProfileIntW(L"Menu", L"Language", 0, ini); if (AJUSTES[0].val < 0 || AJUSTES[0].val > NI) AJUSTES[0].val = 0; CAPA[0].val = GetPrivateProfileIntW(L"Menu", L"Hood", 1, ini) & 3; capucha = CAPA[0].val; { int i, g = GetPrivateProfileIntW(L"Menu", L"HoodWhen", 15, ini); for (i = 0; i < 5; i++) quiero[T_CPEL + i] = g >> i & 1; } quiero[T_PANU] = GetPrivateProfileIntW(L"Menu", L"Neckerchief", 0, ini) != 0; quiero[T_ABRI] = GetPrivateProfileIntW(L"Menu", L"TemplarCoat", 0, ini) != 0; /* the game starts with its own outfit */ { wchar_t f_[MAX_PATH], *b_; int de = 0; wcscpy(f_, ini); if ((b_ = wcsrchr(f_, L'\\'))) { wcscpy(b_ + 1, L"AC-Rogue-Menu-Background.ini"); de = GetPrivateProfileIntW(L"Weapons", L"RedBlades", 0, f_); wcscpy(b_ + 1, L"AC-Rogue-Red-Blades.asi"); if (GetFileAttributesW(f_) != INVALID_FILE_ATTRIBUTES) de = 1; } quiero[T_ROJA] = GetPrivateProfileIntW(L"Menu", L"RedBlades", de, ini) != 0; } ROPERO[0].val = ropaK = GetPrivateProfileIntW(L"Menu", L"Outfit", 0, ini) % LISTAS[0].n; ROPERO[1].val = armaK[0] = GetPrivateProfileIntW(L"Menu", L"Sword", 0, ini) % LISTAS[1].n; ROPERO[2].val = armaK[1] = GetPrivateProfileIntW(L"Menu", L"Pistols", 0, ini) % LISTAS[2].n; quiero[T_SINR] = GetPrivateProfileIntW(L"Menu", L"ClearEagleMarks", 0, ini) != 0; quiero[T_CTOD] = GetPrivateProfileIntW(L"Menu", L"HoodEveryOutfit", 1, ini) != 0; _snwprintf(iniHud, MAX_PATH, L"%ls", ini); b = wcsrchr(iniHud, L'\\'); if (b) wcscpy(b + 1, L"AC-Rogue-Menu-Background.ini"); { int g = GetPrivateProfileIntW(L"Menu", L"Buttons", -1, iniHud); OPMAPA->val = GetPrivateProfileIntW(L"HUD", L"ChartMinimap", 1, iniHud) & 3; AJUSTES[1].val = GetPrivateProfileIntW(L"Menu", L"Follow", 0, ini) ? 0 : g >= 0 && g < 4 ? g + 1 : GetPrivateProfileIntW(L"Menu", L"Buttons", 0, ini) % 5; estilo = AJUSTES[1].val ? AJUSTES[1].val - 1 : 0; } teclaAbrir = GetPrivateProfileIntW(L"Menu", L"Key", VK_F1, ini); if (teclaAbrir < 1 || teclaAbrir > 254) teclaAbrir = VK_F1; teclaMas = GetPrivateProfileIntW(L"Menu", L"KeyWith", 0, ini) & 7; padAbrir = GetPrivateProfileIntW(L"Menu", L"Controller", 0x30, ini) & 0x3f3ff; if (!padAbrir) padAbrir = 0x30; { wchar_t v[24]; int i; Q x; GetPrivateProfileStringW(L"Menu", L"Character", L"0", v, 24, ini); x = _wcstoui64(v, 0, 10); for (i = 1; i < NCARAS; i++) if (CARAS[i].id == x) { OPCARA->val = i; lookId = x; } } clima = OPCLIMA->val = GetPrivateProfileIntW(L"Menu", L"Weather", 5, ini) % 6; dureza = OPDUREZA->val = GetPrivateProfileIntW(L"Menu", L"EnemyStrength", 0, ini) % 3; cuentaIni(0); cuentaLista = 1; oGS = *(GetSt *)MANDOS; if (oGS) pon(MANDOS, hGS);
 #ifdef LAB
   oLab = oGS; oGS = labGS;
 #endif
 }
-static DWORD WINAPI menuHilo(void *z) { int k; (void)z; for (k = 0; k < 120 && !juego && !enganchado; k++) Sleep(500); for (k = 0; k < 24 && !enganchado; k++) Sleep(500); if (!enganchado) nota("The picture of the game was not seen: looking for it"); for (k = 0; k < 20 && !enganchado && !engancha(); k++) Sleep(3000); if (k == 20) return 0; tapaDI(); mListo = 1; for (;;) { { static int intento, visto; static DWORD t; DWORD a = GetTickCount(); if (!t) t = a; if (nCuadro) { if (!visto) { visto = 1; nota("The game is drawing"); } } else if (a - t > 15000 && intento < 8) { t = a; intento++; nota("No pictures yet: hooking again (%d)", intento); engancha(); } } LeeS s = *(LeeS *)SCE; if (s && s != hSce) { oSce = s; pon(SCE, hSce); nota("PlayStation controllers ready"); } queMando(); hud = hayHud(); { static double u = -1; static DWORD tg; if (u < 0) u = cuenta[0]; if (cuenta[0] - u > 20 && GetTickCount() - tg > 30000) { tg = GetTickCount(); u = cuenta[0]; cuentaIni(1); } } Sleep(1500); } }
+static DWORD WINAPI menuHilo(void *z) { int k; (void)z; for (k = 0; k < 240 && !enganchado; k++) Sleep(500); if (!enganchado) { nota("Game swap chain not captured; shared DXGI hook deliberately disabled for Steam/RTSS/ReShade compatibility"); return 0; } if (GetPrivateProfileIntW(L"Compatibility",L"DirectInputHooks",1,ini)) tapaDI(); else nota("DirectInput hooks disabled by compatibility settings"); mListo = 1; for (;;) { { static int intento, visto; static DWORD t; DWORD a = GetTickCount(); if (!t) t = a; if (nCuadro) { if (!visto) { visto = 1; nota("The game is drawing"); } } else if (a - t > 15000 && !intento++) { nota("No game frames received; no shared hook will be installed"); } } LeeS s = *(LeeS *)SCE; if (s && s != hSce) { oSce = s; pon(SCE, hSce); nota("PlayStation controllers ready"); } queMando(); hud = hayHud(); { static double u = -1; static DWORD tg; if (u < 0) u = cuenta[0]; if (cuenta[0] - u > 20 && GetTickCount() - tg > 30000) { tg = GetTickCount(); u = cuenta[0]; cuentaIni(1); } } Sleep(1500); } }
