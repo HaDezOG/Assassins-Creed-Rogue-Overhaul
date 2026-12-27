@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <d3d11.h>
 #include <stdio.h>
+#include "../common/bc1_safety.h"
 #include <share.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -20,10 +21,18 @@ static const short HOJ[2][8][4] = { { {0, 224, 1024, 278}, {470, 278, 1024, 286}
 static u32 tine(u32 c, int brillo) { float r = (c >> 11) / 31.f, g = (c >> 5 & 63) / 63.f, b = (c & 31) / 31.f, l = r * .3f + g * .59f + b * .11f; if (brillo) { r = l; g = l * .16f; b = l * .15f; } else { r = .16f + l * .95f; g = l * l * .22f; b = l * l * .20f; } if (r > 1) r = 1; return (u32)(r * 31 + .5f) << 11 | (u32)(g * 63 + .5f) << 5 | (u32)(b * 31 + .5f); }
 static HRESULT STDMETHODCALLTYPE hT2(ID3D11Device *d, const D3D11_TEXTURE2D_DESC *t, const D3D11_SUBRESOURCE_DATA *s, ID3D11Texture2D **o) {
   void **v = (void **)d->lpVtbl; int k; for (k = 0; k < nDV - 1 && DV[k] != v; k++); if (!t || !s || !s->pSysMem || t->Format < 70 || t->Format > 72 || t->Width != 1024 || (t->Height != 1024 && t->Height != 256) || t->ArraySize != 1 || t->MipLevels < 1 || t->MipLevels > 12) return vT2[k](d, t, s, o);
-  u32 h = 2166136261u; for (int i = 0; i < 1024; i++) h = (h ^ ((const u8 *)s->pSysMem)[i]) * 16777619u; int cual = h == 0x8162b964 || h == 0x63b75c00 ? 0 : h == 0x47ae0a98 || h == 0x37b87ec7 ? 1 : -1, esp = h == 0x63b75c00 || h == 0x37b87ec7; if (cual < 0) return vT2[k](d, t, s, o);
-  D3D11_SUBRESOURCE_DATA n[12]; u8 *m[12] = {0}; UINT z; for (z = 0; z < t->MipLevels; z++) { UINT w = t->Width >> z, a = t->Height >> z; if (!w) w = 1; if (!a) a = 1; UINT bw = (w + 3) / 4, bh = (a + 3) / 4, x, y, p = s[z].SysMemPitch < bw * 8 ? bw * 8 : s[z].SysMemPitch; n[z] = s[z]; if (!(m[z] = malloc((size_t)p * bh))) continue; memcpy(m[z], s[z].pSysMem, (size_t)p * (bh - 1) + bw * 8); n[z].pSysMem = m[z];
-    for (y = 0; y < bh; y++) for (x = 0; x < bw; x++) { float X = (x * 4 + 2) * (1 << z), Y = (y * 4 + 2) * (1 << z); int q, si = 0; for (q = 0; q < 8; q++) si |= X >= HOJ[cual][q][0] && X < HOJ[cual][q][2] && Y >= HOJ[cual][q][1] && Y < HOJ[cual][q][3]; if (!si) continue; u8 *e = m[z] + y * p + x * 8; uint16_t *c = (uint16_t *)e; u32 *I = (u32 *)(e + 4), c0 = tine(c[0], esp), c1 = tine(c[1], esp); int cuatro = c[0] > c[1]; if (cuatro) { if (c0 == c1) { if (c1) c1--; else c0++; } if (c0 < c1) { u32 w2 = c0; c0 = c1; c1 = w2; *I ^= 0x55555555u; } } else if (c0 > c1) { if (c[0] == c[1]) c0 = c1; else c1 = c0; } c[0] = (uint16_t)c0; c[1] = (uint16_t)c1; } }
-  HRESULT r = vT2[k](d, t, n, o); for (z = 0; z < t->MipLevels; z++) free(m[z]); di("blades: sheet %d%s dyed", cual + 1, esp ? " (shine)" : ""); return r; }
+  if (s->SysMemPitch < ((t->Width + 3) / 4) * 8) return vT2[k](d, t, s, o);
+  u32 h = 2166136261u; for (int i = 0; i < 1024; i++) h = (h ^ ((const u8 *)s->pSysMem)[i]) * 16777619u; int cual = h == 0x8162b964 || h == 0x63b75c00 ? 0 : h == 0x47ae0a98 || h == 0x37b87ec7 ? 1 : -1, esp = h == 0x63b75c00 || h == 0x37b87ec7; if (cual < 0 || !o || t->SampleDesc.Count != 1 || t->Width != (cual == 2 ? 512u : 1024u) || t->Height != (cual == 0 ? 1024u : cual == 1 ? 256u : 512u)) return vT2[k](d, t, s, o);
+  D3D11_SUBRESOURCE_DATA n[12]; u8 *m[12] = {0}; UINT z; for (z = 0; z < t->MipLevels; z++) { UINT w = t->Width >> z, a = t->Height >> z; if (!w) w = 1; if (!a) a = 1; UINT bw = (w + 3) / 4, bh = (a + 3) / 4, x, y, p = bw * 8; n[z] = s[z];
+    size_t row, rows; if (!s[z].pSysMem || !rogue_bc1_pitch(w,a,s[z].SysMemPitch,&row,&rows) || !(m[z] = malloc((size_t)p * bh))) goto original_texture;
+    for (y = 0; y < bh; y++) memcpy(m[z] + (size_t)y * p, (const u8 *)s[z].pSysMem + (size_t)y * s[z].SysMemPitch, p);
+    n[z].pSysMem = m[z]; n[z].SysMemPitch = p; n[z].SysMemSlicePitch = 0;
+    for (y = 0; y < bh; y++) for (x = 0; x < bw; x++) { float X = (x * 4 + 2) * (1 << z), Y = (y * 4 + 2) * (1 << z); int q, si = 0; for (q = 0; q < 8; q++) si |= X >= HOJ[cual][q][0] && X < HOJ[cual][q][2] && Y >= HOJ[cual][q][1] && Y < HOJ[cual][q][3]; if (!si) continue; u8 *e = m[z] + y * p + x * 8; uint16_t *c = (uint16_t *)e; u32 *I = (u32 *)(e + 4), c0 = tine(c[0], esp), c1 = tine(c[1], esp); rogue_bc1_endpoints(c[0],c[1],&c0,&c1,I); c[0] = (uint16_t)c0; c[1] = (uint16_t)c1; } }
+  HRESULT r = vT2[k](d, t, n, o); if (FAILED(r)) goto original_texture; for (z = 0; z < t->MipLevels; z++) free(m[z]); di("blades: sheet %d%s dyed", cual + 1, esp ? " (shine)" : ""); return r;
+original_texture:
+  for (z = 0; z < t->MipLevels; z++) free(m[z]);
+  return vT2[k](d, t, s, o);
+}
 static void engancha(ID3D11Device *d, int juego) { void **v = (void **)d->lpVtbl; int i; EnterCriticalSection(&cs); for (i = 0; i < nDV && DV[i] != v; i++); if (i == nDV && nDV < 4) { DV[i] = v; vT2[i] = v[SLOT(ID3D11Device, CreateTexture2D)]; MemoryBarrier(); nDV = i + 1; MemoryBarrier(); cambiaV(v, SLOT(ID3D11Device, CreateTexture2D), (void *)hT2); } if (juego) delJuego = 1; LeaveCriticalSection(&cs); if (juego) di("the game's graphics device found"); }
 static HRESULT WINAPI hCrea(IDXGIAdapter *a, D3D_DRIVER_TYPE t, HMODULE m, UINT f, const D3D_FEATURE_LEVEL *l, UINT n, UINT s, ID3D11Device **d, D3D_FEATURE_LEVEL *o, C **c) { HRESULT r = oCrea(a, t, m, f, l, n, s, d, o, c); if (SUCCEEDED(r) && d && *d) engancha(*d, 1); return r; }
 /* the game asks Windows for its device through a table of its own: ours goes first, so no texture is missed */

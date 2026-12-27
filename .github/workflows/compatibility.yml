@@ -1,0 +1,26 @@
+name: Compatibility regression build
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 binutils-mingw-w64-x86-64
+      - name: BC1 regression tests
+        run: cc -std=c11 -Wall -Wextra -Werror tests/test_bc1.c -o /tmp/test_bc1 && /tmp/test_bc1
+      - name: Build debug menu from existing fingerprints
+        run: |
+          mkdir -p "$PWD/test-plugins"
+          O="$PWD/test-plugins/AC-Rogue-Cheats.asi" sh trucos/haz.sh
+      - name: Build the HUD and standalone blades
+        run: |
+          x86_64-w64-mingw32-gcc -O2 -shared -static fondo/fondo.c -o test-plugins/AC-Rogue-Menu-Background.asi -lole32 -lwindowscodecs -luser32 -lgdi32
+          x86_64-w64-mingw32-gcc -O2 -shared -static hojas/hojas.c -o test-plugins/AC-Rogue-Red-Blades.asi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compatibility-test-plugins
+          path: test-plugins/*.asi
