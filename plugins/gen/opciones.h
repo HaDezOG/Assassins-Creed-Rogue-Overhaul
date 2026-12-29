@@ -45,6 +45,13 @@ typedef struct { const wchar_t *const *n; Op *o; int k; } Cat;
 #define C_(a, x) { a, x, sizeof x / sizeof *x }
 static Cat CATS[] = { C_(C_SHAY, SHAY), C_(C_GEAR, ROPERO), C_(C_HOOD, CAPA), C_(C_SHIP, BARCO), C_(C_PEOPLE, PERSONAS), C_(C_WORLD, MUNDO), C_(C_TRAVEL, VIAJE), C_(C_ITEMS, COSAS), C_(C_STATS, DATOS), C_(C_SETTINGS, AJUSTES) };
 #define NC ((int)(sizeof CATS / sizeof *CATS))
+/* Editions: [Menu] Edition = 1 Light, 2 Standard, 3 Complete (also when it isn't written). The options never move from their place in the lists: the ones that aren't in an edition are just not shown, and what they turn on doesn't start */
+static const char *const EDI_N[] = { "?", "Light", "Standard", "Complete" };
+static int opVe(const Op *o) { if (edicion < 3 && o->tipo == SINO && o->t == T_TREPA) return 0; if (edicion < 2 && (o == OPSIGILO || o == &AJUSTES[5] || o == OPAGATEC || o == OPCARA || o == &ROPERO[5] || (o->tipo == SINO && (o->t == T_ROT || o->t == T_CAGA || o->t == T_ROJA)))) return 0; return 1; }
+static int catVe(int c) { return edicion > 1 || CATS[c].o != PERSONAS; }
+static int catN(int c) { int i, n = 0; for (i = 0; i < CATS[c].k; i++) n += opVe(CATS[c].o + i); return n; }
+static int filaDe(int c, int i) { int j, n = 0; for (j = 0; j < i; j++) n += opVe(CATS[c].o + j); return n; } /* the row where option i is drawn */
+static int opDe(int c, int r) { int i; for (i = 0; i < CATS[c].k; i++) if (opVe(CATS[c].o + i) && !r--) return i; return -1; } /* and the option of a row */
 /* Time of day: the clock of the game itself */
 #define HORA (*(volatile float *)D(118))
 #define OPHORA (&MUNDO[3])

@@ -76,7 +76,7 @@ static Q ente(Q c){ Q a,b; return leeq(c+0x130,&a)&&a&&leeq(a+0x30,&b)?b:0; }
 
 /* ---- ordenes ---- */
 enum{ T_VIDA,T_AIRE,T_INVIS,T_BINV,T_MUNI,T_VIENTO,T_BVIDA,T_CINE,T_CPEL,T_CCOR,T_CESC,T_CCIN,T_CTIM,T_CTOD,T_SINR,T_ABRI,T_PANU,T_ROJA,T_SOCIO,T_CAGA,T_ROT,T_SES,T_TREPA,NT }; static const char*NOM[NT]={"vida","aire","invisible","barcoinvisible","municion","viento","barcovida","cinematicas","capcombate","capcorrer","capescondido","capcinematica","captimon","captodas","sinmarcas","abrigo","panuelo","rojas","socios","capagachado","rotulo","sesion","climb anything"}; static volatile LONG quiero[NT];
-static double sesVel(void);
+static int edicion = 3; /* see opciones.h */ static double sesVel(void);
 #include <math.h>
 #include "sesion.h"
 
@@ -273,7 +273,7 @@ static void trabaja(void){
   { static ULONGLONG tl; if(t-tl>700){ tl=t; int l=snprintf(labo,sizeof labo,"inv=%d aire=%d barco=%llx pos=%.1f %.1f %.1f ",E_INV(e),E_AIRE(e),barco(c),*(float*)(c+0x50),*(float*)(c+0x54),*(float*)(c+0x58)); Q z=((Q(*)(Q))D(93))(objeto); l+=snprintf(labo+l,sizeof labo-l,"invis=%d ",z?*(B*)(z+0x48):-1); { Q a=barco(c); if(a){ Q s=((Q(*)(Q,int))D(55))(a,0); l+=snprintf(labo+l,sizeof labo-l,"bvisible=%d ",s?*(B*)(s+0x7e4):-1); s=((Q(*)(Q,Q))D(8))(a,((Q(*)(void))D(61))()); if(s) l+=snprintf(labo+l,sizeof labo-l,"viento=%d ",(*(B(***)(Q))s)[0x3b0/8](s)); } { Q t2=((Q(*)(Q))D(92))(objeto); l+=snprintf(labo+l,sizeof labo-l,"timon=%llx ",t2); if(t2)a=t2; } if(a){ Q s=((Q(*)(Q,int))D(56))(a,0); if(s) l+=snprintf(labo+l,sizeof labo-l,"binv=%d ",(*(B(***)(Q))s)[0x338/8](s)); } } for(int k=1;k<81;k++){ int n=0,m=0; ee=e; if(F_CUENTA(&ee,k,&n)==3) continue; ee=e; F_TOPE(&ee,k,&m); if(n||m) l+=snprintf(labo+l,sizeof labo-l,"%d=%d/%d ",k,n,m); } } }
 #endif
   culpa=P_VIAJA; if(roto[culpa]<3) sigue(c); culpa=P_CAPUCHA; if(roto[culpa]<3){ cuidaCap(c); sigueGesto(c); } culpa=P_TODAS; if(roto[culpa]<3&&!lookId) capTodas(c,quiero[T_CTOD]&&(cine(0)<=0||quiero[T_CCIN])); culpa=P_CARA; if(roto[culpa]<3) disSigue(c); culpa=P_GENTE; if(roto[culpa]<3){ llegan(c); if(quiero[T_SINR]) sinMarcas(c); { static ULONGLONG ta; if(t-ta>200){ ta=t; if(peleando(c)){ tPelea=t; if(tRapido) normal("a fight started"); } } } if(!lookId && calma() && entero(c))abrigo(c,quiero[T_ABRI]); { int era=culpa; culpa=P_SIGILO; if(roto[P_SIGILO]<3) { V4 da,g; Q m; Q at=0; if(agaAnda(cap(c),donde(c),t,&da)&&leeq(c+0x18,&at)&&!at/* on a deck that moves he stays with it */&&!agaTapado&&!agaDentro&&!peleando(c)&&leeq(c+0x70,&m)&&m){ V4 p=donde(c),d={da.x-p.x,da.y-p.y,0,0},a=p; float l=sqrtf(d.x*d.x+d.y*d.y); if(l>.001f&&l<.3f){ d.x/=l;d.y/=l; a.z+=.7f; if(!rayo(m,a,d,l+.55f,&g)&&suelo(c,da,.6f,.7f,&g)&&fabsf(g.z-p.z)<.35f){ pon4(c,da); agaPuesto(da); } } } } if(roto[P_SIGILO]<3){ V4 da,g; Q m; culpa=P_SIGILO; if(cabAnda(donde(c),t,&da)&&!peleando(c)&&cine(0)<=0&&leeq(c+0x70,&m)&&m){ V4 p=donde(c),d={da.x-p.x,da.y-p.y,0,0},a=p; float l=sqrtf(d.x*d.x+d.y*d.y); if(l>.001f&&l<.2f){ d.x/=l;d.y/=l; a.z+=.7f; if(!rayo(m,a,d,l+.5f,&g)&&suelo(c,da,.6f,.7f,&g)&&fabsf(g.z-p.z)<.35f){ pon4(c,da); cabPuesto(da); } } } } if(quiero[T_TREPA]&&roto[P_TREPA]<3){ culpa=P_TREPA; trepaJuego(c,t); } culpa=era; } { static int conAga; Q hc=cap(c); /* put on for crouching, it stays with the hood until the hood goes down: never one without the other */ if(agachado&&quiero[T_CAGA]) conAga=1; else if(conAga&&(!hc||!puesta(hc)||!quiero[T_CAGA])) conAga=0; panuelo(c,(quiero[T_PANU]||conAga)&&!lookId); } cuidaRopa(c); cuidaArmas(c); culpa=T_ROJA; if(roto[T_ROJA]<3) cuidaRojas(c); culpa=P_GENTE; { static ULONGLONG last; if(t-last>=100||agaPide||cargando||(tL1&&t-tL1<120)||agaSilba||reclama||prHaz){ last=t; unsigned states[16];int valid=estados(c,states);
- int hidden=valid && (states[0]&128);
+ int hidden=valid && (states[0]&128); agaArma=valid && states[6]>>23&1;
  static int cover;
  { static int eraAga; if(eraAga!=agachado){ eraAga=agachado; rojaMueve=t; } } if(valid && !!hidden!=cover){cover=!!hidden; rojaMueve=t;nota("Native concealment: %s%s",cover?"enter":"leave",agachado?" (crouched by hand)":"");}
  crouchReady=0; culpa=P_SIGILO;
@@ -285,7 +285,7 @@ static void trabaja(void){
 #endif
   { static LONG dh; if(huecos!=dh){ dh=huecos; if(dh<20) nota("The game read an empty entry of its graphics list: skipped (%d)",(int)dh); } }
   { static ULONGLONG ts_; static V4 ps; if(quiero[T_SES]&&t-ts_>=100){ float v=0; V4 p=donde(c); unsigned es[16]; int oc=estados(c,es)&&(es[0]&128), ti=poAlTimon=!!((Q(*)(Q))D(92))(objeto); if(ts_&&t-ts_<600) v=lejos(p,ps)*1000/(t-ts_); ps=p; ts_=t; sesMundo(ti?"at the helm":poAhora!=PO_SUELO?PO_N[poAhora]:agachado?"crouched":v>3.7f?"running":v>.4f?"walking":"standing",peleando(c),cine(0)>0,oc,p.x,p.y,p.z,v,lookId,ropaK); } }
-  if(quiero[T_SES]){ acTic(t); int era_=culpa; culpa=P_CENSO; if(roto[P_CENSO]<3) censo(c,t); culpa=era_; zonaSigue(c,t,!!((Q(*)(Q))D(92))(objeto)); } if(verSi()) poMira(); verEstados(c); if(t-tPide<1500){ static ULONGLONG tb; if(t-tb>250){ tb=t; buscaBarco(c,barco(c)); } }
+  if(quiero[T_SES]){ acTic(t); int era_=culpa; culpa=P_CENSO; if(roto[P_CENSO]<3&&edicion>1) censo(c,t); culpa=era_; zonaSigue(c,t,!!((Q(*)(Q))D(92))(objeto)); } if(verSi()) poMira(); verEstados(c); if(t-tPide<1500){ static ULONGLONG tb; if(t-tb>250){ tb=t; buscaBarco(c,barco(c)); } }
   static ULONGLONG tm; while(cf<ci){ Orden o=cola[cf%32]; cf++; culpa=-1; hazlo(&o,c,e); tm=0; } culpa=P_COSAS;
   if(quiero[T_MUNI]&&roto[T_MUNI]<3&&t-tM>500){ tM=t; rellena(e); }
   if(t-tm>600){ tm=t; for(int i=0;i<6;i++){ int n=0; ee=e; F_CUENTA(&ee,MAT[i],&n); hayMat[i]=n; n=0; ee=e; if(F_TOPE(&ee,MAT[i],&n)==3) n=0; topeMat[i]=n; } }
@@ -374,7 +374,7 @@ static DWORD WINAPI hilo(void*z){ (void)z;
  buscaTodo();
   if(!nFalta) agaPrepara();
  if(nFalta){ nota("Incomplete game match: gameplay hooks disabled"); return 0; }
- if(!arrNivel){ const B*m_=(const B*)GetModuleHandleA(0); const IMAGE_NT_HEADERS*n_=(const void*)(m_+((const IMAGE_DOS_HEADER*)m_)->e_lfanew); const IMAGE_SECTION_HEADER*s_=IMAGE_FIRST_SECTION(n_); siBusca(m_+s_->VirtualAddress,s_->Misc.VirtualSize); }
+ if(!arrNivel&&edicion>1){ const B*m_=(const B*)GetModuleHandleA(0); const IMAGE_NT_HEADERS*n_=(const void*)(m_+((const IMAGE_DOS_HEADER*)m_)->e_lfanew); const IMAGE_SECTION_HEADER*s_=IMAGE_FIRST_SECTION(n_); siBusca(m_+s_->VirtualAddress,s_->Misc.VirtualSize); }
  if(arrNivel){ nota("Ready, without the world"); return 0; }
 #ifdef LAB
  oCL=pon(0x142a8b720+8*3,hCL); oNC=pon(0x143153e58+0x30,hNC); oCC=pon(0x142a8b720+8*8,hCC); oRH=pon(0x142ac9280+8*8,hRH); oFi=pon(0x1429c9eb0+8*21,hFi); pon(0x1429c9fd0+8*21,hFi); pon(0x1429ca0f0+8*21,hFi);

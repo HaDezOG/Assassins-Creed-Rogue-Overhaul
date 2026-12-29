@@ -73,3 +73,7 @@ En la revisión 27, la capucha bajaba nada más dejar de correr. Si justo entonc
 Sale al lado del botón del juego, en el idioma del juego, y solo mientras el juego dibuja su propio minimapa. En menús, mapa, tiendas, escenas y cargas no aparece. Tampoco cuando no hace falta: solo con soldados cerca o unos segundos al agacharte.
 
 El código está en [`plugins/gen/sigilo.h`](../plugins/gen/sigilo.h), y sus pruebas en [`plugins/sigilo_prueba.c`](../plugins/sigilo_prueba.c).
+
+## El mismo botón, con un arma en la mano
+
+Mantén Círculo (B en Xbox) para enfundar. Después mantenlo otra vez para abrir cofres, registrar cuerpos, usar puertas, tomar el timón o empezar misiones. Una línea bajo los botones del juego lo recuerda mientras lleva el arma fuera y no hay pelea.

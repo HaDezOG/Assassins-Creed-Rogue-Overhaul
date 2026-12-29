@@ -4,7 +4,7 @@
  * so he moves the same way, but guards can still see him, from nearer: the game already multiplies their sight by a number of its own while somebody is asking.
  * Everything is a count, so a real bush and this one never get in each other's way. Nothing is ever asked twice. */
 /* Hanging and still: a tap of the button that lets go whistles, and holding it lets go. The whistle is in reclamo.h */
-static int agaCuelga = 1; static volatile LONG agaOculto; static volatile ULONGLONG agaColg;
+static volatile int agaArma; /* a weapon in his hand: state 215 of the game, seen going on with the attack and off each time the button was held */ static int agaCuelga = 1; static volatile LONG agaOculto; static volatile ULONGLONG agaColg;
 #define AGA_COLGADO (agaCuelga && GetTickCount64() - agaColg < 350)
 static int agaSilbaSi = 1; static ULONGLONG agaSono; static struct { Q h, c; int si, nivel; float *vista[5], v0[5]; int quitaV; ULONGLONG silb; } aga = { .nivel = 1 };
 static volatile LONG agaPide, agaTapado, agaDentro, agaSilba; static volatile ULONGLONG agaCerca; /* soldiers near */ static volatile ULONGLONG agaCasi; /* nothing against it but he is in the middle of something */ /* and inside a real bush, where it whistles */ /* on a wall or in a bush the game uses those buttons for something else */ static volatile ULONGLONG agaCorre, agaRapido, agaPelea; /* asked to run upright, asked to run crouched, in a fight */

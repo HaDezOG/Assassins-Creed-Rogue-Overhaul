@@ -73,3 +73,7 @@ In revision 27, the hood came down as soon as he stopped running. If you aimed r
 It shows beside the button of the game, in the language of the game, and only while the game draws its own minimap. It does not appear in menus, the map, shops, scenes or loading screens. Nor when it is not needed: only with soldiers near, or for a few seconds when you crouch.
 
 The code is in [`plugins/gen/sigilo.h`](../plugins/gen/sigilo.h), and its tests in [`plugins/sigilo_prueba.c`](../plugins/sigilo_prueba.c).
+
+## The same button, with a weapon in his hand
+
+Hold Circle (B on Xbox) to put the weapon away. Then hold it again to open chests, search bodies, use doors, take the helm or start missions. A line under the buttons of the game says so while he has the weapon out and there is no fight.
