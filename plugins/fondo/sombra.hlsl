@@ -1,11 +1,13 @@
-Texture2D t:register(t0);Texture2D es:register(t1);Texture2D br:register(t2);SamplerState s:register(s0);cbuffer c:register(b0){float T,A,I,H;float Luz,Mov,Nieve,Niebla;float Tela,Foco,Gam,Rojo;float Pau,Sin,Com,z1;}
+Texture2D t:register(t0);Texture2D es:register(t1);Texture2D br:register(t2);SamplerState s:register(s0);cbuffer c:register(b0){float T,A,I,H;float Luz,Mov,Nieve,Niebla;float Tela,Foco,Gam,Rojo;float Pau,Sin,Com,z1;float Enc,Alt,z2,z3;}
 struct S{float4 p:SV_Position;float2 u:TEXCOORD0;};
 S V(uint i:SV_VertexID){S o;o.u=float2((i<<1)&2,i&2);o.p=float4(o.u*float2(2,-2)+float2(-1,1),0,1);return o;}
 float h1(float2 p){p=frac(p*float2(123.34,456.21));p+=dot(p,p+45.32);return frac(p.x*p.y);}
 float2 h2(float2 p){float n=h1(p);return float2(n,h1(p+n+7.1));}
 float no(float2 p){float2 i=floor(p),f=frac(p);f=f*f*(3-2*f);return lerp(lerp(h1(i),h1(i+float2(1,0)),f.x),lerp(h1(i+float2(0,1)),h1(i+1),f.x),f.y);}
 float fb(float2 p){float v=0,a=.5;for(int i=0;i<5;i++){v+=a*no(p);p=mul(float2x2(1.6,1.2,-1.2,1.6),p)+3.7;a*=.5;}return v;}
-float2 cu(float2 u){float r=A/I;return r>1?float2(u.x,u.y/r+Foco*(1-1/r)):float2((u.x-.5)*r+.5,u.y);}
+/* Enc 0: fills the screen, 1: the whole picture, 2: at its own size. Never stretched */
+float2 llena(float2 u){float r=A/I;return r>1?float2(u.x,u.y/r+Foco*(1-1/r)):float2((u.x-.5)*r+.5,u.y);}
+float2 cu(float2 u){float r=A/I;if(Enc>1.5)return (u-.5)*float2(H*A,H)/float2(Alt*I,Alt)+.5;if(Enc>.5)return r>1?float2((u.x-.5)*r+.5,u.y):float2(u.x,(u.y-.5)/r+.5);return llena(u);}
 float copos(float2 u,float e,float v,float b,float n){float2 q=float2(u.x*A,u.y)*e;q.x+=T*v*.55+sin(T*.35+n)*.35;q.y-=T*v;float2 i=floor(q),f=frac(q)-.5;float2 r=h2(i+n*17.3);if(r.x<.45)return 0;float2 o=(r-.5)*.62;o.x+=sin(T*(.6+r.y)+r.x*40)*.09;float2 d=f-o;d=float2(d.x*.89+d.y*.45,d.y*.89-d.x*.45);d.y*=.55;float g=(.035+.05*r.y)*(1+b);return smoothstep(g,g*(.25-.2*b),length(d))*(.45+.55*r.y);}
 float3 tela(float2 u){ /* no picture: crimson sailcloth and smoke, all drawn here */
  float2 v=float2((u.x-.5)*A,u.y);float d=fb(v*float2(.9,.7)+float2(T*.012,2))-.5;float x=v.x*(1+.12*v.y)+d*.55+sin(v.y*2.2+T*.21)*.035*Mov;
@@ -16,13 +18,14 @@ float3 tela(float2 u){ /* no picture: crimson sailcloth and smoke, all drawn her
 float4 F(S i):SV_Target{
  if(z1>.5){ /* behind the big map: only sea, the same as in the chart */ float2 g=i.p.xy/H*1.6;bool cl=z1>2.5;float pa=no(g*26)*.5+no(g*71)*.3+no(g*190)*.2;bool os=z1>1.5&&!cl;float3 k=os?float3(.060,.064,.072)*(.90+.22*pa):(cl?lerp(float3(.80,.70,.51),float3(.93,.86,.69),pa)*float3(.52,.70,.72):float3(.235,.275,.315)*(.92+.16*pa));float wa=(1-smoothstep(.02,.12,abs(frac((g.y+sin(g.x*40)*.006)*30)-.5)))*step(.45,no(g*18+3));k=lerp(k,k*(os?1.55:.8),wa*.5);
   float ha=1-smoothstep(-.01,.19,abs(frac((i.p.x+i.p.y)/H*46)-.5));k*=lerp(.86,.73,ha);float y=i.p.y/H,x=abs((i.p.x-H*A*.5)/H);if(x>.8889)k*=y<.11?.31:y<.30?lerp(.31,.95,smoothstep(.10,.27,y)):y<.78?1:lerp(1,.31,smoothstep(.78,.935,y));return float4(k,1);}
- float2 u=i.u,m=float2(sin(T*.23),sin(T*.17+1.3))*Mov;float zo=1.045+.02*sin(T*.11)*Mov;float2 q=(cu(u)-.5)/zo+.5;
+ float2 u=i.u,m=float2(sin(T*.23),sin(T*.17+1.3))*Mov;float zo=Enc>.5?1:1.045+.02*sin(T*.11)*Mov;float2 q=(cu(u)-.5)/zo+.5;
  float bo=smoothstep(.30,.47,abs(q.x-.5));float cen=1-smoothstep(.0,.26,length((q-float2(.5,.42))*float2(1.25,.55)));
  q+=m*float2(.0045,.003)*(1-2.6*bo-1.1*cen);
  float3 b=t.SampleLevel(s,q,2).rgb;float ro=saturate((b.r-max(b.g,b.b))*3.2);float ve=ro*smoothstep(.09,.17,abs(q.x-.5))*(1-bo)*smoothstep(.13,.3,q.y);
  q+=float2(sin(q.y*21+T*1.5+q.x*9)*.0024,sin(q.x*17+T*1.15)*.0016)*ve*Tela*Mov;
  float3 k=t.Sample(s,q).rgb;if(Sin>0)k=tela(u);if(Pau>0){float3 y=0;for(int j=0;j<8;j++){float w=j*.7854;y+=t.SampleLevel(s,q+float2(cos(w),sin(w))*float2(.0065,.011),3.2).rgb;}k=lerp(k,y/8,.9*Pau);k=lerp(k,k*float3(1.45,.8,.8),Pau*saturate((k.r-max(k.g,k.b))*4));}if(Com>0){float3 y=0;for(int j2=0;j2<12;j2++){float w=j2*.5236,ra2=(j2&1)?1:.55;y+=t.SampleLevel(s,q+float2(cos(w),sin(w))*float2(.017,.030)*ra2,4.4).rgb;}if(Sin>0)y=k*12;y/=12;float ro4=saturate((y.r-max(y.g,y.b))*4);float g4=dot(y,float3(.3,.59,.11));y=lerp(float3(.045,.055,.07)+g4*float3(.17,.185,.21),float3(.30,.018,.026)*(.35+1.1*y.r),ro4);k=lerp(k,y,Com);}
  if(Rojo>0){float te=smoothstep(0,.4,Rojo);k=lerp(k,tela(u),te);ro*=1-te;ve*=1-te;} /* title screen: the crimson cloth with the cross. The picture is for the menu */
+ if(Enc>.5&&Sin<=0){ /* around it, the same picture out of focus */ float2 bq=abs(q-.5);float2 an=max(fwidth(q),1e-5);float de=saturate((.5-bq.x)/an.x+.5)*saturate((.5-bq.y)/an.y+.5);float3 al2=0;for(int j3=0;j3<8;j3++){float w3=j3*.7854;al2+=t.SampleLevel(s,llena(u)+float2(cos(w3),sin(w3))*.03,5).rgb;}k=lerp(al2/8*.32,k,de);}
  k*=1+ve*.16*sin(q.x*19-T*1.6+q.y*7)*Tela;
  float re=dot(k,float3(.3,.59,.11));float fo=(1-ro)*smoothstep(.35,.75,re)*(1-cen);
  float n=fb(float2(u.x*A*1.5-T*.05,u.y*2.2+T*.012)),n2=fb(float2(u.x*A*2.6+T*.075,u.y*3.4-n));float ni=smoothstep(.35,.95,n*.65+n2*.5)*(smoothstep(.35,1.05,u.y)*.75+fo*.35);

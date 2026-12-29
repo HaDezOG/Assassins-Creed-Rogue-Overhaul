@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/logo.svg" alt="Rogue Overhaul" width="100%"></p>
 
-<p align="center"><img src="docs/hero.jpg" alt="New version 2.11.5: your Rogue, your way. Light, Standard and the launcher" width="100%"></p>
+<p align="center"><img src="docs/hero.jpg" alt="Rogue Overhaul 2.11.6 R32, release candidate. Promotional art made with AI, not an in-game capture" width="100%"></p>
 
 <p align="center">
 <a href="https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/HaDezOG/Assassins-Creed-Rogue-Overhaul?style=for-the-badge&labelColor=0b1219&color=9c1f22&label=version"></a>
@@ -49,6 +49,12 @@ One file, [`RogueOverhaul-Setup.exe`](https://github.com/HaDezOG/Assassins-Creed
 **[Install guide in 12 languages](docs/install.md)**
 
 <p align="center"><img src="docs/launcher-card-en.jpg" alt="Launcher" width="1000"></p>
+
+#### Your own menu background
+
+<p align="center"><img src="docs/background-en.png" alt="The Menu background page of the launcher" width="860"></p>
+
+Two new ones come with 2.11.6: a Templar frigate by an iceberg, and an expedition at dawn for the Story tile. In the launcher, **Menu background** lets you choose them, go back to the one of the game, or add your own PNG, JPG or BMP (you can also drop it on the window). See it first, and set the fit, the brightness, the movement and the snow. It is never stretched, and updating or repairing keeps yours. By hand, it is in `plugins/AC-Rogue-Menu-Background.ini`. *Both pictures were made with AI for this mod, under the direction of HaDezOG.*
 
 #### Crouching
 
@@ -262,7 +268,7 @@ The animation of the game goes at 1.4 m/s whatever speed it is told. So he is mo
 | Version | What came |
 | --- | --- |
 | **2.11.5** | The whistle of the game itself, that calls the guards nearby and works while hanging. The crouch button gives way to missions, the helm, chests and points. Red blades that stay red. A start that protects itself. Three packages: Light, Standard and Experimental |
-| **2.11.6** | The game no longer closes on starting with ReShade and the Ubisoft overlay. Whole health bars. A launcher that finds the saves of Ubisoft Connect and explains more crashes. [Known problems](docs/problems.md) |
+| **2.11.6** | The game no longer closes on starting with ReShade and the Ubisoft overlay. A debug menu where one press does one thing. Two new menu backgrounds, or your own, from the launcher. Whole health bars. [Known problems](docs/problems.md) |
 | **2.11.4** | The launcher, mods by other authors with a switch, saves that come back by themselves, crouching, the game language and exit from the menu |
 | **2.11.3** | The debug menu no longer closes the game in versions of it other than the one it was made with |
 | **2.11.2** | The map, the HUD and the menus work again on a clean game |
@@ -317,7 +323,7 @@ For Windows 10 (64-bit) and 11. For Linux and Steam Deck, see [docs/linux.md](do
 | --- | --- | --- |
 | **Light** | Frame rate, widescreen and ultrawide, maps, HUD, menus and the debug menu | [Latest release](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/latest) |
 | **Standard** | Light, plus controller buttons, sharper textures, red blades, characters, crouching and the whistle | [Latest release](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/latest) |
-| **Experimental** | Standard, plus climbing anything and the Templar outfit. Still being tested | [Pre-release](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.5-r30-experimental) |
+| **Experimental** | Standard, plus climbing anything and the Templar outfit. Still being tested | [Pre-release](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.6-r32) |
 
 **You already have the mod?** The same button updates it, whatever your version. Your settings, your picture and the parts you had switched off stay as they were, and the old files are kept in `_RogueOverhaul_backup`.
 
@@ -421,7 +427,7 @@ And everybody who downloads it, endorses it and comments on [Nexus Mods](https:/
 
 ## Español
 
-<p align="center"><img src="docs/hero-es.jpg" alt="Nueva versión 2.11.5: tu Rogue, a tu manera. Light, Standard y el launcher" width="100%"></p>
+<p align="center"><img src="docs/hero-es.jpg" alt="Rogue Overhaul 2.11.6 R32, versión candidata. Arte promocional hecho con IA, no es una captura del juego" width="100%"></p>
 
 <p align="center"><b>Juega como Haytham, sal a la tormenta, llama a tus aliados y abre el mapa de un capitán. Todo en el juego que ya tienes.</b></p>
 
@@ -460,6 +466,12 @@ Un solo archivo, [`RogueOverhaul-Setup.exe`](https://github.com/HaDezOG/Assassin
 **[Guía de instalación en 12 idiomas](docs/install.md)**
 
 <p align="center"><img src="docs/launcher-card-es.jpg" alt="Launcher" width="1000"></p>
+
+#### Tu propio fondo del menú
+
+<p align="center"><img src="docs/background-es.png" alt="La página Fondo del menú del launcher" width="860"></p>
+
+La 2.11.6 trae dos nuevos: una fragata templaria junto a un iceberg, y una expedición al amanecer para la tarjeta de Historia. En el launcher, **Fondo del menú** te deja elegirlos, volver al del juego o añadir tu PNG, JPG o BMP (también puedes soltarlo en la ventana). Míralo antes y ajusta el encaje, el brillo, el movimiento y la nieve. Nunca se deforma, y actualizar o reparar conserva el tuyo. A mano, está en `plugins/AC-Rogue-Menu-Background.ini`. *Las dos imágenes se hicieron con IA para este mod, bajo la dirección de HaDezOG.*
 
 #### Agacharse
 
@@ -673,7 +685,7 @@ La animación del juego va a 1,4 m/s, se le diga la velocidad que se le diga. As
 | Versión | Qué llegó |
 | --- | --- |
 | **2.11.5** | El silbido del propio juego, que atrae a los guardias cercanos y funciona colgado. El botón de agacharse cede el paso a misiones, timón, cofres y puntos. Espadas rojas que no vuelven a las normales. Un arranque que se protege solo. Tres paquetes: Light, Standard y Experimental |
-| **2.11.6** | El juego ya no se cierra al arrancar con ReShade y el overlay de Ubisoft. Barras de salud enteras. Un launcher que encuentra las partidas de Ubisoft Connect y explica más cierres. [Problemas conocidos](docs/problems.md) |
+| **2.11.6** | El juego ya no se cierra al arrancar con ReShade y el overlay de Ubisoft. Un menú debug donde una pulsación hace una cosa. Dos fondos nuevos para el menú, o el tuyo, desde el launcher. Barras de salud enteras. [Problemas conocidos](docs/problems.md) |
 | **2.11.4** | El launcher, mods de otros autores con interruptor, partidas que vuelven solas, agacharse, y el idioma del juego y salir desde el menú |
 | **2.11.3** | El menú debug ya no cierra el juego en versiones distintas a la que se usó para hacerlo |
 | **2.11.2** | El mapa, el HUD y los menús vuelven a funcionar en un juego limpio |
@@ -728,7 +740,7 @@ Para Windows 10 (64 bits) y 11. Para Linux y Steam Deck, mira [docs/linux.md](do
 | --- | --- | --- |
 | **Light** | FPS, pantalla ancha y ultrawide, mapas, HUD, menús y el menú debug | [Última versión](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/latest) |
 | **Standard** | Light, más botones del mando, texturas más nítidas, espadas rojas, personajes, agacharse y silbar | [Última versión](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/latest) |
-| **Experimental** | Standard, más escalar cualquier cosa y el traje templario. Sigue en pruebas | [Pre-release](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.5-r30-experimental) |
+| **Experimental** | Standard, más escalar cualquier cosa y el traje templario. Sigue en pruebas | [Pre-release](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.6-r32) |
 
 **¿Ya tienes el mod?** El mismo botón lo pone al día, tengas la versión que tengas. Tus ajustes, tu imagen y las partes que tenías apagadas se quedan igual, y los archivos viejos se guardan en `_RogueOverhaul_backup`.
 

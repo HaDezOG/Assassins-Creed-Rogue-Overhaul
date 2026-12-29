@@ -29,9 +29,9 @@ sh compila.sh /tmp/check
 The debug menu and the map are built with `sh plugins/compila.sh`, and the launcher with `sh launcher/compila.sh`. They have to give these (2.11.6, revision 32):
 
 ```
-72c2a12c851ff9f82685dcab05ff7c68b3cd623bf9a59db9a45682dc818709c6  RogueOverhaul-Setup.exe
-2851b91888ed9ad6a10bef32920708eecc196b5fcb36251c484e264cc813bbae  AC-Rogue-Cheats.asi
-f86d1d36b1cf04df729d719c8ae4c682dae27e1eb2df7d5c46a065dd62ee5831  AC-Rogue-Menu-Background.asi
+a161cc6d91e50f244a550c38cb327ed4d09999134003311e90f77e4ee038bccc  RogueOverhaul-Setup.exe
+5a714015face7c50aeb9a59c1b89da23cbc9f13eec0c87f376488adc068b6d0f  AC-Rogue-Cheats.asi
+871ff02775556536704ada2e56f6f404591a2d4007933f355e633a5f04e365ac  AC-Rogue-Menu-Background.asi
 4ecd9de7d1098ca99a7fc3ac80597c32bdf0a09660898ce00705a775b746ea8f  AC-Rogue-Menu-Pointer.asi
 0091d635d4bdbf60f0cefe92c1615e61e164008fff78a99d1165d179b05c4a60  AC-Rogue-Sharp-Textures.asi
 ```

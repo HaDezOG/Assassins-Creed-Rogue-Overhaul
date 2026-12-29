@@ -24,6 +24,8 @@ for n, (nom, fs, cambia, trepa, en, es) in ED.items():
     x = {'dinput8.dll': (P/'dinput8.dll').read_bytes(), 'plugins/RogueOverhaul-LICENSES.txt': (P/'LICENSES.txt').read_bytes(), 'plugins/AC-Rogue-Menu-Background.jpg': (P/'fondo-16x9.jpg').read_bytes()}
     for f in fs: x['plugins/' + f] = (P/'plugins'/f).read_bytes()
     x['plugins/AC-Rogue-Cheats.ini'] = ini(n, cambia, trepa)
+    for f in sorted((P/'plugins/Backgrounds').glob('*.jpg')): x['plugins/Backgrounds/' + f.name] = f.read_bytes()
+    x['plugins/Backgrounds/Custom/LEEME - README.txt'] = (P/'plugins/Backgrounds/Custom-README.txt').read_bytes()
     if n == 3:
         for f in ('AC-Rogue-Templar-Outfit.asi', 'AC-Rogue-Templar-Outfit.ini'): x['plugins/' + f] = (traje/f).read_bytes()
     ben = '' if n == 1 else '\nCircle (B on Xbox): a tap crouches. With a weapon in your hand, hold it to put the weapon away; then hold it again to open chests, search bodies, use doors, the helm or start missions. The screen reminds you.\n'

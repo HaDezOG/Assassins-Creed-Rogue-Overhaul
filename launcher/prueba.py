@@ -137,4 +137,21 @@ ck('detector: avisa de los plugins que hacen lo mismo',any('same as this mod: AC
 ck('detector: archivo desconocido no es un archivo ajeno',diag(U('14:36:31'))==['The game closed at a place not known yet [1] 2026-12-29T14:36:31'] and 'not known' in diag(DX+U('14:00:00',o='0000000000001234'))[0])
 d=diag('== AC-Rogue-Cheats.log  (w)\n15:34:27 Safe start 2: it did not get there\n'); ck('detector: el mod esta en descanso',len(d)==1 and 'resting: AC-Rogue-Cheats.asi' in d[0])
 new(); run('install'); put('plugins/AC-Rogue-Start.txt','2.11.6-r32 2 s\r\n'); run('repair'); ck('reparar: el mod vuelve a probarlo todo','plugins/AC-Rogue-Start.txt' not in snap())
+# fondos
+from PIL import Image as Im
+bg=lambda n:run('bg','/file:%d'%n)
+FI='plugins/AC-Rogue-Menu-Background.ini'
+new(); run('install'); B_=[k for k in snap() if 'Backgrounds' in k]; ck('fondos: se instalan los tres',len(B_)==3 and states()==['0']*8)
+r=[bg(0)[1].split(': ')[1] for _ in range(4)]; ck('fondos: pasa por todos y vuelve',r==['Arctic Templar Expedition','Templar Crimson','As the game','Templar Arctic Storm'] and 'Enabled = 1' in snap()[FI].decode().replace('Enabled=1','Enabled = 1'))
+r=[bg(1)[1].split(': ')[1] for _ in range(4)]; ck('fondos: la tarjeta de Historia tambien',r==['Templar Arctic Storm','Templar Crimson','As the game','Arctic Templar Expedition'])
+for k_,z_ in ((2,3),(3,6),(4,3),(5,2)): r=[bg(k_)[1] for _ in range(z_)]; ck('fondos: la fila %d da la vuelta'%k_,len(set(r))==z_)
+os.makedirs('/tmp/ro test/mias',exist_ok=True); Im.new('RGB',(320,180),(200,20,20)).save('/tmp/ro test/mias/mi ñandú #1.png'); Im.new('RGB',(64,64)).save('/tmp/ro test/mias/b.bmp'); open('/tmp/ro test/mias/rota.jpg','w').write('no soy una imagen')
+r=run('bgadd','/file:'+W('/tmp/ro test/mias/mi ñandú #1.png')); c_=[k for k in snap() if '/Custom/' in k]; t_=snap()[FI].decode(); ck('fondos: anade la tuya, con un nombre que el juego pueda leer',r[0]==0 and len(c_)==1 and c_[0].isascii() and c_[0].split('/')[-1] in t_)
+a=len(c_); run('bgadd','/file:'+W('/tmp/ro test/mias/mi ñandú #1.png')); ck('fondos: la misma dos veces no se repite',len([k for k in snap() if '/Custom/' in k])==1); ck('fondos: y un bmp',run('bgadd','/file:'+W('/tmp/ro test/mias/b.bmp'))[0]==0)
+t_=snap()[FI]; r=run('bgadd','/file:'+W('/tmp/ro test/mias/rota.jpg')); ck('fondos: una rota se rechaza y no cambia nada',r[0]==1 and "can't be opened" in r[1] and snap()[FI]==t_)
+m_={k:v for k,v in snap().items() if '/Custom/' in k}; run('install'); run('repair'); ck('fondos: actualizar y reparar conservan las tuyas y tu eleccion',{k:v for k,v in snap().items() if '/Custom/' in k}==m_ and snap()[FI]==t_)
+run('bgdef'); ck('fondos: predeterminado',bg(0)[1].split(': ')[1]=='Arctic Templar Expedition' and len([k for k in snap() if '/Custom/' in k])==2); run('uninstall'); ck('fondos: desinstalar deja solo las tuyas',{k:v for k,v in snap().items() if 'Backgrounds' in k}==m_)
+import subprocess as sp
+new(); run('install'); viejo=sp.run(['git','-C',here if 'here' in globals() else '.','show','ef8dc44:payload/fondo-21x9.jpg'],capture_output=True).stdout; vst=sp.run(['git','show','ef8dc44:payload/plugins/AC-Rogue-Menu-Background-Story.jpg'],capture_output=True).stdout; put('plugins/AC-Rogue-Menu-Background.jpg',viejo); put('plugins/AC-Rogue-Menu-Background-Story.jpg',vst); shutil.rmtree(R+'/plugins/Backgrounds'); s_=states()[2]; run('install'); b=snap(); ck('fondos: quien viene de la 30 recibe los nuevos',len(viejo)>1e6 and s_=='1' and b['plugins/AC-Rogue-Menu-Background.jpg']==pay('fondo-16x9.jpg') and b['plugins/AC-Rogue-Menu-Background-Story.jpg']==pay('plugins/AC-Rogue-Menu-Background-Story.jpg') and states()==['0']*8)
+put('plugins/AC-Rogue-Menu-Background.jpg','mia'); run('install'); r=[bg(0)[1].split(': ')[1] for _ in range(5)]; ck('fondos: la imagen que ya tenia sale como suya',snap()['plugins/AC-Rogue-Menu-Background.jpg']==b'mia' and 'Yours' in r and 'Templar Arctic Storm' in r)
 print('Fallos:',bad); sys.exit(bad)

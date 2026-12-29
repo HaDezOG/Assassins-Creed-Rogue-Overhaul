@@ -226,6 +226,9 @@ NOT INCLUDED: their authors do not allow it. You download them from their page a
 - AC3 NPC Musket And Axe, by Shadowghost7
   https://www.nexusmods.com/assassinscreedrogue/mods/484
 
+MENU PICTURES
+- Templar Arctic Storm and Arctic Templar Expedition: made with AI for Rogue Overhaul, under the direction of HaDezOG. They may be shared with the mod.
+
 THANKS
 - AnvilToolkit, by Kamzik123, the tool these mods are made with. It is not included nor needed to install them.
   https://www.nexusmods.com/site/mods/455
