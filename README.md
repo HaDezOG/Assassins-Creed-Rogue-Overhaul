@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/logo.svg" alt="Rogue Overhaul" width="100%"></p>
 
-<p align="center"><img src="docs/hero.jpg" alt="New update 2.11.4: crouch anywhere and whistle from the rooftops" width="100%"></p>
+<p align="center"><img src="docs/hero.jpg" alt="New version 2.11.5: your Rogue, your way. Light, Standard and the launcher" width="100%"></p>
 
 <p align="center">
 <a href="https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/HaDezOG/Assassins-Creed-Rogue-Overhaul?style=for-the-badge&labelColor=0b1219&color=9c1f22&label=version"></a>
@@ -253,7 +253,7 @@ The animation of the game goes at 1.4 m/s whatever speed it is told. So he is mo
 
 **Tested on** Windows 11 at 2560x1080, with an RTX 5060 Ti and a DualSense. Other resolutions and cards have not been tried here: if something looks wrong on yours, open an issue.
 
-**Tried in the game, and not yet:** revision 28 was played twice on the PC above, the first time for 10 minutes with six mods at once and no crash. Crouching with a tap, the whistle on a deck and on a roof, the hood with the neckerchief and the settings that come back all worked. Revision 29 changes the sign beside the button and cleans two plugins: that passed its simulated tests and is still to be played. That is why it comes out first as a pre-release.
+**Tried in the game, and not yet:** revision 30 was played on the PC above on 29 December 2026. Crouching, the whistle standing and hanging, and climbing bare walls worked. Seen only in simulated tests: the line that reminds you to put the weapon away, the last corrections to climbing (that is why it is in the Experimental package) and the safe start on a PC where the game closed.
 
 **Not in:** changing ships, combat stances and emotes. There is no way found yet to do them that works.
 
@@ -261,6 +261,7 @@ The animation of the game goes at 1.4 m/s whatever speed it is told. So he is mo
 
 | Version | What came |
 | --- | --- |
+| **2.11.5** | The whistle of the game itself, that calls the guards nearby and works while hanging. The crouch button gives way to missions, the helm, chests and points. Red blades that stay red. A start that protects itself. Three packages: Light, Standard and Experimental |
 | **2.11.4** | The launcher, mods by other authors with a switch, saves that come back by themselves, crouching, the game language and exit from the menu |
 | **2.11.3** | The debug menu no longer closes the game in versions of it other than the one it was made with |
 | **2.11.2** | The map, the HUD and the menus work again on a clean game |
@@ -274,6 +275,16 @@ The animation of the game goes at 1.4 m/s whatever speed it is told. So he is mo
 | **1.x** | Sea chart HUD, red and black menus, ultrawide |
 
 </details>
+
+### Help testing it
+
+This revision was corrected with what happened while playing it: crashes, missions that would not start, blades that changed colour, walls that let go. The same can be done with your game. If you have a moment, please try:
+
+1. **A new game**, up to the first time you walk freely.
+2. **The save you already have**, above all if it closed with an earlier version. Keep a copy first; the launcher makes one before you play.
+3. Crouching, whistling, opening a chest, starting a mission and taking the helm.
+
+If it closes, open an [issue](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues) with your Windows, your graphics card, where you bought the game, whether it was a new or an old save, and these files from `plugins`: `AC-Rogue-Session.log`, `AC-Rogue-Cheats.log` and `AC.Rogue.PatchFix.log`. "It works for me" helps too.
 
 <a name="en-trust"></a>
 
@@ -294,6 +305,14 @@ The animation of the game goes at 1.4 m/s whatever speed it is told. So he is mo
 3. Press **Play**. **F1**, or **Back + Start** on the controller, opens the menu.
 
 For Windows 10 (64-bit) and 11. For Linux and Steam Deck, see [docs/linux.md](docs/linux.md).
+
+**Prefer to copy and replace?** Three packages for the same thing: close the game, copy `dinput8.dll` and `plugins` next to `ACC.exe`, and play.
+
+| Package | What it has | Where |
+| --- | --- | --- |
+| **Light** | Frame rate, widescreen and ultrawide, maps, HUD, menus and the debug menu | [Latest release](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/latest) |
+| **Standard** | Light, plus controller buttons, sharper textures, red blades, characters, crouching and the whistle | [Latest release](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/latest) |
+| **Experimental** | Standard, plus climbing anything and the Templar outfit. Still being tested | [Pre-release](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.5-r30-experimental) |
 
 **You already have the mod?** The same button updates it, whatever your version. Your settings, your picture and the parts you had switched off stay as they were, and the old files are kept in `_RogueOverhaul_backup`.
 
@@ -397,7 +416,7 @@ And everybody who downloads it, endorses it and comments on [Nexus Mods](https:/
 
 ## Español
 
-<p align="center"><img src="docs/hero-es.jpg" alt="Nueva actualización 2.11.4: agáchate donde quieras y silba desde los tejados" width="100%"></p>
+<p align="center"><img src="docs/hero-es.jpg" alt="Nueva versión 2.11.5: tu Rogue, a tu manera. Light, Standard y el launcher" width="100%"></p>
 
 <p align="center"><b>Juega como Haytham, sal a la tormenta, llama a tus aliados y abre el mapa de un capitán. Todo en el juego que ya tienes.</b></p>
 
@@ -640,7 +659,7 @@ La animación del juego va a 1,4 m/s, se le diga la velocidad que se le diga. As
 
 **Probado en** Windows 11 a 2560x1080, con una RTX 5060 Ti y un DualSense. Otras resoluciones y tarjetas no se han probado aquí: si algo se ve mal en la tuya, abre un issue.
 
-**Lo probado en el juego y lo que falta:** la revisión 28 se jugó dos veces en ese PC, la primera 10 minutos con seis mods a la vez y sin cierres. Funcionaron agacharse de un toque, el silbido en una cubierta y en un tejado, la capucha con el pañuelo y los ajustes que vuelven. La 29 cambia el rótulo junto al botón y limpia dos plugins: pasó sus pruebas simuladas y falta jugarla. Por eso sale primero como versión preliminar.
+**Lo probado en el juego y lo que falta:** la revisión 30 se jugó en ese PC el 29 de diciembre de 2026. Funcionaron agacharse, el silbido de pie y colgado, y escalar paredes lisas. Solo se vieron en pruebas simuladas: la línea que recuerda enfundar, las últimas correcciones de la escalada (por eso va en el paquete Experimental) y el arranque seguro en un PC donde el juego se cerraba.
 
 **No está:** cambiar de barco, posturas de combate y gestos. Aún no hay una forma de hacerlo que funcione.
 
@@ -648,6 +667,7 @@ La animación del juego va a 1,4 m/s, se le diga la velocidad que se le diga. As
 
 | Versión | Qué llegó |
 | --- | --- |
+| **2.11.5** | El silbido del propio juego, que atrae a los guardias cercanos y funciona colgado. El botón de agacharse cede el paso a misiones, timón, cofres y puntos. Espadas rojas que no vuelven a las normales. Un arranque que se protege solo. Tres paquetes: Light, Standard y Experimental |
 | **2.11.4** | El launcher, mods de otros autores con interruptor, partidas que vuelven solas, agacharse, y el idioma del juego y salir desde el menú |
 | **2.11.3** | El menú debug ya no cierra el juego en versiones distintas a la que se usó para hacerlo |
 | **2.11.2** | El mapa, el HUD y los menús vuelven a funcionar en un juego limpio |
@@ -661,6 +681,16 @@ La animación del juego va a 1,4 m/s, se le diga la velocidad que se le diga. As
 | **1.x** | HUD de carta náutica, menús en rojo y negro, pantalla ancha |
 
 </details>
+
+### Ayúdame a probarlo
+
+Esta revisión se corrigió con lo que pasó al jugarla: cierres, misiones que no empezaban, espadas que cambiaban de color, paredes que te soltaban. Se puede hacer lo mismo con tu juego. Si tienes un rato, prueba:
+
+1. **Una partida nueva**, hasta que camines libremente por primera vez.
+2. **La partida que ya tienes**, sobre todo si se cerraba con una versión anterior. Guarda antes una copia; el launcher hace una antes de jugar.
+3. Agacharte, silbar, abrir un cofre, empezar una misión y tomar el timón.
+
+Si se cierra, abre un [issue](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues) con tu Windows, tu tarjeta gráfica, dónde compraste el juego, si la partida era nueva o vieja, y estos archivos de `plugins`: `AC-Rogue-Session.log`, `AC-Rogue-Cheats.log` y `AC.Rogue.PatchFix.log`. Un «a mí me funciona» también ayuda.
 
 <a name="es-trust"></a>
 
@@ -681,6 +711,14 @@ La animación del juego va a 1,4 m/s, se le diga la velocidad que se le diga. As
 3. Pulsa **Iniciar partida**. **F1**, o **Back + Start** en el mando, abre el menú.
 
 Para Windows 10 (64 bits) y 11. Para Linux y Steam Deck, mira [docs/linux.md](docs/linux.md#español).
+
+**¿Prefieres copiar y reemplazar?** Tres paquetes para lo mismo: cierra el juego, copia `dinput8.dll` y `plugins` junto a `ACC.exe`, y juega.
+
+| Paquete | Qué trae | Dónde |
+| --- | --- | --- |
+| **Light** | FPS, pantalla ancha y ultrawide, mapas, HUD, menús y el menú debug | [Última versión](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/latest) |
+| **Standard** | Light, más botones del mando, texturas más nítidas, espadas rojas, personajes, agacharse y silbar | [Última versión](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/latest) |
+| **Experimental** | Standard, más escalar cualquier cosa y el traje templario. Sigue en pruebas | [Pre-release](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.5-r30-experimental) |
 
 **¿Ya tienes el mod?** El mismo botón lo pone al día, tengas la versión que tengas. Tus ajustes, tu imagen y las partes que tenías apagadas se quedan igual, y los archivos viejos se guardan en `_RogueOverhaul_backup`.
 

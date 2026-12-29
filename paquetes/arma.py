@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""The three packages to copy and replace: Light, Standard and Complete (beta).
-python3 paquetes/arma.py LEEME.txt folder-with-AC-Rogue-Templar-Outfit out-folder"""
+"""The three packages to copy and replace: Light, Standard and Experimental.
+python3 paquetes/arma.py folder-with-AC-Rogue-Templar-Outfit out-folder"""
 import sys, zipfile, hashlib, pathlib
-R = pathlib.Path(__file__).resolve().parent.parent; P = R/'payload'; leeme, traje, sale = map(pathlib.Path, sys.argv[1:4]); V = '2.11.5-r30'
+R = pathlib.Path(__file__).resolve().parent.parent; P = R/'payload'; leeme = R/'paquetes/LEEME.txt'; traje, sale = map(pathlib.Path, sys.argv[1:3]); V = '2.11.5-r30'
 BASE = ['AC-Rogue-Cheats.asi', 'AC-Rogue-Menu-Background.asi', 'AC-Rogue-Menu-Background.ini', 'AC-Rogue-Menu-Background-Story.jpg', 'AC.Rogue.PatchFix.asi', 'AC.Rogue.PatchFix.ini']
 MAS = ['AC-Rogue-Controller.asi', 'AC-Rogue-Menu-Pointer.asi', 'AC-Rogue-Menu-Pointer.ini', 'AC-Rogue-Sharp-Textures.asi', 'AC-Rogue-Sharp-Textures.ini']
+LLEVA = {1: 'FPS-Ultrawide-HUD-Maps-DebugMenu', 2: 'Light-Controller-Textures-RedBlades-Characters-Crouch-Whistle', 3: 'Standard-ClimbAnything-TemplarOutfit'}
 ED = {
  1: ('Light', BASE, dict(Enabled=0, Whistle=0, Label=0, RedBlades=0, HoodCrouch=0), 0, 'LIGHT: frame rate, widescreen and ultrawide, map, HUD, menus and the debug menu. No crouching, no whistle, no characters.', 'LIGHT: FPS, pantalla ancha y ultrawide, mapa, HUD, menús y el menú debug. Sin agacharse, sin silbido y sin personajes.'),
  2: ('Standard', BASE + MAS, {}, 0, 'STANDARD: everything in Light, plus controller buttons, Templar pointer, sharper textures, red blades, characters, crouching and the whistle.', 'STANDARD: todo lo de Light, más botones del mando, puntero templario, texturas más nítidas, espadas rojas, personajes, agacharse y silbar.'),
- 3: ('Complete-beta', BASE + MAS, {}, 1, 'COMPLETE (BETA): everything in Standard, plus climbing anything and the Templar outfit (off until you turn it on). It is still being tested: use it if you want the newest things and can put up with a fault.', 'COMPLETE (BETA): todo lo de Standard, más escalar cualquier cosa y el traje templario (apagado hasta que lo enciendas). Sigue en pruebas: úsala si quieres lo más nuevo y no te importa encontrar algún fallo.')}
+ 3: ('Experimental', BASE + MAS, {}, 1, 'EXPERIMENTAL: everything in Standard, plus climbing anything and the Templar outfit (off until you turn it on). It is still being tested: use it if you want the newest things and can put up with a fault.', 'EXPERIMENTAL: todo lo de Standard, más escalar cualquier cosa y el traje templario (apagado hasta que lo enciendas). Sigue en pruebas: úsala si quieres lo más nuevo y no te importa encontrar algún fallo.')}
 def ini(n, cambia, trepa):
     out = []
     for l in (P/'plugins/AC-Rogue-Cheats.ini').read_text().split('\n'):
         k = l.split('=')[0].strip(); out.append(f'{k}={cambia[k]}' if '=' in l and k in cambia else l)
-        if l.strip() == '[Menu]': out += [f'Edition={n}'] + (['ClimbAnything=1'] if trepa else [])
-    return '\r\n'.join(x.rstrip('\r') for x in out).encode()
+        if k == 'Edition': out[-1] = f'Edition={n}'; out += ['ClimbAnything=1'] if trepa else []
+    assert f'Edition={n}' in out; return '\r\n'.join(x.rstrip('\r') for x in out).encode()
 t = leeme.read_text(encoding='utf-8-sig').replace('\r\n', '\n'); sale.mkdir(parents=True, exist_ok=True); sumas = []
 for n, (nom, fs, cambia, trepa, en, es) in ED.items():
     x = {'dinput8.dll': (P/'dinput8.dll').read_bytes(), 'plugins/RogueOverhaul-LICENSES.txt': (P/'LICENSES.txt').read_bytes(), 'plugins/AC-Rogue-Menu-Background.jpg': (P/'fondo-16x9.jpg').read_bytes()}
@@ -35,9 +36,9 @@ The game stays at 60 FPS. For more: Target in plugins/AC.Rogue.PatchFix.ini (120
 El juego queda a 60 FPS. Para subirlos: Target en plugins/AC.Rogue.PatchFix.ini (120, 144... o 0 sin límite).
 
 '''
-    i = t.index('=' * 20); x['LEEME - README.txt'] = ('\ufeff' + (t[:i] + c + t[i:])).replace('\n', '\r\n').encode('utf-8')
+    t_ = t.replace('ROGUE OVERHAUL 2.11.5, Revision 30 (pre-release)', 'ROGUE OVERHAUL ' + nom.upper() + '   2.11.5, Revision 30'); assert t_ != t; i = t_.index('=' * 20); x['LEEME - README.txt'] = ('\ufeff' + (t_[:i] + c + t_[i:])).replace('\n', '\r\n').encode('utf-8')
     assert not any('HDR' in k.upper() for k in x)
-    z = sale/f'Rogue-Overhaul-{n}-{nom}-{V}.zip'
+    z = sale/f'Rogue-Overhaul-{nom}_{LLEVA[n]}_{V}.zip'
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as q:
         for k in sorted(x): i_ = zipfile.ZipInfo(k, (2026, 12, 29, 12, 0, 0)); i_.compress_type = zipfile.ZIP_DEFLATED; q.writestr(i_, x[k], compresslevel=9)
     sumas.append(f'{hashlib.sha256(z.read_bytes()).hexdigest()}  {z.name}'); print(len(x), z.stat().st_size, z.name)

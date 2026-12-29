@@ -1,0 +1,190 @@
+﻿ROGUE OVERHAUL 2.11.5, Revision 30 (pre-release)
+HaDezOG
+https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul
+https://www.nexusmods.com/assassinscreedrogue/mods/502
+
+============================================================
+English
+============================================================
+
+1. Close the game.
+2. Extract the zip. Copy dinput8.dll and the whole plugins folder next to ACC.exe, and accept replacing the files.
+3. Play. F1, or Back + Start on the controller, opens the menu.
+
+If you use your own menu picture or have changed the .ini files, keep a copy of them first.
+
+Nothing shows up? Check that ACC.exe, dinput8.dll and plugins are in the same folder.
+
+To remove it, delete dinput8.dll and the files in plugins that start with AC-Rogue or AC.Rogue. If you turned on the Templar outfit, first set Enabled = 0 in its .ini and start the game once.
+
+============================================================
+Español
+============================================================
+
+1. Cierra el juego.
+2. Extrae el zip. Copia dinput8.dll y la carpeta plugins entera junto a ACC.exe, y acepta reemplazar los archivos.
+3. Juega. F1, o Back + Start en el mando, abre el menú.
+
+Si usas tu propia imagen en el menú o cambiaste los .ini, guarda antes una copia.
+
+¿No sale nada? Mira que ACC.exe, dinput8.dll y plugins estén en la misma carpeta.
+
+Para quitarlo, borra dinput8.dll y los archivos de plugins que empiezan por AC-Rogue o AC.Rogue. Si encendiste el traje templario, pon antes Enabled = 0 en su .ini y abre el juego una vez.
+
+============================================================
+Deutsch
+============================================================
+
+1. Schließe das Spiel.
+2. Entpacke die Zip-Datei. Kopiere dinput8.dll und den ganzen Ordner plugins neben ACC.exe und ersetze die Dateien.
+3. Spiele. F1 oder Back + Start am Controller öffnet das Menü.
+
+Wenn du ein eigenes Menübild nutzt oder die .ini-Dateien geändert hast, sichere sie vorher.
+
+Es erscheint nichts? ACC.exe, dinput8.dll und plugins müssen im selben Ordner liegen.
+
+Zum Entfernen lösche dinput8.dll und die Dateien in plugins, die mit AC-Rogue oder AC.Rogue beginnen. War das Templer-Outfit an, setze vorher in seiner .ini Enabled = 0 und starte das Spiel einmal.
+
+============================================================
+Français
+============================================================
+
+1. Fermez le jeu.
+2. Extrayez le zip. Copiez dinput8.dll et tout le dossier plugins à côté de ACC.exe, et acceptez de remplacer les fichiers.
+3. Jouez. F1, ou Back + Start à la manette, ouvre le menu.
+
+Si vous utilisez votre propre image de menu ou avez modifié les .ini, gardez-en une copie avant.
+
+Rien ne s'affiche ? ACC.exe, dinput8.dll et plugins doivent être dans le même dossier.
+
+Pour le retirer, supprimez dinput8.dll et les fichiers de plugins qui commencent par AC-Rogue ou AC.Rogue. Si la tenue templière est activée, mettez d'abord Enabled = 0 dans son .ini et lancez le jeu une fois.
+
+============================================================
+Italiano
+============================================================
+
+1. Chiudi il gioco.
+2. Estrai lo zip. Copia dinput8.dll e tutta la cartella plugins accanto ad ACC.exe e accetta di sostituire i file.
+3. Gioca. F1, o Back + Start sul controller, apre il menu.
+
+Se usi una tua immagine del menu o hai modificato i file .ini, fanne prima una copia.
+
+Non compare nulla? ACC.exe, dinput8.dll e plugins devono essere nella stessa cartella.
+
+Per rimuoverlo, elimina dinput8.dll e i file in plugins che iniziano con AC-Rogue o AC.Rogue. Se hai attivato l'abito templare, prima metti Enabled = 0 nel suo .ini e avvia il gioco una volta.
+
+============================================================
+Português (Brasil)
+============================================================
+
+1. Feche o jogo.
+2. Extraia o zip. Copie dinput8.dll e a pasta plugins inteira para junto de ACC.exe e aceite substituir os arquivos.
+3. Jogue. F1, ou Back + Start no controle, abre o menu.
+
+Se você usa sua própria imagem no menu ou alterou os .ini, guarde uma cópia antes.
+
+Não aparece nada? ACC.exe, dinput8.dll e plugins precisam estar na mesma pasta.
+
+Para remover, apague dinput8.dll e os arquivos de plugins que começam com AC-Rogue ou AC.Rogue. Se ativou o traje templário, antes coloque Enabled = 0 no .ini dele e abra o jogo uma vez.
+
+============================================================
+Nederlands
+============================================================
+
+1. Sluit het spel.
+2. Pak de zip uit. Kopieer dinput8.dll en de hele map plugins naast ACC.exe en vervang de bestanden.
+3. Speel. F1, of Back + Start op de controller, opent het menu.
+
+Gebruik je een eigen menuafbeelding of heb je de .ini-bestanden aangepast, bewaar dan eerst een kopie.
+
+Verschijnt er niets? ACC.exe, dinput8.dll en plugins moeten in dezelfde map staan.
+
+Verwijderen: wis dinput8.dll en de bestanden in plugins die beginnen met AC-Rogue of AC.Rogue. Stond het Tempeliersoutfit aan, zet dan eerst Enabled = 0 in de .ini ervan en start het spel één keer.
+
+============================================================
+Polski
+============================================================
+
+1. Zamknij grę.
+2. Rozpakuj plik zip. Skopiuj dinput8.dll i cały folder plugins obok ACC.exe i zgódź się na zastąpienie plików.
+3. Graj. F1 lub Back + Start na padzie otwiera menu.
+
+Jeśli używasz własnego obrazu menu lub zmieniałeś pliki .ini, najpierw zrób ich kopię.
+
+Nic się nie pojawia? ACC.exe, dinput8.dll i plugins muszą być w tym samym folderze.
+
+Aby usunąć, skasuj dinput8.dll i pliki w plugins zaczynające się od AC-Rogue lub AC.Rogue. Jeśli strój templariusza był włączony, najpierw ustaw Enabled = 0 w jego .ini i raz uruchom grę.
+
+============================================================
+Русский
+============================================================
+
+1. Закройте игру.
+2. Распакуйте zip. Скопируйте dinput8.dll и всю папку plugins рядом с ACC.exe и согласитесь на замену файлов.
+3. Играйте. F1 или Back + Start на геймпаде открывает меню.
+
+Если у вас своя картинка меню или изменённые файлы .ini, сначала сохраните их копию.
+
+Ничего не появилось? ACC.exe, dinput8.dll и plugins должны лежать в одной папке.
+
+Чтобы удалить, сотрите dinput8.dll и файлы в plugins, которые начинаются с AC-Rogue или AC.Rogue. Если был включён костюм тамплиера, сначала укажите Enabled = 0 в его .ini и один раз запустите игру.
+
+============================================================
+日本語
+============================================================
+
+1. ゲームを終了します。
+2. zip を展開し、dinput8.dll と plugins フォルダー全体を ACC.exe と同じ場所にコピーして、上書きします。
+3. ゲームを始めます。F1、またはコントローラーの Back + Start でメニューが開きます。
+
+自分のメニュー画像や変更した .ini がある場合は、先にコピーを保存してください。
+
+何も出ないときは、ACC.exe、dinput8.dll、plugins が同じフォルダーにあるか確認してください。
+
+削除するには、dinput8.dll と、plugins 内の AC-Rogue または AC.Rogue で始まるファイルを消します。テンプル騎士団の衣装をオンにした場合は、先にその .ini で Enabled = 0 にしてゲームを一度起動してください。
+
+============================================================
+한국어
+============================================================
+
+1. 게임을 종료합니다.
+2. zip을 풀고 dinput8.dll과 plugins 폴더 전체를 ACC.exe 옆에 복사한 뒤 파일을 덮어씁니다.
+3. 게임을 시작합니다. F1 또는 컨트롤러의 Back + Start로 메뉴를 엽니다.
+
+직접 넣은 메뉴 그림이나 수정한 .ini 파일이 있으면 먼저 복사본을 보관하세요.
+
+아무것도 나오지 않으면 ACC.exe, dinput8.dll, plugins가 같은 폴더에 있는지 확인하세요.
+
+제거하려면 dinput8.dll과 plugins에서 AC-Rogue 또는 AC.Rogue로 시작하는 파일을 지웁니다. 템플러 의상을 켰다면 먼저 해당 .ini에서 Enabled = 0으로 바꾸고 게임을 한 번 실행하세요.
+
+============================================================
+繁體中文
+============================================================
+
+1. 關閉遊戲。
+2. 解壓縮 zip，將 dinput8.dll 和整個 plugins 資料夾複製到 ACC.exe 旁邊，並同意取代檔案。
+3. 開始遊戲。按 F1 或控制器的 Back + Start 開啟選單。
+
+如果您使用自己的選單圖片或改過 .ini 檔案，請先備份。
+
+沒有任何變化？請確認 ACC.exe、dinput8.dll 和 plugins 在同一個資料夾。
+
+若要移除，請刪除 dinput8.dll 以及 plugins 中以 AC-Rogue 或 AC.Rogue 開頭的檔案。若開啟過聖殿騎士服裝，請先在它的 .ini 設定 Enabled = 0，並啟動遊戲一次。
+
+============================================================
+PRE-RELEASE 30
+============================================================
+
+EN
+Test build. It goes over Revision 29 or any older version: copy, replace, play. The stable version is still 2.11.4 Revision 29.
+- dinput8.dll and the plugins folder go next to ACC.exe, never inside another folder.
+- Replacing the .ini files puts the settings back to default. To keep yours, skip the .ini files.
+- The game closes when it opens? Just open it again: the mod starts with less each time (safe start). To try everything again, delete plugins\AC-Rogue-Start.txt.
+- To tell me about a problem, send plugins\AC-Rogue-Cheats.log and plugins\AC-Rogue-Session.log.
+
+ES
+Versión de prueba. Va encima de la Revisión 29 o de cualquier otra anterior: copiar, reemplazar y jugar. La estable sigue siendo la 2.11.4 Revisión 29.
+- dinput8.dll y la carpeta plugins van junto a ACC.exe, nunca dentro de otra carpeta.
+- Si reemplazas los .ini, los ajustes vuelven a los de fábrica. Para conservar los tuyos, no copies los .ini.
+- ¿El juego se cierra al abrir? Vuelve a abrirlo: el mod arranca con menos cosas cada vez (inicio seguro). Para probarlo todo otra vez, borra plugins\AC-Rogue-Start.txt.
+- Para contarme un problema, envía plugins\AC-Rogue-Cheats.log y plugins\AC-Rogue-Session.log.
