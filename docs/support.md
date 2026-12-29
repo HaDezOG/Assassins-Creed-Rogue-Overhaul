@@ -6,16 +6,18 @@
 
 I'm HaDezOG. I make overhauls that bring games I love up to date: wide screens, menus, controllers, 12 languages, and fixes for what fails. **Rogue Overhaul** is the first one, and I am trying the same with other games.
 
-**Everything I publish is free, for everyone, and on the same day.** Supporting me does not buy a mod, a version or an answer. It is a way to say thanks and to give me more hours for these projects.
+**The mods I publish are free, for everyone, and on the same day.** Supporting me does not unlock files or versions. It is a way to say thanks and to give me more hours for these projects.
 
 **[Sponsor me on GitHub](https://github.com/sponsors/HaDezOG)**. The amounts are in US dollars, and you can stop at any time:
 
 | | Each month | As a thank you |
 | --- | --- | --- |
-| **Sailor** | $2 | My thanks, and the sponsor badge of GitHub |
-| **Officer** | $5 | Your name in the credits, if you want it |
-| **Captain** | $10 | Your name in the credits, in the first place |
+| **Officer** | $13 | My thanks, the sponsor badge of GitHub, and your name in the credits, if you want it |
+| **Captain** | $25 | The same, with your name in a highlighted place |
+| **Admiral** | $50 | The same, with your name first and a link of your choice |
 | **One time** | From $3 | My thanks. Any amount helps |
+
+**Custom requests** start at $15, depending on the work. Write to me before paying, so we agree on what it is, the price and the time.
 
 **It costs nothing to help, too:** try a new version, tell me what fails, correct a translation or leave a star.
 
@@ -32,16 +34,18 @@ These are independent fan projects. They are not made, endorsed or paid by Ubiso
 
 Soy HaDezOG. Hago overhauls que ponen al día juegos que me gustan: pantallas anchas, menús, mandos, 12 idiomas y arreglos de lo que falla. **Rogue Overhaul** es el primero, y estoy probando lo mismo con otros juegos.
 
-**Todo lo que publico es gratis, para todos y el mismo día.** Apoyarme no compra un mod, ni una versión, ni una respuesta. Es una forma de dar las gracias y de que pueda dedicar más horas a estos proyectos.
+**Los mods que publico son gratis, para todos y el mismo día.** Apoyarme no desbloquea archivos ni versiones. Es una forma de dar las gracias y de que pueda dedicar más horas a estos proyectos.
 
 **[Apóyame en GitHub](https://github.com/sponsors/HaDezOG)**. Las cantidades son en dólares, y puedes parar cuando quieras:
 
 | | Al mes | Como agradecimiento |
 | --- | --- | --- |
-| **Marinero** | 2 USD | Mis gracias y la insignia de patrocinador de GitHub |
-| **Oficial** | 5 USD | Tu nombre en los créditos, si quieres |
-| **Capitán** | 10 USD | Tu nombre en los créditos, en primer lugar |
+| **Oficial** | 13 USD | Mis gracias, la insignia de patrocinador de GitHub y tu nombre en los créditos, si quieres |
+| **Capitán** | 25 USD | Lo mismo, con tu nombre en un lugar destacado |
+| **Almirante** | 50 USD | Lo mismo, con tu nombre el primero y un enlace a tu elección |
 | **Una sola vez** | Desde 3 USD | Mis gracias. Cualquier cantidad ayuda |
+
+**Peticiones personalizadas** desde 15 USD, según el trabajo. Escríbeme antes de pagar para acordar qué es, el precio y el plazo.
 
 **También se ayuda sin pagar:** prueba una versión nueva, cuéntame qué falla, corrige una traducción o deja una estrella.
 
