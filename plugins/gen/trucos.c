@@ -59,7 +59,7 @@ static void buscaHueco(void){ static const B P[]={0x48,0x83,0x3a,0,0x74,0x31,0x4
  while(p<f&&(p=memchr(p,0x48,f-p))){ if(!memcmp(p,P,sizeof P)){ k++; r=(Q)p; } p++; } if(k==1&&((const B*)r)[0x37]==0xff&&((const B*)r)[0x38]==0xcf) hueco_=r; }
 #include "caja.h"
 #include "arranque.h"
-static LONG CALLBACK veh(EXCEPTION_POINTERS*e){
+static LONG CALLBACK veh(EXCEPTION_POINTERS*e){ if(e->ExceptionRecord->ExceptionCode==0x40010006u||e->ExceptionRecord->ExceptionCode==0x4001000Au){ cajaVoz(e); return EXCEPTION_CONTINUE_SEARCH; }
  if(hueco_&&e->ExceptionRecord->ExceptionCode==EXCEPTION_ACCESS_VIOLATION&&e->ContextRecord->Rip==hueco_&&!e->ContextRecord->Rdx){ e->ContextRecord->Rip=hueco_+0x37; InterlockedIncrement(&huecos); return EXCEPTION_CONTINUE_EXECUTION; }
 #if defined(LAB)||defined(DIAG)
  if(e->ExceptionRecord->ExceptionCode==0xC00000FDu) { pilaLlena(e); return EXCEPTION_CONTINUE_SEARCH; }
@@ -350,6 +350,7 @@ static DWORD WINAPI teclas(void*z){ (void)z; static const WORD LG[]={LANG_ENGLIS
 
 #include "menu.h"
 #include "zonas.h"
+#include "piezas.h"
 static double sesVel(void){ return vel; }
 static double velPuesta(void){ return VELN[MUNDO[2].val]; }
 /* ---- conversacion con el launcher ---- */
@@ -368,7 +369,7 @@ static int di(char*s,int z,char*o){ char q[24]="",v[24]=""; int n=0; int k=sscan
  l+=snprintf(s+l,z-l,"}\n"); return l; }
 static DWORD WINAPI tubo(void*z){ for(;;){ HANDLE p=CreateNamedPipeA(TUBO,PIPE_ACCESS_DUPLEX,PIPE_TYPE_BYTE|PIPE_REJECT_REMOTE_CLIENTS,2,4096,4096,0,0); if(p==INVALID_HANDLE_VALUE){ Sleep(2000); continue; } if(ConnectNamedPipe(p,0)||GetLastError()==ERROR_PIPE_CONNECTED){ char b[256],r[4096]; int u=0; DWORD n; while(u<255&&ReadFile(p,b+u,1,&n,0)&&n){ if(b[u]=='\n'){ b[u]=0; int l=di(r,sizeof r,b); if(!WriteFile(p,r,l,&n,0)) break; u=0; } else u++; } } FlushFileBuffers(p); DisconnectNamedPipe(p); CloseHandle(p); } }
 static DWORD WINAPI hilo(void*z){ (void)z;
- InitializeCriticalSection(&cs); notaVa=sesOye; buscaHueco(); AddVectoredExceptionHandler(1,veh); traeTodo(); deEntrada(); arrEmpieza(); if(arrNivel>1) return 0; ficha(); menuPrepara(); CreateThread(0,0,tubo,0,0,0); CreateThread(0,0,teclas,0,0,0); CreateThread(0,0,menuHilo,0,0,0); /* the menu opens in any case */
+ InitializeCriticalSection(&cs); notaVa=sesOye; buscaHueco(); AddVectoredExceptionHandler(1,veh); traeTodo(); deEntrada(); arrEmpieza(); if(arrNivel>1) return 0; ficha(); menuPrepara(); pzEmpieza(); /* before touching anything: if it closes, this is already written */ CreateThread(0,0,tubo,0,0,0); CreateThread(0,0,teclas,0,0,0); CreateThread(0,0,menuHilo,0,0,0); /* the menu opens in any case */
  buscaTodo();
   if(!nFalta) agaPrepara();
  if(nFalta){ nota("Incomplete game match: gameplay hooks disabled"); return 0; }
