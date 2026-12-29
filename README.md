@@ -95,6 +95,20 @@ Left, the game with only the ultrawide part, so that both fill the same screen. 
 
 ### See it
 
+#### Latest screenshots
+
+Taken while playing on 29 December 2026.
+
+<table>
+<tr><td width="50%"><img src="docs/captures/whistle-deck.jpg" alt="Whistle on the deck"></td><td width="50%"><img src="docs/captures/whistle-roof.jpg" alt="Whistle from a roof"></td></tr>
+<tr><td width="50%"><img src="docs/captures/crouch-pier.jpg" alt="Crouched on the pier"></td><td width="50%"><img src="docs/captures/skeleton.jpg" alt="Play as the skeleton"></td></tr>
+<tr><td width="50%"><img src="docs/captures/hat-allies.jpg" alt="Allies at your back"></td><td width="50%"><img src="docs/captures/allies-dock.jpg" alt="Your men at the dock"></td></tr>
+<tr><td width="50%"><img src="docs/captures/menu-gear.jpg" alt="Outfits, blades and characters"></td><td width="50%"><img src="docs/captures/menu-world.jpg" alt="Weather and time of day"></td></tr>
+<tr><td width="50%"><img src="docs/captures/menu-travel.jpg" alt="Travel to the objective"></td><td width="50%"><img src="docs/captures/menu-resources.jpg" alt="Money and materials"></td></tr>
+<tr><td colspan="2"><img src="docs/captures/menu-settings.jpg" alt="Your buttons, your language"></td></tr>
+</table>
+
+
 #### 35 characters
 
 <p align="center"><img src="docs/company-en.jpg" alt="A skeleton with allies on a roof" width="1000"></p>
@@ -467,6 +481,20 @@ A la izquierda, el juego solo con la parte de pantalla ancha, para que las dos l
 <a name="es-see-it"></a>
 
 ### Míralo
+
+#### Últimas capturas
+
+Hechas jugando el 29 de diciembre de 2026.
+
+<table>
+<tr><td width="50%"><img src="docs/captures/whistle-deck.jpg" alt="Silbar en la cubierta"></td><td width="50%"><img src="docs/captures/whistle-roof.jpg" alt="Silbar desde un tejado"></td></tr>
+<tr><td width="50%"><img src="docs/captures/crouch-pier.jpg" alt="Agachado en el muelle"></td><td width="50%"><img src="docs/captures/skeleton.jpg" alt="Juega como el esqueleto"></td></tr>
+<tr><td width="50%"><img src="docs/captures/hat-allies.jpg" alt="Aliados a tu espalda"></td><td width="50%"><img src="docs/captures/allies-dock.jpg" alt="Tus hombres en el puerto"></td></tr>
+<tr><td width="50%"><img src="docs/captures/menu-gear.jpg" alt="Trajes, espadas y personajes"></td><td width="50%"><img src="docs/captures/menu-world.jpg" alt="Clima y hora del día"></td></tr>
+<tr><td width="50%"><img src="docs/captures/menu-travel.jpg" alt="Viaja al objetivo"></td><td width="50%"><img src="docs/captures/menu-resources.jpg" alt="Dinero y materiales"></td></tr>
+<tr><td colspan="2"><img src="docs/captures/menu-settings.jpg" alt="Tus botones y tu idioma"></td></tr>
+</table>
+
 
 #### 35 personajes
 
