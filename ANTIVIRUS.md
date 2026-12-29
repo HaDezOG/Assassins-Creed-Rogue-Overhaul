@@ -47,8 +47,12 @@ The last two come out of `sh compila.sh /tmp/check`.
 | Sharp textures | [10 of 70](https://www.virustotal.com/gui/file/90a927772f5ae39edfd7c0929dd32700fca86d88e7d8cd4888075aa0f1641549) | [3 of 69](https://www.virustotal.com/gui/file/0091d635d4bdbf60f0cefe92c1615e61e164008fff78a99d1165d179b05c4a60) | It exported 20 KB of Direct3D names by mistake, and did not say who made it or its version |
 | Menu pointer | [5 of 70](https://www.virustotal.com/gui/file/bac634fdea348df1fb1550575321b1a2c8f5f0d6121684a7b5612593171edc1f) | [1 of 70](https://www.virustotal.com/gui/file/4ecd9de7d1098ca99a7fc3ac80597c32bdf0a09660898ce00705a775b746ea8f) | Test code of ours taken out, and its memory is no longer writable once it runs |
 | Controller, PatchFix, `dinput8.dll` | 0 | 0 | The same files |
+| Debug menu (`AC-Rogue-Cheats.asi`) | - | [1 of 70](https://www.virustotal.com/gui/file/8e86c6feaf409740527fac17a2cefb80d99c376aee94c3038f9179d45d2b56ac) | New in this revision; only DeepInstinct, an automatic model |
+| Templar outfit | - | [0 of 69](https://www.virustotal.com/gui/file/acfba77b43b5f366f67aa8d8d775a8e7d0a971602d47590dbfd24c7937dcbd9f) | The same file |
 
 AC5Tools, by its own author, has [3 of 65](https://www.virustotal.com/gui/file/3e75be8eda15252a6dd2328faa2c5b5637cc811b87b1ff3c18f391c66d9e943b). Some warnings are left, from ESET, Microsoft and Symantec among others, with generic names. Nothing is hidden or packed to avoid them: the way to clear them is to send the file to each of them for review.
+
+**The download to copy by hand.** `Rogue-Overhaul-All-in-One` carries the same plugins without the installer, AC5Tools or the sharp textures, which have their own file. Nexus Mods scanned it on 29 December 2026 and lets it be downloaded. The installer is still waiting for its review.
 
 **3. The 2.9.0 and 2.10.0 files.** They carry the date they were built, so they can't come out identical. Built again from [the source of `v2.10.0`](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/tree/v2.10.0), only 9 bytes change in each: the date (twice) and the checksum that depends on it. All the code is the same.
 
