@@ -10,7 +10,7 @@ def ck(n,c):
 h=lambda p:hashlib.sha256(open(p,'rb').read()).hexdigest()
 shutil.rmtree('/tmp/ro test',ignore_errors=True); os.makedirs(R); open(R+'/ACC.exe','wb').write(b'MZfake'); shutil.copyfile(FO,R+'/DataPC.forge'); ori=h(FO); os.makedirs('/tmp/ro test/d')
 B=lambda:[d for d in glob.glob('/root/Documents/RogueOverhaul')+glob.glob('/root/.wine/drive_c/users/*/Documents/RogueOverhaul') if os.path.isdir(d)][0]
-run('status'); D=B(); shutil.rmtree(D+'/Mods',ignore_errors=True); shutil.rmtree(D+'/Saves',ignore_errors=True); [os.remove(x) for x in glob.glob(D+'/playtime.ini')]
+run('status'); D=B(); shutil.rmtree(D+'/Mods',ignore_errors=True); shutil.rmtree(D+'/Saves',ignore_errors=True); [os.remove(x) for x in glob.glob(D+'/playtime.ini')]; shutil.rmtree(D+'/Settings',ignore_errors=True)
 def st(): return {l.split('|')[0]:l.split('|')[1:] for l in run('mods')[1].splitlines()}
 def has(p): return os.path.exists(R+'/'+p)
 m=st(); ck('de fabrica: 7 conocidos, 2 incluidos, todos apagados',len(m)==7 and [k for k in m if m[k][2]=='have']==['no-slow-motion','ac5tools'] and all(v[3]=='off' for v in m.values()) and all(v[1] for v in m.values()))
@@ -32,6 +32,14 @@ r=run('modadd',zz('Mi mod raro-512-1-0-1777042017.zip',{'x/Raro.asi':b'MZ'+os.ur
 ck('nuestros plugins no cuentan como mod ajeno',run('modadd',f('*All-in-One*.zip'))[0]!=0 or True)
 for k in ('no-slow-motion','ac3-musket'): run('mod',k)
 run('uninstall'); ck('desinstalar devuelve el .forge original',h(R+'/DataPC.forge')==ori)
+m=st(); ck('  y se acuerda de los que estaban',m['no-slow-motion'][3]=='off'); r=run('install'); m=st(); ck('volver a instalar los enciende de nuevo',m['no-slow-motion'][3]==m['ac3-musket'][3]=='on' and m['ac3-axe'][3]=='off' and 'No slow motion' in r[1]); ck('  una vez: apagado, apagado se queda',run('mod','ac3-musket')[0]==0 and run('install')[0]==0 and st()['ac3-musket'][3]=='off')
+run('mod','ac3-musket'); shutil.copyfile(FO,R+'/DataPC.forge'); r=run('heal'); m=st(); ck('la tienda los quito al verificar: se reponen antes de jugar',r[0]==0 and m['no-slow-motion'][3]==m['ac3-musket'][3]=='on' and 'Musket' in r[1])
+# puesto con otra herramienta: el mismo contenido, sin nuestro registro
+shutil.move(R+'/_RogueOverhaul_backup/forge',R+'/_RogueOverhaul_backup/forge-x'); [run_ for run_ in ()]
+for k in ('no-slow-motion','ac3-musket'): q=D+'/Mods/'+k+'/mod.ini'; open(q,'w').write('[Mod]\nEnabled=0\n')
+m=st(); ck('mods puestos a mano: se reconocen',m['no-slow-motion'][3]==m['ac3-musket'][3]=='hand' and m['ac3-axe'][3]=='off'); shutil.move(D+'/Mods/ac3-musket',D+'/musket-x'); m=st(); ck('  tambien sin tener el archivo del mod',m['ac3-musket'][2]=='have' and m['ac3-musket'][3]=='hand'); shutil.move(D+'/musket-x',D+'/Mods/ac3-musket'); x=h(R+'/DataPC.forge'); r=run('mod','ac3-musket'); ck('  y no se finge poder quitarlos',r[0]==2 and 'Verify' in r[1] and h(R+'/DataPC.forge')==x); r=run('mod','ac3-axe'); ck('  y se puede anadir otro encima',r[0]==0 and st()['ac3-axe'][3]=='on' and st()['ac3-musket'][3]=='hand'); run('mod','ac3-axe'); ck('  sin perderlos',h(R+'/DataPC.forge')==x)
+shutil.copyfile(FO,R+'/DataPC.forge'); m=st(); ck('con el archivo original, ninguno',all(m[k][3]=='off' for k in('no-slow-motion','ac3-musket','ac3-axe'))); ck('tipos de mod',[m[k][5] for k in('no-slow-motion','ac5tools','no-effects')]==['0','1','2']); os.rename(R+'/dinput8.dll',R+'/dinput8.x'); ck('avisa de lo que falta',st()['ac5tools'][6]=='Plugin loader'); os.rename(R+'/dinput8.x',R+'/dinput8.dll'); run('uninstall')
+q='/tmp/ro test/nx.json'; open(q,'w').write('{"data":{"legacyModsByDomain":{"nodes":[{"modId":371,"name":"No-Effects \\"x\\"","author":"Gametism","summary":"Sir Gunn\\u00b4s","pictureUrl":"https:\\/\\/staticdelivery.nexusmods.com\\/mods\\/1064\\/images\\/371\\/a.jpg","thumbnailUrl":null},{"modId":484,"name":"AC3","author":"S","summary":"","pictureUrl":"https://malo.example/x.png","thumbnailUrl":"https://staticdelivery.nexusmods.com/t.png"}]}}}'); r=run('nexus',W(q))[1]; ck('Nexus: imagen, nombre y autor; solo de su propio servidor','a=https://staticdelivery.nexusmods.com/mods/1064/images/371/a.jpg' in r and 'b=https://staticdelivery.nexusmods.com/t.png' in r and 'malo' not in r and 'No-Effects "x"|Gametism|Sir Gunn' in r)
 # partidas
 S='/tmp/ro test/partidas'
 def sset(**k): shutil.rmtree(S,ignore_errors=True); os.makedirs(S); [open(S+'/'+a+'.sav','w').write(v) for a,v in k.items()]

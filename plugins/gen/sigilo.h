@@ -3,8 +3,8 @@
  * +0x5d0 asks (it only counts one more), +0x5d8 takes back (one less), +0x600 says whether somebody is asking. The second argument means "and hidden": here it is always 0,
  * so he moves the same way, but guards can still see him, from nearer: the game already multiplies their sight by a number of its own while somebody is asking.
  * Everything is a count, so a real bush and this one never get in each other's way. Nothing is ever asked twice. */
-static struct { Q h, c; int si, nivel; float *vista[5], v0[5]; int quitaV; } aga = { .nivel = 1 };
-static volatile LONG agaPide, agaTapado, agaDentro; /* and inside a real bush, where it whistles */ /* on a wall or in a bush the game uses those buttons for something else */ static volatile ULONGLONG agaCorre, agaRapido, agaPelea; /* asked to run upright, asked to run crouched, in a fight */
+static struct { Q h, c; int si, nivel; float *vista[5], v0[5]; int quitaV; ULONGLONG silb; } aga = { .nivel = 1 };
+static volatile LONG agaPide, agaTapado, agaDentro, agaSilba; static volatile ULONGLONG agaCerca; /* soldiers near */ static volatile ULONGLONG agaCasi; /* nothing against it but he is in the middle of something */ /* and inside a real bush, where it whistles */ /* on a wall or in a bush the game uses those buttons for something else */ static volatile ULONGLONG agaCorre, agaRapido, agaPelea; /* asked to run upright, asked to run crouched, in a fight */
 #define AGA_PELEA (GetTickCount64() - agaPelea < 600)
  static const float AGA_F[3] = { 1, .65f, .4f };
 #define AGA(h, o) (*(Q **)(h))[(o) / 8]
@@ -26,12 +26,16 @@ static void agaVista(int si) { Q a, b; float v; int i, n = 0; if (aga.quitaV) { 
   for (i = 0; i < 5; i++) { SIZE_T r = 0; if (!ReadProcessMemory(GetCurrentProcess(), (void *)(b + AGA_O[i]), &v, 4, &r) || r != 4 || !(v > (i == 4 ? .01f : .05f) && v < (i == 4 ? 80.f : 4.f))) { static int d; if (d++ < 5) nota("Crouch: sight number %x is %g, left alone", AGA_O[i], v); continue; } aga.vista[i] = (float *)(b + AGA_O[i]); aga.v0[i] = v; *aga.vista[i] = v * AGA_F[aga.nivel]; n++; }
   if (n) { static int k; aga.quitaV = aga.nivel + 1; if (k++ < 3) nota("Crouch: guards' sight x%.2f (they have %.2f %.2f %.2f %.2f %.2f)", AGA_F[aga.nivel], aga.v0[0], aga.v0[1], aga.v0[2], aga.v0[3], aga.v0[4]); } }
 /* h: his body, c: him. puede: nothing going on that would make it wrong */
-static void agaSigue(Q h, Q c, int puede, ULONGLONG t) { int d = h ? agaCuenta(h) : 0, n = d ? *(volatile int *)(h + d) : 0; LONG p = InterlockedExchange(&agaPide, 0); static ULONGLONG tp; if (p) tp = t; else if (tp && t - tp < 600) p = 1; else tp = 0; /* asked in the middle of a step where he can't: it waits a moment for him */
+static void agaSigue(Q h, Q c, int puede, ULONGLONG t) { int d = h ? agaCuenta(h) : 0, n = d ? *(volatile int *)(h + d) : 0; LONG p = InterlockedExchange(&agaPide, 0); static ULONGLONG tp; if (p) tp = t; else if (tp && t - tp < 900) p = 1; else tp = 0; /* asked in the middle of a step where he can't: it waits a moment for him */
   if (aga.si && (h != aga.h || c != aga.c || n < 1)) { nota("Crouch: somebody else now, forgotten"); aga.si = 0; } /* the other body went away with its count */
-  if (!d) { agachado = aga.si = 0; agaVista(0); return; }
+  /* The whistle. The game only lets him whistle where he is hidden, so for a moment his body is told that he is, with the same count a bush uses, and the button goes to the game meanwhile */
+  if (aga.silb && (h != aga.h || c != aga.c || n < 2)) aga.silb = 0;
+  if (InterlockedExchange(&agaSilba, 0) && d && aga.si && puede && !p && !aga.silb) { ((void (*)(Q, B))AGA(h, 0x5d0))(h, 1); aga.silb = t; nota("Whistle: asked, crouched and still"); }
+  else if (aga.silb && (p || !puede || !aga.si || t - aga.silb > 900)) { ((void (*)(Q, B))AGA(h, 0x5d8))(h, 1); aga.silb = 0; }
+  if (!d) { agachado = aga.si = 0; aga.silb = 0; agaVista(0); return; }
   if (aga.si && (p || !puede || t - agaCorre < 160)) { tp = 0; ((void (*)(Q, B))AGA(h, 0x5d8))(h, 0); aga.si = 0; nota("Crouch: up (%s), %d left", p ? "asked" : puede ? "running" : "scene or helm", *(volatile int *)(h + d)); }
   else if (!aga.si && p && puede) { tp = 0; ((void (*)(Q, B))AGA(h, 0x5d0))(h, 0); aga.si = 1; aga.h = h; aga.c = c; nota("Crouch: down, %d asking", *(volatile int *)(h + d)); }
-  agachado = aga.si; agaDentro = *(volatile int *)(h + d) > (aga.si ? 1 : 0); agaVista(aga.si); }
+  agachado = aga.si; agaDentro = *(volatile int *)(h + d) > (aga.si ? 1 : 0) + (aga.silb ? 1 : 0); agaVista(aga.si); }
 
 /* Running crouched. His steps come from his animations, and the game has a function that makes those of one person faster: he goes faster with his own steps, against the same walls, and his feet don't slide.
    It aims at AGA_MS metres a second, little by little */
@@ -59,18 +63,30 @@ static void agaPuesto(V4 p) { float x = p.x - agaV.p.x, y = p.y - agaV.p.y; agaV
 
 /* The buttons. A long press for A, B and X, so a tap still does what it always did; a tap for the left trigger, so aiming stays the same; R3 with the right trigger held */
 enum { AGA_B, AGA_A, AGA_X, AGA_LT, AGA_R3, AGA_NO, AGA_N };
-typedef struct { int abajo, usado, fuera, eco, modo, libre; DWORD t, te; } Boton;
-/* baja: pressed now. otro: something else that makes it a combination. gatillo: running, where the button also has its own use. Returns 1 to hide it from the game, 2 to press it for the game, 0 to leave it as it is */
-/* In a fight these buttons block and strike, and there a late tap is a lost fight: nothing is hidden, it only counts how long it is held. The same while he runs or when he can't crouch yet */
+typedef struct { int abajo, usado, fuera, eco, modo, libre, sil, ok0; DWORD t, te; } Boton;
+/* B by default: a short tap and he crouches. If it is held, the game gets it, so looting and the rest stay the same. A and X hit and jump with a tap: those are held.
+   Crouched, the same button: a tap gets him up; standing still, a tap whistles and holding it gets him up.
+   baja: pressed now. otro: something else that makes it a combination. gatillo: running. ok: 1 he can now, 2 he will in a moment, 0 he can't (a wall, a scene, the helm).
+   Returns 1 to hide it from the game, 2 to press it for the game, 3 to press the one that whistles, 0 to leave it as it is.
+   In a fight these buttons block and strike, and there a late tap is a lost fight: nothing is hidden, it only counts how long it is held */
+#define AGA_TOQUE 300
+static int agaToca = 1, agaSilbaSi = 1; static volatile ULONGLONG agaPalanca; /* the stick or the keys that move him, when they were last pushed */
+#define AGA_QUIETO (GetTickCount64() - agaPalanca > 180)
 static DWORD agaUlt; static int agaHubo; /* some controllers reach the game two ways at once: one press, one change */
 static int agaDa(DWORD desde, DWORD t) { if (agaHubo && ((int)(agaUlt - desde) >= -120 || t - agaUlt < 120)) return 0; agaHubo = 1; agaUlt = t; InterlockedExchange(&agaPide, 1); return 1; }
-static int agaBoton(Boton *b, int modo, int baja, int otro, int gatillo, int ok, DWORD t) { if (b->modo != modo) { *b = (Boton){ .modo = modo, .fuera = baja }; }
-  if (b->eco && (t - b->te >= 65 || baja)) b->eco = 0;
-  if (!baja) { int corto = b->abajo && !b->usado && !b->fuera && !b->libre, r = 0; if (corto && modo == AGA_LT && t - b->t < 250 && ok) agaDa(b->t, t); if (corto && modo < AGA_LT) { b->eco = 1; b->te = t; } b->abajo = b->usado = b->fuera = b->libre = 0; if (b->eco) r = 2; return r; }
+static int agaBoton(Boton *b, int modo, int baja, int otro, int gatillo, int ok, DWORD t) { int toque = modo == AGA_B && agaToca; if (b->modo != modo) { *b = (Boton){ .modo = modo, .fuera = baja }; }
+  if (b->eco == 1 && (t - b->te >= 65 || baja)) b->eco = 0; if (b->eco == 2 && (t - b->te >= 240 || baja)) b->eco = 0;
+  if (!baja) { int corto = b->abajo && !b->usado && !b->fuera, r = 0;
+    if (corto && modo == AGA_LT && !b->libre && t - b->t < 250 && ok == 1) agaDa(b->t, t);
+    if (corto && modo < AGA_LT) { if (b->sil) { if (AGA_QUIETO) { InterlockedExchange(&agaSilba, 1); b->eco = 2; b->te = t; } else agaDa(b->t, t); }
+      else if (toque) { if (t - b->t < AGA_TOQUE && b->ok0 && ok && !AGA_PELEA) agaDa(b->t, t); } else if (!b->libre) { b->eco = 1; b->te = t; } }
+    b->abajo = b->usado = b->fuera = b->libre = b->sil = 0; if (b->eco == 1) r = 2; if (b->eco == 2 && t - b->te >= 140) r = 3; return r; }
   if (b->fuera) return 0;
-  if (!b->abajo) { b->abajo = 1; b->usado = b->libre = 0; b->t = t;
-    if (agachado && modo < AGA_LT) { if (agaDentro) { b->fuera = 1; return 0; } b->usado = 1; agaDa(t, t); if (AGA_PELEA) b->libre = 1; return !b->libre; } /* down already: the same button gets him up at once, whatever else is pressed */
-    if (modo < AGA_LT && !otro && (AGA_PELEA || gatillo || !ok)) { b->libre = 1; return 0; }
-    if (!ok || otro) { b->fuera = 1; return 0; } if (modo == AGA_R3) { b->usado = 1; agaDa(t, t); return 1; } }
-  if (b->libre) { if (otro && !b->usado) b->fuera = 1; else if (ok && !b->usado && t - b->t >= (AGA_PELEA ? 500 : 350)) { b->usado = 1; agaDa(b->t, t); } return 0; }
-  if (b->usado) return 1; if (otro || !ok) { b->fuera = 1; return 0; } if (modo == AGA_LT) return 0; if (t - b->t >= 350) { b->usado = 1; agaDa(b->t, t); } return 1; }
+  if (!b->abajo) { b->abajo = 1; b->usado = b->libre = b->sil = 0; b->t = t; b->ok0 = ok;
+    if (agachado && modo < AGA_LT) { if (agaDentro) { b->fuera = 1; return 0; } if (agaSilbaSi && !otro && !gatillo && !AGA_PELEA && AGA_QUIETO) { b->sil = 1; return 1; }
+      b->usado = 1; agaDa(t, t); if (AGA_PELEA) b->libre = 1; return !b->libre; } /* down already and moving: the same button gets him up at once, whatever else is pressed */
+    if (modo < AGA_LT && !otro && (AGA_PELEA || gatillo || ok != 1)) { b->libre = 1; return 0; }
+    if (ok != 1 || otro) { b->fuera = 1; return 0; } if (modo == AGA_R3) { b->usado = 1; agaDa(t, t); return 1; } }
+  if (b->sil) { if (t - b->t >= AGA_TOQUE) { b->sil = 0; b->usado = 1; agaDa(b->t, t); } return 1; }
+  if (b->libre) { if (otro && !b->usado) b->fuera = 1; else if ((!toque || AGA_PELEA) && ok == 1 && !b->usado && t - b->t >= (AGA_PELEA ? 500 : 350)) { b->usado = 1; agaDa(b->t, t); } return 0; }
+  if (b->usado) return 1; if (otro || ok != 1) { b->fuera = 1; return 0; } if (modo == AGA_LT) return 0; if (toque) return t - b->t < AGA_TOQUE; if (t - b->t >= 350) { b->usado = 1; agaDa(b->t, t); } return 1; }

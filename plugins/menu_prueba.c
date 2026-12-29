@@ -1,6 +1,7 @@
 /* Draws the Settings page as the game would, then chooses Spanish and exits, with the same code the controller uses */
 #define CARPETA_J L"Z:\\tmp\\tt\\jg"
 #define main main_
+#define PRUEBA_HUD
 #include "gen/trucos.c"
 #undef main
 #include <assert.h>
@@ -19,4 +20,4 @@ int main(int n,char**v){ WNDCLASSW w={0}; w.lpfnWndProc=vent; w.lpszClassName=L"
  sel[cat]=8; int k=0; while(OPIDIOMA->val!=1&&k++<13) accion(A_DER); accion(A_SI); assert(idiomaJ(-1)==1); puts("ok espanol elegido desde el menu"); for(i=0;i<25;i++){ cuadro(c); bombea(); Sleep(20);} foto(d,c,"Z:\\tmp\\tt\\aj2.raw");
  sel[cat]=9; accion(A_SI); for(i=0;i<25;i++){ cuadro(c); bombea(); Sleep(20);} foto(d,c,"Z:\\tmp\\tt\\aj3.raw"); assert(!cierres); accion(A_SI); bombea(); assert(cierres==1&&!abierto); puts("ok salir pide confirmacion y luego cierra la ventana con normalidad"); RegDeleteKeyA(HKEY_CURRENT_USER,CLAVE_J);
  quiero[T_ROT]=1; useStance=1; mListo=1; nFalta=0; stanceKey=29; tMando=1000; estilo=2; AJUSTES[1].val=3; char n_[64]; ID3D11RenderTargetView*rv; ID3D11Texture2D*bb; IDXGISwapChain_GetBuffer(c,0,&IID_ID3D11Texture2D,(void**)&bb); ID3D11Device_CreateRenderTargetView(d,(void*)bb,0,&rv); float azul[4]={.33f,.42f,.55f,1};
- for(int L=0;L<NI;L++) for(int k=0;k<2;k++){ AJUSTES[0].val=L+1; agachado=k; stanceMode=L%3; if(L==3&&k)stanceMode=AGA_LT; if(L==4&&k){tTecla=2000;} else tTecla=0; for(i=0;i<40;i++){ crouchReady=GetTickCount64(); avi[0]=0; ID3D11DeviceContext_ClearRenderTargetView(x,rv,azul); cuadro(c); bombea(); } sprintf(n_,"Z:\\tmp\\tt\\rot%d_%d.raw",L,k); foto(d,c,n_); } assert(rotA>.9f); agaTapado=1; for(i=0;i<60;i++) cuadro(c); assert(rotA==0); puts("ok el rotulo aparece y se quita"); return 0; }
+ for(i=0;i<60;i++){ crouchReady=agaCerca=GetTickCount64(); avi[0]=0; cuadro(c); } assert(rotA==0); puts("ok sin el HUD del juego no hay rotulo: menus, mapa, escenas"); for(int L=0;L<NI;L++) for(int k=0;k<2;k++){ AJUSTES[0].val=L+1; agachado=k; stanceMode=L%3; if(L==3&&k)stanceMode=AGA_LT; if(L==4&&k){tTecla=2000;} else tTecla=0; for(i=0;i<40;i++){ crouchReady=agaCerca=RO_HudP=GetTickCount64(); avi[0]=0; ID3D11DeviceContext_ClearRenderTargetView(x,rv,azul); cuadro(c); bombea(); } sprintf(n_,"Z:\\tmp\\tt\\rot%d_%d.raw",L,k); foto(d,c,n_); } assert(rotA>.9f); Sleep(300); for(i=0;i<60;i++) cuadro(c); assert(rotA==0); puts("ok al abrir un menu se quita"); RO_HudP=GetTickCount64(); agaCerca=0; agachado=0; rotToca(0); for(i=0;i<20;i++) cuadro(c); assert(rotA==0); puts("ok sin nadie cerca no molesta"); agaTapado=1; for(i=0;i<60;i++) cuadro(c); assert(rotA==0); puts("ok el rotulo aparece y se quita"); return 0; }

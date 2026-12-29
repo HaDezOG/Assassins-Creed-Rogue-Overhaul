@@ -93,11 +93,11 @@ static int escondido(Q c); static volatile LONG agachado; /* by hand: see sigilo
 #ifdef LAB
 static int labAuto;
 #endif
-static volatile ULONGLONG tCorre; /* the run button, with the stick or the keys pushed: known before he has even started */
+static volatile ULONGLONG tApunta; /* the button that aims */ static volatile ULONGLONG tCorre; /* the run button, with the stick or the keys pushed: known before he has even started */
 static int hayEnemigo(Q c, float r); static int aguila(Q c) { Q m, g; return leeq(c + 0x70, &m) && m && leeq(m + 0xe88, &g) && g && *(volatile B *)(g + 0x38) & 1; } static int suelo(Q, V4, float, float, V4 *);
 /* Nothing under his feet and not falling: up a wall, on a branch, hanging from a ledge */
 static int trepa(Q c, V4 p, ULONGLONG t) { static ULONGLONG tl, t0; static float z; static int r; V4 g; float vz; if (t - tl < 90) return r; vz = tl && t - tl < 600 ? (p.z - z) * 1000 / (t - tl) : 0; tl = t; z = p.z; if (p.z < .8f || vz < -5 || suelo(c, p, .6f, .9f, &g)) { t0 = 0; return r = 0; } if (!t0) t0 = t; return r = t - t0 > 220; }
-static void cuidaCap(Q c) { static ULONGLONG tl, tq, tp, tc, te, ts, tn, tv, tb, tMal; static V4 u; static float vel_; static int antesQ = -1; int trig = 0; ULONGLONG t = GetTickCount64(); int q, esc; Q h; V4 p; if (sinCapucha()) { if (t - tl < 45) return; tl = t; mano = 0; antesQ = -1; gesto.t = 0; if ((h = cap(c)) && puesta(h)) ((B (*)(Q, B, B, B))(*(Q **)h)[0x708 / 8])(h, 1, 1, 0); return; } if ((!capucha && mano != 1) || t - tl < 45) return;
+static void cuidaCap(Q c) { static ULONGLONG tl, tq, tp, tc, te, ts, tn, tv, tb, tMal; static V4 u; static float vel_; static int antesQ = -1; static ULONGLONG tGesto, tAga; int trig = 0; ULONGLONG t = GetTickCount64(); int q, esc; Q h; V4 p; if (sinCapucha()) { if (t - tl < 45) return; tl = t; mano = 0; antesQ = -1; gesto.t = 0; if ((h = cap(c)) && puesta(h)) ((B (*)(Q, B, B, B))(*(Q **)h)[0x708 / 8])(h, 1, 1, 0); return; } if ((!capucha && mano != 1) || t - tl < 45) return;
 #ifdef LAB
   if (!labAuto) return; /* the lab moves it by hand */
 #endif
@@ -105,12 +105,15 @@ static void cuidaCap(Q c) { static ULONGLONG tl, tq, tp, tc, te, ts, tn, tv, tb,
   /* why it would be up, each with the time it lasts after the reason is gone */
   if (peleando(c)) tp = t; if (t - tn > 350) { tn = t; if (quiero[T_CPEL] && hayEnemigo(c, puesta(h) ? 20 : 15)) tb = t; } if ((t - tCorre < 160 && vel_ > .5f) || vel_ > 3.7f || (vel_ > 2.7f && t - ts < 300)) ts = t; if (escondido(c)) te = t; if (trepa(c, p, t)) tv = t; if (aguila(c)) tc = t;
 #define HACE(x, ms) (x && t - x < ms)
-  if (quiero[T_CPEL]) trig |= HACE(tp, 2500) || HACE(tb, 1500) ? 1 : 0; if (quiero[T_CCOR]) trig |= HACE(ts, 350) ? 2 : 0; if (quiero[T_CESC]) trig |= (HACE(te, 900) ? 4 : 0) | (HACE(tv, 700) ? 8 : 0) | (HACE(tc, 300) ? 16 : 0); if (quiero[T_CAGA] && agachado) trig |= 32;
+  if (quiero[T_CPEL]) trig |= HACE(tp, 6000) || HACE(tb, 4000) ? 1 : 0; if (quiero[T_CCOR]) trig |= HACE(ts, 4000) ? 2 : 0; if (quiero[T_CESC]) trig |= (HACE(te, 3000) ? 4 : 0) | (HACE(tv, 2500) ? 8 : 0) | (HACE(tc, 2500) ? 16 : 0); if (agachado) tAga = t; if (quiero[T_CAGA] && (agachado || HACE(tAga, 2500))) trig |= 32; if (GetAsyncKeyState(VK_RBUTTON) & 0x8000) tApunta = t;
 #ifdef LAB
   { static int antes; if (trig != antes) nota("hood reasons %d (v%.1f)", trig, vel_); antes = trig; }
 #endif
   q = esc ? quiero[T_CCIN] : capucha != 1 ? capucha == 2 : ((Q (*)(Q))D(92))(objeto) ? quiero[T_CTIM] : trig; q = q != 0;
   if (mano == 2 && q && !antesQ) mano = 0; antesQ = q; if (mano && !esc) q = mano == 1; /* in a scene only its own switch counts */ if (gesto.t || puesta(h) == q) { tMal = 0; return; }
+  /* Seen in the game: he ran, stopped to aim, and in the middle of it his hands went to the hood; and with short runs, up and down every second. While he aims, and a moment after, his hands stay on the weapon;
+     and it never goes down right after going up. Crouching always puts it on at once, and so does whatever is done by hand */
+  if (!mano && !esc && !(q && agachado) && (HACE(tApunta, 1500) || (!q && HACE(tGesto, 5000)))) return; tGesto = t;
   { static int nn, uq = -1; if (nn < 80 && uq != q * 2 + esc) { uq = q * 2 + esc; nn++; nota("hood %s: reasons %d, scene %d, hand %d", q ? "up" : "down", trig, esc, mano); } } if (ponCap(h, q, esc)) tMal = 0; else if (!tMal) tMal = t; else if (t - tMal > 250) { ponCap(h, q, 1); tMal = 0; } } /* hanging from a wall he has no free hands */
 
 static int escondido(Q c) { unsigned v[16]; return estados(c, v) && v[0] >> 7 & 1; } /* in a bush, a haystack...: seen in game, on when going in and off when coming out */

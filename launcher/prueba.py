@@ -1,5 +1,5 @@
 # Pruebas del instalador en Wine con carpetas sinteticas (ACC.exe falso). No usa el juego ni partidas reales.
-import subprocess,os,shutil,sys,hashlib,time
+import glob,subprocess,os,shutil,sys,hashlib,time
 here=os.path.dirname(os.path.abspath(__file__)); X=os.path.join(here,'..','RogueOverhaul-Setup.exe'); PAY=os.path.join(here,'..','payload')
 R='/tmp/ro test/Assassin\'s Creed Rogue'; OUT='/tmp/ro test/out.txt'; bad=0
 env=dict(HOME=os.environ['HOME'],PATH=os.environ['PATH'],DISPLAY=os.environ.get('DISPLAY',':9'),WINEDEBUG='-all',LANG='C.UTF-8')
@@ -9,6 +9,8 @@ def run(do,*a):
     r=subprocess.run(['wine',X,'/quiet','/do:'+do,'/game:'+W(R),'/out:'+W(OUT),'/lang:en',*a],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=120).returncode
     return r,(open(OUT,encoding='utf-8-sig').read() if os.path.exists(OUT) else '')
 def new():
+    for q in glob.glob('/root/Documents/RogueOverhaul/Settings')+glob.glob('/root/.wine/drive_c/users/*/Documents/RogueOverhaul/Settings'): shutil.rmtree(q,ignore_errors=True)
+    for q in glob.glob('/root/Documents/RogueOverhaul/playtime.ini')+glob.glob('/root/.wine/drive_c/users/*/Documents/RogueOverhaul/playtime.ini'): os.remove(q)
     shutil.rmtree('/tmp/ro test',ignore_errors=True); os.makedirs(R); put('ACC.exe',b'MZfake'); put('DataPC_RiverValley.forge',b'x')
 def put(p,d): f=R+'/'+p; os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'wb').write(d if isinstance(d,bytes) else d.encode())
 def snap(): return {os.path.relpath(os.path.join(d,f),R):open(os.path.join(d,f),'rb').read() for d,_,fs in os.walk(R) for f in fs if '_RogueOverhaul_backup' not in d}
@@ -119,7 +121,12 @@ new(); ck('detector: sobre este equipo',run('diag')[0]==0 and 'missing' in run('
 new(); run('install'); put('plugins/AC-Rogue-Cheats.asi',b'MZ Rogue Debug Menu 2.11.4-r30, Windows'); ck('una revision posterior no se rebaja',states()==['0']*8 and run('install')[0]==0 and b'r30' in snap()['plugins/AC-Rogue-Cheats.asi'])
 def rel(tag,url='https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/download/x/RogueOverhaul-Setup.exe',dg='sha256:'+'a'*64):
     json.dump({'tag_name':tag,'name':'x','assets':[{'name':'otro.zip','digest':'sha256:'+'b'*64,'browser_download_url':'https://x/otro.zip'},{'name':'RogueOverhaul-Setup.exe','label':None,'uploader':{'login':'x'},'digest':dg,'browser_download_url':url}]},open('/tmp/ro test/rel.json','w')); return run('release','/file:'+W('/tmp/ro test/rel.json'))[1].split('|')
-new(); a=rel('v2.11.4-r28'); ck('actualizacion: r28 es nueva, con su huella',a[1]=='newer' and a[2].endswith('Setup.exe') and a[3]=='a'*64)
+new(); a=rel('v2.11.4-r29'); ck('actualizacion: r29 es nueva, con su huella',a[1]=='newer' and a[2].endswith('Setup.exe') and a[3]=='a'*64)
 ck('actualizacion: r27 y 2.11.3 no lo son, 2.12.0 si',[rel(t)[1] for t in ('v2.11.4-r27','v2.11.3','v2.12.0')]==['same','same','newer'])
 ck('actualizacion: rechaza otra direccion o sin huella',rel('v3','https://evil.example/RogueOverhaul-Setup.exe')[2]=='' and rel('v3',dg='')[2]=='')
+new(); run('install'); f=R+'/plugins/AC-Rogue-Cheats.ini'; d=open(f).read().replace('Neckerchief=1','Neckerchief=0'); open(f,'w').write(d+'\n[Menu2]\nmio=7\n'); run('uninstall'); ck('desinstalar: no queda nada',not os.path.exists(f)); run('install'); ck('volver a instalar: con mis ajustes de antes','mio=7' in open(f).read() and 'Neckerchief=0' in open(f).read()); run('repair','/reset'); ck('restablecer: los de fabrica','mio=7' not in open(f).read())
+g=R+'/plugins/AC-Rogue-Menu-Background.asi'; os.remove(g); r=run('heal'); ck('antes de jugar: repone lo que falta',r[0]==0 and os.path.exists(g) and 'Map' in r[1]); put('plugins/AC-Rogue-Cheats.asi',b'MZ'+b'0'*2000); r=run('heal'); ck('  y lo que es de otra version',open(R+'/plugins/AC-Rogue-Cheats.asi','rb').read()==pay('plugins/AC-Rogue-Cheats.asi')); r=run('heal'); ck('  y si todo esta bien no toca nada',r==(0,'')); run('uninstall'); ck('  y tras desinstalar no reinstala solo',run('heal')==(0,'') and not os.path.exists(g))
+new(); run('install'); ck('en Linux: ACC.exe usa nuestro dinput8.dll','native,builtin' in subprocess.run(['wine','reg','query',r'HKCU\Software\Wine\AppDefaults\ACC.exe\DllOverrides'],env=env,capture_output=True,text=True).stdout)
+b=R+'/plugins/AC-Rogue-Menu-Background'; d=open(b+'.asi','rb').read().replace(b'2.11.4-r28',b'2.11.4-r27'); open(b+'.asi','wb').write(d); t=open(b+'.ini').read().replace('ChartMinimap = 2','ChartMinimap = 1'); open(b+'.ini','w').write(t); run('install'); ck('desde la r27: el mapa pasa a templario','ChartMinimap = 2' in open(b+'.ini').read()); open(b+'.ini','w').write(t); run('install'); ck('  una sola vez','ChartMinimap = 1' in open(b+'.ini').read())
+put('dlss5-feed.addon64',b'x'); r=run('extra','/file:dlss5-feed.addon64'); ck('otro complemento de ReShade se puede apagar',r[0]==0 and os.path.exists(R+'/dlss5-feed.addon64.ro-off'))
 print('Fallos:',bad); sys.exit(bad)

@@ -36,7 +36,7 @@ typedef int(*Mete)(Q*,int,int,B,B,B); typedef int(*Eq)(Q*,int,int); typedef int(
 #define F_CUENTA ((Cu)D(70))
 #define F_TOPE ((Cu)D(71))
 static volatile int telaAhora,esperaMov;
-#define VERSION_MENU "2.11.4-r27"
+#define VERSION_MENU "2.11.4-r28"
 #include "busca.h"
 static volatile ULONGLONG crouchReady, tViva, lastPauseDraw;
 #include "puerta.h"
@@ -52,7 +52,13 @@ static const char*clase(Q ob); static void nota2(EXCEPTION_POINTERS*e);
 #if defined(LAB)||defined(DIAG)
 static void pilaLlena(EXCEPTION_POINTERS*e){ static volatile LONG ya; static char sb[60000],nm[MAX_PATH],ant[MAX_PATH]; static Q v[6000]; static HMODULE m; static int l,i,n; static DWORD w; static SIZE_T r; static HANDLE f; static Q base; if(InterlockedExchange(&ya,1)) return; base=__readgsqword(8); f=CreateFileA(LABDIR "\\pila.txt",GENERIC_WRITE,0,0,CREATE_ALWAYS,0,0); l=wsprintfA(sb,"rip %I64x hilo %d base-rsp %I64x\r\n",e->ContextRecord->Rip,GetCurrentThreadId(),base-e->ContextRecord->Rsp); ReadProcessMemory(GetCurrentProcess(),(void*)(base-sizeof v),v,sizeof v,&r); for(i=0;i<6000&&l<59000;i++){ m=0; if(v[i]<0x10000||!GetModuleHandleExA(6,(LPCSTR)v[i],&m)||!m) continue; nm[0]=0; GetModuleFileNameA(m,nm,MAX_PATH); l+=wsprintfA(sb+l,"%d %s+%x\r\n",i,strrchr(nm,'\\')?strrchr(nm,'\\')+1:nm,(unsigned)(v[i]-(Q)m)); } WriteFile(f,sb,l,&w,0); CloseHandle(f); }
 #endif
+/* A hole of the game's own: it keeps a list of what the graphics card has finished with, and now and then it counts one more than there are; it reads through nothing and closes (report of 28 December, ACC.exe+808f5a).
+   There, and only there, that turn of its loop is skipped: it is what the game does itself with an entry that has nothing in it */
+static Q hueco_; static volatile LONG huecos;
+static void buscaHueco(void){ static const B P[]={0x48,0x83,0x3a,0,0x74,0x31,0x48,0x39,0x42,0x10,0x75,0x2b,0x0f,0x0d,0x4a,0x0c}; const B*m=(const B*)GetModuleHandleA(0); const IMAGE_NT_HEADERS*n=(const void*)(m+((const IMAGE_DOS_HEADER*)m)->e_lfanew); const IMAGE_SECTION_HEADER*s=IMAGE_FIRST_SECTION(n); const B*p=m+s->VirtualAddress,*f=p+s->Misc.VirtualSize-64; Q r=0; int k=0;
+ while(p<f&&(p=memchr(p,0x48,f-p))){ if(!memcmp(p,P,sizeof P)){ k++; r=(Q)p; } p++; } if(k==1&&((const B*)r)[0x37]==0xff&&((const B*)r)[0x38]==0xcf) hueco_=r; }
 static LONG CALLBACK veh(EXCEPTION_POINTERS*e){
+ if(hueco_&&e->ExceptionRecord->ExceptionCode==EXCEPTION_ACCESS_VIOLATION&&e->ContextRecord->Rip==hueco_&&!e->ContextRecord->Rdx){ e->ContextRecord->Rip=hueco_+0x37; InterlockedIncrement(&huecos); return EXCEPTION_CONTINUE_EXECUTION; }
 #if defined(LAB)||defined(DIAG)
  if(e->ExceptionRecord->ExceptionCode==0xC00000FDu) { pilaLlena(e); return EXCEPTION_CONTINUE_SEARCH; }
 #endif
@@ -255,16 +261,18 @@ static void trabaja(void){
 #ifdef LAB
   { static ULONGLONG tl; if(t-tl>700){ tl=t; int l=snprintf(labo,sizeof labo,"inv=%d aire=%d barco=%llx pos=%.1f %.1f %.1f ",E_INV(e),E_AIRE(e),barco(c),*(float*)(c+0x50),*(float*)(c+0x54),*(float*)(c+0x58)); Q z=((Q(*)(Q))D(93))(objeto); l+=snprintf(labo+l,sizeof labo-l,"invis=%d ",z?*(B*)(z+0x48):-1); { Q a=barco(c); if(a){ Q s=((Q(*)(Q,int))D(55))(a,0); l+=snprintf(labo+l,sizeof labo-l,"bvisible=%d ",s?*(B*)(s+0x7e4):-1); s=((Q(*)(Q,Q))D(8))(a,((Q(*)(void))D(61))()); if(s) l+=snprintf(labo+l,sizeof labo-l,"viento=%d ",(*(B(***)(Q))s)[0x3b0/8](s)); } { Q t2=((Q(*)(Q))D(92))(objeto); l+=snprintf(labo+l,sizeof labo-l,"timon=%llx ",t2); if(t2)a=t2; } if(a){ Q s=((Q(*)(Q,int))D(56))(a,0); if(s) l+=snprintf(labo+l,sizeof labo-l,"binv=%d ",(*(B(***)(Q))s)[0x338/8](s)); } } for(int k=1;k<81;k++){ int n=0,m=0; ee=e; if(F_CUENTA(&ee,k,&n)==3) continue; ee=e; F_TOPE(&ee,k,&m); if(n||m) l+=snprintf(labo+l,sizeof labo-l,"%d=%d/%d ",k,n,m); } } }
 #endif
-  culpa=P_VIAJA; if(roto[culpa]<3) sigue(c); culpa=P_CAPUCHA; if(roto[culpa]<3){ cuidaCap(c); sigueGesto(c); } culpa=P_TODAS; if(roto[culpa]<3&&!lookId) capTodas(c,quiero[T_CTOD]&&(cine(0)<=0||quiero[T_CCIN])); culpa=P_CARA; if(roto[culpa]<3) disSigue(c); culpa=P_GENTE; if(roto[culpa]<3){ llegan(c); if(quiero[T_SINR]) sinMarcas(c); { static ULONGLONG ta; if(t-ta>200){ ta=t; if(peleando(c)){ tPelea=t; if(tRapido) normal("a fight started"); } } } if(!lookId && calma() && entero(c))abrigo(c,quiero[T_ABRI]); { int era=culpa; culpa=P_SIGILO; if(roto[P_SIGILO]<3) { V4 da,g; Q m; Q at=0; if(agaAnda(cap(c),donde(c),t,&da)&&leeq(c+0x18,&at)&&!at/* on a deck that moves he stays with it */&&!agaTapado&&!agaDentro&&!peleando(c)&&leeq(c+0x70,&m)&&m){ V4 p=donde(c),d={da.x-p.x,da.y-p.y,0,0},a=p; float l=sqrtf(d.x*d.x+d.y*d.y); if(l>.001f&&l<.3f){ d.x/=l;d.y/=l; a.z+=.7f; if(!rayo(m,a,d,l+.55f,&g)&&suelo(c,da,.6f,.7f,&g)&&fabsf(g.z-p.z)<.35f){ pon4(c,da); agaPuesto(da); } } } } culpa=era; } panuelo(c,(quiero[T_PANU]||(agachado&&quiero[T_CAGA]))&&!lookId); cuidaRopa(c); cuidaArmas(c); culpa=T_ROJA; if(roto[T_ROJA]<3) cuidaRojas(c); culpa=P_GENTE; { static ULONGLONG last; if(t-last>=100||agaPide){ last=t; unsigned states[16];int valid=estados(c,states);
+  culpa=P_VIAJA; if(roto[culpa]<3) sigue(c); culpa=P_CAPUCHA; if(roto[culpa]<3){ cuidaCap(c); sigueGesto(c); } culpa=P_TODAS; if(roto[culpa]<3&&!lookId) capTodas(c,quiero[T_CTOD]&&(cine(0)<=0||quiero[T_CCIN])); culpa=P_CARA; if(roto[culpa]<3) disSigue(c); culpa=P_GENTE; if(roto[culpa]<3){ llegan(c); if(quiero[T_SINR]) sinMarcas(c); { static ULONGLONG ta; if(t-ta>200){ ta=t; if(peleando(c)){ tPelea=t; if(tRapido) normal("a fight started"); } } } if(!lookId && calma() && entero(c))abrigo(c,quiero[T_ABRI]); { int era=culpa; culpa=P_SIGILO; if(roto[P_SIGILO]<3) { V4 da,g; Q m; Q at=0; if(agaAnda(cap(c),donde(c),t,&da)&&leeq(c+0x18,&at)&&!at/* on a deck that moves he stays with it */&&!agaTapado&&!agaDentro&&!peleando(c)&&leeq(c+0x70,&m)&&m){ V4 p=donde(c),d={da.x-p.x,da.y-p.y,0,0},a=p; float l=sqrtf(d.x*d.x+d.y*d.y); if(l>.001f&&l<.3f){ d.x/=l;d.y/=l; a.z+=.7f; if(!rayo(m,a,d,l+.55f,&g)&&suelo(c,da,.6f,.7f,&g)&&fabsf(g.z-p.z)<.35f){ pon4(c,da); agaPuesto(da); } } } } culpa=era; } { static int conAga; Q hc=cap(c); /* put on for crouching, it stays with the hood until the hood goes down: never one without the other */ if(agachado&&quiero[T_CAGA]) conAga=1; else if(conAga&&(!hc||!puesta(hc)||!quiero[T_CAGA])) conAga=0; panuelo(c,(quiero[T_PANU]||conAga)&&!lookId); } cuidaRopa(c); cuidaArmas(c); culpa=T_ROJA; if(roto[T_ROJA]<3) cuidaRojas(c); culpa=P_GENTE; { static ULONGLONG last; if(t-last>=100||agaPide||agaSilba){ last=t; unsigned states[16];int valid=estados(c,states);
  int hidden=valid && (states[0]&128);
  static int cover;
  if(valid && !!hidden!=cover){cover=!!hidden;nota("Native concealment: %s%s",cover?"enter":"leave",agachado?" (crouched by hand)":"");}
  crouchReady=0; culpa=P_SIGILO;
- if(roto[P_SIGILO]<3){ int p=agaPuede(valid&&entero(c),cine(0)>0,!!((Q(*)(Q))D(92))(objeto)); if(peleando(c))agaPelea=t; if(p)crouchReady=t; agaTapado=(hidden&&!agachado)||trepa(c,donde(c),t); agaSigue(cap(c),c,p,t); }
+ if(roto[P_SIGILO]<3){ int p=agaPuede(valid&&entero(c),cine(0)>0,!!((Q(*)(Q))D(92))(objeto)); if(peleando(c))agaPelea=t; { static ULONGLONG tce; if(quiero[T_ROT]&&t-tce>500){ tce=t; if(hayEnemigo(c,25)) agaCerca=t; } } if(p)crouchReady=t; { V4 pz=donde(c),g_; int agua=pz.z<-.3f&&!suelo(c,pz,.6f,1.2f,&g_); agaTapado=(hidden&&!agachado)||trepa(c,pz,t)||agua; } if(valid&&!agaTapado&&agaPuede(1,cine(0)>0,!!((Q(*)(Q))D(92))(objeto))) agaCasi=t; agaSigue(cap(c),c,p,t);
+  /* what changes in him while he whistles, to know whether the game did it */ { static unsigned ua[16]; static int van; static ULONGLONG tw; if(aga.silb) tw=t; if(valid&&tw&&t-tw<1200&&van<60){ char z[400]=""; int l=0,k; for(k=0;k<512&&l<370;k++) if((states[k/32]^ua[k/32])>>(k%32)&1) l+=snprintf(z+l,400-l,"%c%d ",states[k/32]>>(k%32)&1?'+':'-',k); if(l){ van++; nota("  whistle states %s",z); } } if(valid) memcpy(ua,states,64); } }
  culpa=P_GENTE; } } } culpa=P_CIELO; if(roto[culpa]<3) cielo(c); culpa=P_CUENTA; if(roto[culpa]<3) lleva(c); culpa=P_EMPUJA; if(roto[culpa]<3) sinEmpujar(c); culpa=P_SOCIO; if(roto[culpa]<3) socios(c,quiero[T_SOCIO]); culpa=P_OBJETIVO;
 #ifdef LAB
   labPiezas(c);
 #endif
+  { static LONG dh; if(huecos!=dh){ dh=huecos; if(dh<20) nota("The game read an empty entry of its graphics list: skipped (%d)",(int)dh); } }
   verEstados(c); if(t-tPide<1500){ static ULONGLONG tb; if(t-tb>250){ tb=t; buscaBarco(c,barco(c)); } }
   static ULONGLONG tm; while(cf<ci){ Orden o=cola[cf%32]; cf++; culpa=-1; hazlo(&o,c,e); tm=0; } culpa=P_COSAS;
   if(quiero[T_MUNI]&&roto[T_MUNI]<3&&t-tM>500){ tM=t; rellena(e); }
@@ -347,14 +355,14 @@ static int di(char*s,int z,char*o){ char q[24]="",v[24]=""; int n=0; int k=sscan
  l+=snprintf(s+l,z-l,"}\n"); return l; }
 static DWORD WINAPI tubo(void*z){ for(;;){ HANDLE p=CreateNamedPipeA(TUBO,PIPE_ACCESS_DUPLEX,PIPE_TYPE_BYTE|PIPE_REJECT_REMOTE_CLIENTS,2,4096,4096,0,0); if(p==INVALID_HANDLE_VALUE){ Sleep(2000); continue; } if(ConnectNamedPipe(p,0)||GetLastError()==ERROR_PIPE_CONNECTED){ char b[256],r[4096]; int u=0; DWORD n; while(u<255&&ReadFile(p,b+u,1,&n,0)&&n){ if(b[u]=='\n'){ b[u]=0; int l=di(r,sizeof r,b); if(!WriteFile(p,r,l,&n,0)) break; u=0; } else u++; } } FlushFileBuffers(p); DisconnectNamedPipe(p); CloseHandle(p); } }
 static DWORD WINAPI hilo(void*z){ (void)z;
- InitializeCriticalSection(&cs); AddVectoredExceptionHandler(1,veh); traeTodo(); deEntrada(); ficha(); menuPrepara(); CreateThread(0,0,tubo,0,0,0); CreateThread(0,0,teclas,0,0,0); CreateThread(0,0,menuHilo,0,0,0); /* the menu opens in any case */
+ InitializeCriticalSection(&cs); buscaHueco(); AddVectoredExceptionHandler(1,veh); traeTodo(); deEntrada(); ficha(); menuPrepara(); CreateThread(0,0,tubo,0,0,0); CreateThread(0,0,teclas,0,0,0); CreateThread(0,0,menuHilo,0,0,0); /* the menu opens in any case */
  buscaTodo();
   if(!nFalta) agaPrepara();
  if(nFalta){ nota("Incomplete game match: gameplay hooks disabled"); return 0; }
 #ifdef LAB
  oCL=pon(0x142a8b720+8*3,hCL); oNC=pon(0x143153e58+0x30,hNC); oCC=pon(0x142a8b720+8*8,hCC); oRH=pon(0x142ac9280+8*8,hRH); oFi=pon(0x1429c9eb0+8*21,hFi); pon(0x1429c9fd0+8*21,hFi); pon(0x1429ca0f0+8*21,hFi);
 #endif
- rP=pon(D(96),mP); rA=pon(VT+8*15,mA); /* The stock pause pages own their data. Queue edits until live gameplay. */ oIA=pon(VT_IA,hIA); nota("r27: native pause pages; inventory edits deferred until gameplay"); CreateThread(0,0,hiloMapa,0,0,0);
+ rP=pon(D(96),mP); rA=pon(VT+8*15,mA); /* The stock pause pages own their data. Queue edits until live gameplay. */ oIA=pon(VT_IA,hIA); nota("r28: native pause pages; inventory edits deferred until gameplay"); CreateThread(0,0,hiloMapa,0,0,0);
  oNext=pon(D(98),hNext); nota("Ready");
  for(;;){ if(!persona()) busca(); Sleep(persona()?2000:4000); } }
 /* the game itself, whatever its file is called: a big 64-bit program with the video library of the game */

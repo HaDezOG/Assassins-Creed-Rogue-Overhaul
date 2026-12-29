@@ -12,7 +12,7 @@ static int campaignMode; static int tarde=1, falta_, tardando, tardeN; static un
 #include <stdint.h>
 #include <math.h>
 #ifndef VERSION_RO
-#define VERSION_RO "2.11.4-r27"
+#define VERSION_RO "2.11.4-r28"
 #endif
 #include "sombra.h"
 #include "iconos.h"
@@ -52,7 +52,7 @@ static float num2(const wchar_t *z, const wchar_t *k, float d) { wchar_t t[32]; 
 #define num(k, d) num2(L"Background", k, d)
 static int lista(const wchar_t *k, u32 *o, int m) { wchar_t t[256]; int n = 0; GetPrivateProfileStringW(L"Game", k, L"", t, 256, ini); for (wchar_t *p = t; *p && n < m;) { wchar_t *e; u32 v = wcstoul(p, &e, 16); if (e == p) { p++; continue; } o[n++] = v; p = e; } return n; }
 static void lee(void) {
-  DWORD t = GetTickCount(); if (t - leido < 700) return; leido = t; activo = GetPrivateProfileIntW(L"Background", L"Enabled", 1, ini); P[0] = num(L"Brightness", .62f); P[1] = num(L"Motion", 1); P[2] = num(L"Snow", 1); P[3] = num(L"Fog", 1); P[4] = num(L"Cloth", 1); P[5] = num(L"FocusY", .18f); P[6] = num(L"Gamma", 1); O[0] = num2(L"Menu", L"SolidTiles", 1); O[1] = num2(L"Menu", L"WhiteOutlines", 1); O[2] = num2(L"Menu", L"StoryPicture", 1); O[3] = num2(L"Menu", L"RedEmblem", 1); O[4] = num2(L"Menu", L"PauseMenu", 1); O[5] = num2(L"HUD", L"ChartMinimap", 1); O[6] = num2(L"HUD", L"Colours", 1); tarde = num2(L"Menu", L"CleanBackground", 1) > 0; Bot = num2(L"Menu", L"Buttons", 1); Pun = num2(L"Menu", L"TemplarPointer", 1); 
+  DWORD t = GetTickCount(); if (t - leido < 700) return; leido = t; activo = GetPrivateProfileIntW(L"Background", L"Enabled", 1, ini); P[0] = num(L"Brightness", .62f); P[1] = num(L"Motion", 1); P[2] = num(L"Snow", 1); P[3] = num(L"Fog", 1); P[4] = num(L"Cloth", 1); P[5] = num(L"FocusY", .18f); P[6] = num(L"Gamma", 1); O[0] = num2(L"Menu", L"SolidTiles", 1); O[1] = num2(L"Menu", L"WhiteOutlines", 1); O[2] = num2(L"Menu", L"StoryPicture", 1); O[3] = num2(L"Menu", L"RedEmblem", 1); O[4] = num2(L"Menu", L"PauseMenu", 1); O[5] = num2(L"HUD", L"ChartMinimap", 2); O[6] = num2(L"HUD", L"Colours", 1); tarde = num2(L"Menu", L"CleanBackground", 1) > 0; Bot = num2(L"Menu", L"Buttons", 1); Pun = num2(L"Menu", L"TemplarPointer", 1); 
   medir = GetPrivateProfileIntW(L"Game", L"Stats", 0, ini); nQ = lista(L"Hide", quita, 16); nC = lista(L"Replace", cambia, 8); int v = GetPrivateProfileIntW(L"Game", L"Dump", 0, ini); if (v != volcado) { volcado = v; if (v) { total = 0; quedan = 2600; } }
 }
 /* ---- recursos propios ---- */
@@ -115,6 +115,8 @@ static void saveGS(C *c, UINT slot) {
 }
 static int pon(C *c, ID3D11PixelShader *p) { if (!p) return 0; { static volatile float ue = -1, ub = -1;  if (p == uM || O[5] != ue || Bot != ub) { D3D11_VIEWPORT w[16]; UINT nv = 16; ID3D11DeviceContext_RSGetViewports(c, &nv, w); if (nv && w[0].Width > 600 && w[0].Height > 0) { ue = O[5]; ub = Bot; fijos(c, w[0].Width, w[0].Height); } } } ID3D11DeviceContext_PSGetConstantBuffers(c, 13, 1, &oldPS13); ORI(c, PSSetShader)(c, p, NULL, 0); ID3D11DeviceContext_PSSetConstantBuffers(c, 13, 1, M.menu ? &cu : &cu2); return 2; }
 static const GUID CLASE = {0x7c1f0d54, 0x3a11, 0x4b7e, {0x9a, 0x44, 0x12, 0x52, 0x46, 0x43, 0x31, 0x34}};
+/* When the game last drew its own minimap while playing: other plugins read it to know that its screen signs are there. In a menu, the pause, a scene or while loading, it does not move */
+__declspec(dllexport) volatile ULONGLONG RO_Hud;
 /* 6: icons, 7: minimap pieces. Compared by shape, so it works in every language */
 static int lamina(u8 *z, UINT p, int w) {
 #define PX(x, y) (z + (size_t)(w - 1 - (y)) * p + (x) * 4)
@@ -216,9 +218,9 @@ static int antes(C *c, char k, UINT n) {
     return replaced; }
   if (h == PASEO || h == PASEO2) pasea = 1; /* only drawn while loading, where you can walk around: never the picture on top of that */
   if (k == 'i' && n > 600 && !M.luz && h != MALLA && h != SIMBOLO) M.hay = 1; if (h == LUZ) M.luz = 1;
-  if (h == FONDO && n == 1584) M.vio |= 1; else if (h == EMBLEMA && n == 12096) M.vio |= 2; else if (h == MALLA || h == LUZ) M.escena = 1; if (!activo && M.menu && h != MAPA) return 0; if (estado < 0) return 0; if (h == MAPA) { if (M.menu) mapaVe = 1; if (O[5] <= 0) { if (!vistoMapa) { vistoMapa = 1; di("map: original (ChartMinimap = 0 in the ini)"); } return 0; } if (!asegura(c)) return 0; int q = brujula(c); if (!vistoMapa) { vistoMapa = 1; if(q) di("map: nautical chart ON, style %.0f, colours %.0f",O[5],O[6]); else di("map: could not be made: %s", porque); } return q; } if (!estado && !M.menu) { if (h != PIEZA || !asegura(c)) return 0; } /* Scene detection can lag one frame when unpausing. Never discard
+  if (h == FONDO && n == 1584) M.vio |= 1; else if (h == EMBLEMA && n == 12096) M.vio |= 2; else if (h == MALLA || h == LUZ) M.escena = 1; if (!activo && M.menu && h != MAPA) return 0; if (estado < 0) return 0; if (h == MAPA) { if (M.menu) mapaVe = 1; else RO_Hud = GetTickCount64(); if (O[5] <= 0) { if (!vistoMapa) { vistoMapa = 1; di("map: original (ChartMinimap = 0 in the ini)"); } return 0; } if (!asegura(c)) return 0; int q = brujula(c); if (!vistoMapa) { vistoMapa = 1; if(q) di("map: nautical chart ON, style %.0f, colours %.0f",O[5],O[6]); else di("map: could not be made: %s", porque); } return q; } if (!estado && !M.menu) { if (h != PIEZA || !asegura(c)) return 0; } /* Scene detection can lag one frame when unpausing. Never discard
      PIEZA draws: the same shader also carries the HUD and button hints. */
-  int k3 = h == PIEZA ? clase(c) : 1; if (k3 == 2 && Bot > 0) { M.ui++; return botones(c); } if (k3 == 3 && Pun > 0) { M.ui++; return flecha(c); } if (k3 == 6 && O[6] > 0 && ico && uH) { M.ui++; ID3D11DeviceContext_PSGetShaderResources(c, 1, 1, &guarda); guardada = 1; ID3D11DeviceContext_PSSetShaderResources(c, 1, 1, &ico); return pon(c, uH); }
+  int k3 = h == PIEZA ? clase(c) : 1; if (k3 == 7 && !M.menu) RO_Hud = GetTickCount64(); if (k3 == 2 && Bot > 0) { M.ui++; return botones(c); } if (k3 == 3 && Pun > 0) { M.ui++; return flecha(c); } if (k3 == 6 && O[6] > 0 && ico && uH) { M.ui++; ID3D11DeviceContext_PSGetShaderResources(c, 1, 1, &guarda); guardada = 1; ID3D11DeviceContext_PSSetShaderResources(c, 1, 1, &ico); return pon(c, uH); }
   if (M.menu && M.escena && h == PIEZA) {
     M.ui++;
     if (k3 == 7 && O[6] > 0 && O[5] > 0) return pon(c, uD);

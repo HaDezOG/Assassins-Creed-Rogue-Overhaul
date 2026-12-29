@@ -44,7 +44,8 @@ Before deleting this plugin, start the game once with `Enabled = 0`, or use opti
 
 In `plugins\AC-Rogue-Cheats.ini`, section `[Stance]`, or in the menu, in Settings and Hood.
 
-- Holding the button (Circle or B at first) crouches, and a tap stands up. In a fight it has to be held for half a second.
+- A tap of the button (Circle or B at first) crouches. Crouched and still, a tap whistles and holding stands up; walking, a tap stands up. In a fight it has to be held for half a second. [How it works](crouching.md).
+- `Hold = 1` goes back to holding the button to crouch. `Whistle = 0` takes off the whistle.
 - `Crouch`: 0 Circle/B, 1 Cross/A, 2 Square/X, 3 a tap of L2/LT, 4 R2+R3, 5 none. `ScanCode` is the key, 29 is left Ctrl.
 - `Sight`: how hard it is to see you crouched. 0 as the game, 1 35% less, 2 60% less.
 - `Label = 0` takes off the name next to the button. `HoodCrouch` decides whether the hood and the neckerchief go up when you crouch.

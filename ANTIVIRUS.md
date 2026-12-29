@@ -26,16 +26,16 @@ sudo apt install gcc-mingw-w64-x86-64 libz-mingw-w64-dev
 sh compila.sh /tmp/check
 ```
 
-The debug menu and the map are built with `sh plugins/compila.sh`, and the launcher with `sh launcher/compila.sh`. They have to give these (2.11.4, revision 27):
+The debug menu and the map are built with `sh plugins/compila.sh`, and the launcher with `sh launcher/compila.sh`. They have to give these (2.11.4, revision 28):
 
 ```
-0d7fb41a69cdc4b70b24c820c6c14c70c3e3f1542dbaa119b0c79f7268b44f54  RogueOverhaul-Setup.exe
-9917f645cdccdbfc6e77da9c5a40497f3bca8b1f0d5d953d5017e9c53cd939f2  AC-Rogue-Cheats.asi
-4ec89ebd59e032e785d84b54a76e21809a32cd5541befb642e87cc7475bc5fd1  AC-Rogue-Menu-Background.asi
+c30d39756b05e41d563cf5cb7c2354b2888e2d8c043fd7361f53295a9db5eff7  RogueOverhaul-Setup.exe
+9cb35a8ad2ffbf4b92d0e1fc5f74a83f087cd475b42616acbb4ae5902ff4fa75  AC-Rogue-Cheats.asi
+be11be9a0ae4389df19eb3453cf8e1661b907c384ceca5fb563ffc518d445b5a  AC-Rogue-Menu-Background.asi
 bac634fdea348df1fb1550575321b1a2c8f5f0d6121684a7b5612593171edc1f  AC-Rogue-Menu-Pointer.asi
 ```
 
-The launcher connects only to GitHub, to ask whether there is a new version, and it checks the SHA-256 that GitHub gives before opening it. It also carries AC5Tools, by 45hgv43whgf, as its author published it: `3e75be8eda15252a6dd2328faa2c5b5637cc811b87b1ff3c18f391c66d9e943b`. It is off until you switch it on.
+The launcher connects to GitHub, to ask whether there is a new version, and checks the SHA-256 that GitHub gives before opening it. It also asks Nexus Mods for the main picture of the mods in the list, and sends only their numbers. It also carries AC5Tools, by 45hgv43whgf, as its author published it: `3e75be8eda15252a6dd2328faa2c5b5637cc811b87b1ff3c18f391c66d9e943b`. It is off until you switch it on.
 
 `AC-Rogue-Sharp-Textures.asi` is older and carries the date it was built, so it is not in `compila.sh`. Build it with:
 
@@ -58,6 +58,14 @@ Only the date (twice) and the checksum that depends on it change, 8 bytes in all
 
 The files were sent to Microsoft for review on 25 December 2026, as a wrong detection.
 
+## If Windows Defender takes a file away
+
+1. Open **Windows Security > Virus & threat protection > Protection history**. The launcher offers to open it when it sees that a file is gone.
+2. Compare the SHA-256 with the list above. If it is the same, choose **Actions > Restore**. If it is not, delete it and download it again from here.
+3. [Send the file to Microsoft](https://www.microsoft.com/wdsi/filesubmission) as a wrong detection: it is what clears it for everybody.
+
+The launcher never adds exclusions or changes your antivirus. That is your decision.
+
 If you are not comfortable with a file, don't run it: every part works without the others.
 
 ---
@@ -71,5 +79,7 @@ Los complementos **no** se conectan a internet, no ejecutan comandos, no arranca
 1. **Lee el código.** La tabla de arriba dice qué carpeta corresponde a cada archivo.
 2. **Compílalo y compara.** `sh plugins/compila.sh` y `sh launcher/compila.sh` dan los mismos archivos, byte a byte. Los SHA-256 están arriba. El de texturas nítidas (`nitidez.c`) se compila aparte, con la orden de arriba: solo cambian la fecha y su suma, 8 bytes. El 26 de diciembre de 2026 lo marcan 5 de 66 antivirus con nombres genéricos, y Nexus retiene las dos descargas que lo llevan hasta revisarlas.
 3. **Míralo en VirusTotal.** El 25 de diciembre de 2026, el [mapa y menús](https://www.virustotal.com/gui/file/b0775785cd6b35f14ddaa263bea7aeba61e74b4c590483d9af93ade074587947) de la 2.11.1 no lo marcaba ningún antivirus, y las [espadas rojas](https://www.virustotal.com/gui/file/47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826) solo Microsoft. En la 2.11.2 el mapa y el menú de trucos son nuevos: Microsoft Defender no encontró nada en ellos el 26 de diciembre de 2026. Los archivos están enviados a Microsoft para que los revise.
+
+**Si Defender se lleva un archivo:** abre **Seguridad de Windows > Protección contra virus y amenazas > Historial de protección**; el launcher se ofrece a abrirlo cuando ve que falta. Compara su SHA-256 con la lista de arriba: si es el mismo, **Acciones > Restaurar**; si no, bórralo y descárgalo otra vez de aquí. Y [envíalo a Microsoft](https://www.microsoft.com/wdsi/filesubmission) como detección equivocada. El launcher no añade exclusiones ni cambia tu antivirus: eso lo decides tú.
 
 Si no te quedas tranquilo con un archivo, no lo uses: las demás partes funcionan sin él.

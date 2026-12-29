@@ -39,7 +39,8 @@ One file, [`RogueOverhaul-Setup.exe`](https://github.com/HaDezOG/Assassins-Creed
 | | |
 | --- | --- |
 | **Installs and repairs** | Finds the game of Steam or Ubisoft Connect, or you choose the folder. Every change can be undone |
-| **Mods by other authors** | A switch for each one, with its picture, its name and its author |
+| **Keeps what you chose** | Uninstall and install again, and your settings and mods are back. Before you play, it puts back any part that is missing or old |
+| **Mods by other authors** | A switch for each one, with its picture, its author, its type, where you will notice it and what it still needs. It also recognises the ones you installed by hand |
 | **Looks after your saves** | Copies them before you play and brings back the last one that worked |
 | **Says what fails** | Reads the logs and explains a crash in plain words. There is also a "Test without the mod" |
 | **Updates itself** | Tells you about each new version and checks its fingerprint before opening it |
@@ -49,7 +50,9 @@ One file, [`RogueOverhaul-Setup.exe`](https://github.com/HaDezOG/Assassins-Creed
 
 <p align="center"><img src="docs/crouch-en.svg" alt="Crouch with one button, guards see him from nearer, and run crouched" width="1000"></p>
 
-Hold the button to crouch, and tap it to stand up. With RT he runs crouched. It is Circle or B at first, and you can choose another one or a key. Its name shows on screen next to the button.
+<p align="center"><img src="docs/one-button-en.gif" alt="A tap crouches, a tap whistles when he is still, and holding stands up" width="860"></p>
+
+A tap crouches him, with the hood and the neckerchief. Crouched and still, a tap whistles and holding stands him up. With RT he runs crouched. It is Circle or B at first, and you can choose another one or a key. **[How it was done, step by step](docs/crouching.md)**
 
 #### Mods by other authors, with a switch
 
@@ -64,7 +67,7 @@ Hold the button to crouch, and tap it to stand up. With RT he runs crouched. It 
 | [Order and Chaos Sir Gunn Sword](https://www.nexusmods.com/assassinscreedrogue/mods/200) | Fruitfool | You download it from its page and drop the file on the launcher |
 | [AC3 NPC Musket And Axe](https://www.nexusmods.com/assassinscreedrogue/mods/484) | Shadowghost7 | You download it from its page and drop the file on the launcher |
 
-Each mod belongs to its author, and only the ones whose author allows sharing with credit are included. The others are downloaded from their page, and the launcher recognises them, installs them and takes them off. It accepts `.zip`, `.rar`, `.7z`, `.asi` and folders, also of mods that are not in the list. The pictures of the page are our own drawings.
+Each mod belongs to its author, and only the ones whose author allows sharing with credit are included. The others are downloaded from their page, and the launcher recognises them, installs them and takes them off. It accepts `.zip`, `.rar`, `.7z`, `.asi` and folders, also of mods that are not in the list. The launcher shows the main picture of each mod as its author put it on Nexus: it downloads it from there, and nothing of it is included here. Without internet you see drawings of ours.
 
 <a name="en-before"></a>
 
@@ -221,12 +224,12 @@ The animation of the game goes at 1.4 m/s whatever speed it is told. So he is mo
 | **Removing parts** | Each part taken off on its own, with the rest left in place |
 | **Mods in .forge files** | On a real `DataPC.forge`: on, off, three at once and a power cut halfway. Always identical afterwards, byte by byte |
 | **Saves** | 13 simulated cases, with broken saves, two accounts and an unknown store |
-| **Crouching** | 40 times in a row without missing one, with a controller that reaches the game two ways at once |
+| **Crouching** | 200 taps of 40 to 270 ms without missing one, with a controller that reaches the game two ways at once |
 | **Antivirus** | Scanned with Windows Defender and looked up on [VirusTotal](ANTIVIRUS.md) |
 
 **Tested on** Windows 11 at 2560x1080, with an RTX 5060 Ti and a DualSense. Other resolutions and cards have not been tried here: if something looks wrong on yours, open an issue.
 
-**Tried in the game, and not yet:** revision 26 was played on the PC above without a crash. The new crouch button, the speed of the crouched run, the Mods page and the automatic return of saves of revision 27 passed their simulated tests and are waiting for more hours of play. That is why it comes out first as a pre-release.
+**Tried in the game, and not yet:** revision 27 was played for 45 minutes on the PC above: crouching, the crouched run at 2.5 m/s, the hood with the neckerchief and six mods at once. A shorter session afterwards ended in a crash inside the game, on an empty entry of its graphics list; revision 28 skips it. The one-tap crouch, the whistle, the calmer hood and that repair have passed their simulated tests and are waiting for hours of play. That is why it comes out first as a pre-release.
 
 **Not in:** changing ships, combat stances and emotes. There is no way found yet to do them that works.
 
@@ -253,7 +256,7 @@ The animation of the game goes at 1.4 m/s whatever speed it is told. So he is mo
 ### Why trust it
 
 - **All the code is here.** You can read every line, and build the plugins yourself. Since 2.11.0 most come out identical, byte by byte; the sharp textures one only differs in its date. [How to check each file](ANTIVIRUS.md).
-- **It stays inside the game.** The plugins do not connect to the internet. The launcher only asks GitHub whether there is a new version. Nothing starts with Windows or collects anything about you.
+- **It stays inside the game.** The plugins do not connect to the internet. The launcher asks GitHub whether there is a new version and Nexus Mods for the picture of each mod, and nothing else. Nothing starts with Windows or collects anything about you.
 - **It is free.** No ads, no payments, no accounts.
 - **It tells you what went wrong.** Each plugin writes a log in plain text, and only on your PC.
 - **It says what it does not know.** What has not been tested or could not be done is written on this page.
@@ -265,6 +268,8 @@ The animation of the game goes at 1.4 m/s whatever speed it is told. So he is mo
 1. Download `RogueOverhaul-Setup.exe` from [Releases](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases).
 2. Close the game, open it and press **Install**. If it does not find your game, press **Change** and choose the folder with `ACC.exe`.
 3. Press **Play**. **F1**, or **Back + Start** on the controller, opens the menu.
+
+For Windows 10 (64-bit) and 11. For Linux and Steam Deck, see [docs/linux.md](docs/linux.md).
 
 **You already have the mod?** The same button updates it, whatever your version. Your settings, your picture and the parts you had switched off stay as they were, and the old files are kept in `_RogueOverhaul_backup`.
 
@@ -395,7 +400,8 @@ Un solo archivo, [`RogueOverhaul-Setup.exe`](https://github.com/HaDezOG/Assassin
 | | |
 | --- | --- |
 | **Instala y repara** | Encuentra el juego de Steam o de Ubisoft Connect, o eliges tú la carpeta. Cada cambio se puede deshacer |
-| **Mods de otros autores** | Un interruptor para cada uno, con su imagen, su nombre y su autor |
+| **Conserva lo que elegiste** | Desinstala y vuelve a instalar: tus ajustes y tus mods siguen ahí. Antes de jugar repone lo que falte o sea viejo |
+| **Mods de otros autores** | Un interruptor para cada uno, con su imagen, su autor, su tipo, dónde se nota y lo que le falta. También reconoce los que instalaste a mano |
 | **Cuida tus partidas** | Copia antes de jugar y repone sola la última que funcionó |
 | **Dice qué falla** | Lee los registros y explica el cierre en claro. También hay «Probar sin mod» |
 | **Se actualiza** | Avisa de cada versión nueva y comprueba su huella antes de abrirla |
@@ -405,7 +411,9 @@ Un solo archivo, [`RogueOverhaul-Setup.exe`](https://github.com/HaDezOG/Assassin
 
 <p align="center"><img src="docs/crouch-es.svg" alt="Agacharse con un botón, los guardias lo ven de más cerca y correr agachado" width="1000"></p>
 
-Mantén el botón para agacharte, y tócalo para levantarte. Con RT corre agachado. Es Círculo o B de serie, y puedes elegir otro o una tecla. Su nombre sale en pantalla junto al botón.
+<p align="center"><img src="docs/one-button-es.gif" alt="Un toque agacha, otro silba si está quieto, y mantener levanta" width="860"></p>
+
+Un toque lo agacha, con la capucha y el pañuelo. Agachado y quieto, un toque silba y mantener lo levanta. Con RT corre agachado. Es Círculo o B de serie, y puedes elegir otro o una tecla. **[Cómo se hizo, paso a paso](docs/agacharse.md)**
 
 #### Mods de otros autores, con un interruptor
 
@@ -420,7 +428,7 @@ Mantén el botón para agacharte, y tócalo para levantarte. Con RT corre agacha
 | [Order and Chaos Sir Gunn Sword](https://www.nexusmods.com/assassinscreedrogue/mods/200) | Fruitfool | Lo descargas de su página y sueltas el archivo en el launcher |
 | [AC3 NPC Musket And Axe](https://www.nexusmods.com/assassinscreedrogue/mods/484) | Shadowghost7 | Lo descargas de su página y sueltas el archivo en el launcher |
 
-Cada mod es de su autor, y aquí solo se incluyen los que su autor permite compartir con crédito. Los demás se descargan de su página, y el launcher los reconoce, los instala y los quita. Acepta `.zip`, `.rar`, `.7z`, `.asi` y carpetas, también de mods que no estén en la lista. Las láminas son dibujos propios.
+Cada mod es de su autor, y aquí solo se incluyen los que su autor permite compartir con crédito. Los demás se descargan de su página, y el launcher los reconoce, los instala y los quita. Acepta `.zip`, `.rar`, `.7z`, `.asi` y carpetas, también de mods que no estén en la lista. El launcher enseña la imagen principal de cada mod, tal como la puso su autor en Nexus: la descarga de allí y aquí no se incluye ninguna. Sin internet se ven dibujos propios.
 
 <a name="es-before"></a>
 
@@ -577,12 +585,12 @@ La animación del juego va a 1,4 m/s, se le diga la velocidad que se le diga. As
 | **Quitar partes** | Cada parte quitada por separado, con el resto puesto |
 | **Mods en archivos .forge** | Con un `DataPC.forge` real: encender, apagar, tres a la vez y un corte de luz a medias. Siempre queda idéntico, byte a byte |
 | **Partidas** | 13 casos simulados, con partidas rotas, dos cuentas y una tienda desconocida |
-| **Agacharse** | 40 veces seguidas sin fallar ninguna, con un mando que llega al juego por dos caminos a la vez |
+| **Agacharse** | 200 toques de 40 a 270 ms sin fallar ninguno, con un mando que llega al juego por dos caminos a la vez |
 | **Antivirus** | Analizado con Windows Defender y consultado en [VirusTotal](ANTIVIRUS.md#español) |
 
 **Probado en** Windows 11 a 2560x1080, con una RTX 5060 Ti y un DualSense. Otras resoluciones y tarjetas no se han probado aquí: si algo se ve mal en la tuya, abre un issue.
 
-**Lo probado en el juego y lo que falta:** la revisión 26 se jugó en ese PC sin cierres. El nuevo botón de agacharse, la velocidad al correr agachado, la página de Mods y la vuelta automática de partidas de la revisión 27 pasaron sus pruebas simuladas y esperan más horas de juego. Por eso sale primero como versión preliminar.
+**Lo probado en el juego y lo que falta:** la revisión 27 se jugó 45 minutos en ese PC: agacharse, correr agachado a 2,5 m/s, la capucha con el pañuelo y seis mods a la vez. Una sesión posterior, más corta, acabó en un cierre dentro del juego, por una entrada vacía de su lista gráfica; la revisión 28 la salta. Agacharse de un toque, el silbido, la capucha más tranquila y ese arreglo pasaron sus pruebas simuladas y esperan horas de juego. Por eso sale primero como versión preliminar.
 
 **No está:** cambiar de barco, posturas de combate y gestos. Aún no hay una forma de hacerlo que funcione.
 
@@ -609,7 +617,7 @@ La animación del juego va a 1,4 m/s, se le diga la velocidad que se le diga. As
 ### Por qué fiarte
 
 - **Todo el código está aquí.** Puedes leer cada línea y compilar los complementos tú mismo. Desde la 2.11.0 casi todos salen idénticos, byte a byte; el de texturas nítidas solo cambia en la fecha. [Cómo comprobar cada archivo](ANTIVIRUS.md#español).
-- **No sale del juego.** Los complementos no se conectan a internet. El launcher solo pregunta a GitHub si hay una versión nueva. Nada arranca con Windows ni recoge nada tuyo.
+- **No sale del juego.** Los complementos no se conectan a internet. El launcher pregunta a GitHub si hay una versión nueva y a Nexus Mods por la imagen de cada mod, y nada más. Nada arranca con Windows ni recoge nada tuyo.
 - **Es gratis.** Sin anuncios, pagos ni cuentas.
 - **Te dice qué falló.** Cada complemento escribe un registro en texto normal, y solo en tu PC.
 - **Dice lo que no sabe.** Lo que no se ha probado o no se pudo hacer está escrito en esta página.
@@ -621,6 +629,8 @@ La animación del juego va a 1,4 m/s, se le diga la velocidad que se le diga. As
 1. Descarga `RogueOverhaul-Setup.exe` de [Releases](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases).
 2. Cierra el juego, ábrelo y pulsa **Instalar**. Si no encuentra tu juego, pulsa **Cambiar** y elige la carpeta donde está `ACC.exe`.
 3. Pulsa **Iniciar partida**. **F1**, o **Back + Start** en el mando, abre el menú.
+
+Para Windows 10 (64 bits) y 11. Para Linux y Steam Deck, mira [docs/linux.md](docs/linux.md#español).
 
 **¿Ya tienes el mod?** El mismo botón lo pone al día, tengas la versión que tengas. Tus ajustes, tu imagen y las partes que tenías apagadas se quedan igual, y los archivos viejos se guardan en `_RogueOverhaul_backup`.
 
