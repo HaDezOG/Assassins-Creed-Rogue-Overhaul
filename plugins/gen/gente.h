@@ -97,6 +97,9 @@ static Q marcaDe(Q e) { Q t = 0; return leeq(TIPO_MARCA, &t) && t ? ((Q (*)(Q, Q
 static int esRojo(Q e) { Q m = marcaDe(e); int k; if (!m) return 0; k = *(int *)(m + 0x1f8); if (!k) k = *(int *)(m + 0x98); return k == 1; }
 /* people around the player that are against him and still standing */
 static int hostiles(Q c, float r, Q *v, int m) { Q bu[64], w = 0; Ar a; int i, k, n = 0; memset(&a, 0, sizeof a); a.p = (Q)bu; a.cap = 0x8040; if (!leeq(objeto + 0x10, &w) || !w) return 0; k = F_ALREDEDOR(w, r, &a, 32, 1); for (i = 0; i < k && i < 64 && n < m; i++) { Q e = datosDe(bu[i]); if (e && e != c && (*(int *)(e + 0xd0) & 0x1ff) == 0xa && actor(e) && HOSTIL(e) && !CAIDO(e) && (esRojo(e) /* the game counts many civilians as against him too */ || combate(e) || gMia(e) == 2)) v[n++] = e; } return n; }
+/* In a fight the crouch button blocks, so a tap is left to the game; but only if there is somebody fighting him close enough to need it. With them far away, however many, a tap crouches */
+#define AGA_ALCANCE 9.f
+static int peleaCerca(Q c) { Q v[32]; V4 y = donde(c); int i, n = hostiles(c, AGA_ALCANCE, v, 32); for (i = 0; i < n; i++) if (combate(v[i]) && fabsf(donde(v[i]).z - y.z) < 4) return 1; return 0; }
 static int hayEnemigo(Q c, float r) { Q v[8]; V4 yo_ = donde(c); int i, n = hostiles(c, r, v, 8); for (i = 0; i < n; i++) if (fabsf(donde(v[i]).z - yo_.z) < 9) return 1; return 0; }
 /* The game leaves whoever was looked at in eagle vision painted red for good. This takes the mark off once it's closed */
 static void sinMarcas(Q c) { static ULONGLONG tl; ULONGLONG t = GetTickCount64(); Q bu[64], w = 0; Ar a; int i, k; if (t - tl < 250) return; tl = t; if (aguila(c)) return; memset(&a, 0, sizeof a); a.p = (Q)bu; a.cap = 0x8040; if (!leeq(objeto + 0x10, &w) || !w) return; k = F_ALREDEDOR(w, 90, &a, 60, 1);

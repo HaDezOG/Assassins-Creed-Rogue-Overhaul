@@ -1,7 +1,7 @@
 /* ---- Outfits ---- Any of the ones the game made for Shay. What the story had on him is kept, to give it back.
    They all carry the face of the older Shay: while the story is in his younger years his own face, hair and beard are put back over the outfit */
 static struct { Q suyo, llevo, c; int hecho, van, pelo; ULONGLONG t, tl, tv; } ropa;
-static Q ropaId(int k); static volatile LONG ropaK; static volatile LONG ropaMenu; /* the one picked: it is put back on when the story takes him to another stage of his life */
+static int otroAspecto(void); static Q ropaId(int k); static volatile LONG ropaK; static volatile LONG ropaMenu; /* the one picked: it is put back on when the story takes him to another stage of his life */
 /* how the story itself has him, stage by stage. Anything else is a disguise of a mission, or something he bought, and is left alone */
 static int etapa(Q y) { return y == 72563284420ull || y == 74807302277ull || y == 67705142909ull; }
 static int comprado(Q y) { int k; Q x; for (k = 1; (x = ropaId(k)); k++) if (x == y) return 1; return 0; }
@@ -17,7 +17,7 @@ static void cuidaRopa(Q c) { static const Q P[4] = { PELO_BAJO, PELO_ALTO, PELO_
   if (t - ropa.tv > 700) { static Q ultimo; static ULONGLONG td; Q y; ropa.tv = t; y = quienSoy(); if (y != ultimo || cine(0) || peleando(c)) { ultimo = y; td = t; }
     if (ropa.llevo && y != ropa.llevo) { nota("The game dressed him again: %llu", y); ropa.llevo = 0; if (y && !etapa(y) && comprado(y)) { ropaK = 0; ropaMenu = 1; } }
     if (!ropa.llevo && ropaK && etapa(y) && ropaId(ropaK) != y && t - td > 10000 && calma()) { nota("Outfit %d back on, over %llu", (int)ropaK, y); viste(ropaK); return; } }
-  if (!ropa.llevo || ropa.suyo != JOVEN) return;
+  if (!ropa.llevo || ropa.suyo != JOVEN || otroAspecto()) return; /* with the looks of somebody else, Shay's own hair and face stay out of it */
   if (c != ropa.c) { ropa.c = c; ropa.hecho = ropa.van = ropa.pelo = 0; ropa.tl = t; } n = piezas(c, v, MAXV); (void)h; for (alta = i = 0; i < n; i++) if (idPieza(v[i]) == CAP_SI && !(*(unsigned short *)(v[i] + 0x34) & 8)) alta = 1; /* only when there is one: many of these have none */
   if (ropa.hecho) { if (ropa.pelo) for (i = 0; i < n; i++) { Q id = idPieza(v[i]); int ve = id == PELO_BAJO ? !alta : id == PELO_CORTO ? !alta : id == PELO_ALTO || id == PELO ? 0 : -1; /* nothing under the hood: that hair came out through the cloth */ if (ve >= 0 && ve == !!(*(unsigned short *)(v[i] + 0x34) & 8)) veVer(v[i], ve); } return; }
   if (ropa.van > 2) return; for (j = 0; j < 4; j++) if (!(m[j] = modelo(P[j]))) falta = 1; if (!(w = pielJoven())) falta = 1; if (falta) { ropa.tl = t; return; } if (t - ropa.tl < 500) return;

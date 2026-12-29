@@ -1,0 +1,14 @@
+/* The whistle of the game, with two functions made by hand that start with the same bytes */
+#define main main_
+#include "gen/trucos.c"
+#undef main
+#include <assert.h>
+/* the one that looks after the player: the same start, and then it adds one to [rcx] and leaves */
+static const B GG[] = { 0x40,0x55,0x53,0x56,0x57,0x41,0x54,0x41,0x55,0x41,0x56, 0x48,0x8b,0xec, 0x48,0x81,0xec,0x80,0,0,0, 0x48,0x8b,0xf9, 0x48,0x81,0xc1,0,0x0b,0,0, 0xe8,0,0,0,0, 0x58, 0xff,0x07, 0x48,0x8b,0xe5, 0x41,0x5e,0x41,0x5d,0x41,0x5c,0x5f,0x5e,0x5b,0x5d,0xc3 };
+/* the whistle: here it gives back what the button says */
+static const B WW[] = { 0x40,0x55,0x57,0x41,0x57,0x48,0x81,0xec,0xc0,0,0,0, 0x48,0x8b,0x81,0x68,0x39,0,0, 0x45,0x8b,0xf8, 0x48,0x8b,0xea, 0x66,0x83,0x78,0x5a,0, /* */ 0xff,0x81,0x10,0,0,0, 0x48,0x8b,0x91,0xa0,2,0,0, 0x8a,0x82,0x4f,2,0,0, 0x48,0x8b,0x91,0,4,0,0, 0x22,0x42,0x40, 0x8b,0x52,0x10, 0xc1,0xea,0x0c, 0x20,0xd0, 0x48,0x81,0xc4,0xc0,0,0,0, 0x41,0x5f,0x5f,0x5d,0xc3 }; static B boton[0x800] __attribute__((aligned(16))), post[0x80] __attribute__((aligned(16))); static Q grupo[4]; static Q daPostura(Q j) { return (Q)grupo; }
+int main(void) { static B j[0x5000] __attribute__((aligned(16))), otro[0x80]; B *z = 0; int i; void (*g)(Q); BASE = (Q)GetModuleHandleA(0); strcpy(dir, "Z:\\tmp\\tt\\"); for (i = 1600; i < 2500 && !z; i++) z = VirtualAlloc((void *)((BASE & ~0xffffull) - (Q)i * 0x10000), 0x2000, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE); assert(z); memset(z, 0xcc, 0x2000); memcpy(z + 0x400, GG, sizeof GG); memcpy(z + 0x800, WW, sizeof WW); z[0x800 + 0x146] = 0xe8; *(int *)(z + 0x800 + 0x147) = 0x20; z[0x800 + 0x16b] = 0xff; z[0x800 + 0x16c] = 0x25; *(int *)(z + 0x800 + 0x16d) = 0; *(Q *)(z + 0x800 + 0x171) = (Q)daPostura; grupo[0] = (Q)post; post[0x40] = 1; g = (void *)(z + 0x400);
+ *(Q *)(j + 0x3968) = (Q)otro; *(Q *)(j + 8) = 77; *(Q *)(j + 0x2a0) = (Q)boton; *(Q *)(j + 0x400) = (Q)post; siBusca(z, 0x2000); assert(siF == (void *)(z + 0x800) && siO); g((Q)j); assert(*(int *)j == 1 && !*(int *)(j + 0x10)); puts("ok el juego sigue igual si no se pide");
+ assert(siHaz(77)); g((Q)j); assert(*(int *)j == 2 && *(int *)(j + 0x10) == 1 && siSono && !boton[3 + 0x24c] && !*(int *)(post + 0x10) && !*(int *)(post + 0x30)); g((Q)j); assert(*(int *)(j + 0x10) == 1); puts("ok se pide una vez, silba una vez, y el boton y la postura quedan como estaban"); siHaz(78); g((Q)j); assert(*(int *)(j + 0x10) == 1); puts("ok otro personaje no silba");
+ { Boton b = { 0 }; DWORD T = 90000; int r = 0, k, v3 = 0; useStance = 1; agaToca = agaSilbaSi = 1; agachado = 1; agaDentro = 0; agaPalanca = 0; agaPelea = 0; agaSilba = 0; for (k = 0; k < 8; k++) r = agaBoton(&b, AGA_B, 1, 0, 0, 1, T += 10); assert(r == 1); for (k = 0; k < 60; k++) { r = agaBoton(&b, AGA_B, 0, 0, 0, 1, T += 10); v3 += r != 0; } assert(agaSilba == 1 && !v3); puts("ok agachado, el toque silba y el juego nunca ve el boton: ni puertas ni sustos"); }
+ puts("TODO OK"); return 0; }

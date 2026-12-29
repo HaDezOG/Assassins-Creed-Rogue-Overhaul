@@ -14,7 +14,9 @@ static const Alguien CARAS[] = { { 0, 0, L"Shay" }, { 1173255425ull, 0, L"Haytha
   { 32235288178ull, G_ASSASSIN }, { 32235288183ull, G_FASS }, { 15090687919ull, G_BSOL }, { 15090686881ull, G_BCAP }, { 69409639272ull, G_FSOL }, { 69409639233ull, G_FCAP }, { 144305957980ull, G_HUNTER }, { 68491276786ull, G_GANG }, { 28541913211ull, G_PIR }, { 33949588534ull, G_SAIL }, { 184776701016ull, G_SKEL } };
 #define NCARAS ((int)(sizeof CARAS / sizeof *CARAS))
 #define NOMCARA(k) (CARAS[k].n ? CARAS[k].n[mi] : CARAS[k].nombre)
-static Op ROPERO[] = { { N_SUIT, D_SUIT, ROPA_, 0, 0, "viste", 0, sizeof ROPA / sizeof *ROPA, 0 }, { N_SWORD, D_SWORD, ROPA_, SINJUEGO, 1, "acero", 0, sizeof ACEROS / sizeof *ACEROS, 0 }, { N_PIST, D_SWORD, ROPA_, SINJUEGO, 2, "fuego", 0, sizeof FUEGOS / sizeof *FUEGOS, 0 }, { N_REDB, D_REDB, SINO, SINJUEGO, T_ROJA }, { N_LOOK, D_LOOK, CARA_, 0, 0, 0, 0, NCARAS, 0 } };
+static const wchar_t *CARGAS[] = { L"1x", L"1.5x", L"2x", L"3x" };
+static Op ROPERO[] = { { N_SUIT, D_SUIT, ROPA_, 0, 0, "viste", 0, sizeof ROPA / sizeof *ROPA, 0 }, { N_SWORD, D_SWORD, ROPA_, SINJUEGO, 1, "acero", 0, sizeof ACEROS / sizeof *ACEROS, 0 }, { N_PIST, D_SWORD, ROPA_, SINJUEGO, 2, "fuego", 0, sizeof FUEGOS / sizeof *FUEGOS, 0 }, { N_REDB, D_REDB, SINO, SINJUEGO, T_ROJA }, { N_LOOK, D_LOOK, CARA_, 0, 0, 0, 0, NCARAS, 0 }, { N_SELF, D_SELF, ACC, SINJUEGO, 0, "@shay" }, { N_LOAD, D_LOAD, CONF, SINJUEGO, 0, 0, CARGAS, 4, 2 } };
+#define OPCARGA (&ROPERO[6])
 static Op CAPA[] = { { N_HOOD, D_HOOD, CONF, SINJUEGO, 0, 0, CAPU, 4, 1 }, { N_HFIGHT, D_HFIGHT, SINO, SINJUEGO, T_CPEL }, { N_HRUN, D_HRUN, SINO, SINJUEGO, T_CCOR }, { N_HHIDE, D_HHIDE, SINO, SINJUEGO, T_CESC }, { N_HSCENE, D_HSCENE, SINO, SINJUEGO, T_CCIN }, { N_HHELM, D_HHELM, SINO, SINJUEGO, T_CTIM }, { N_HNOW, D_HNOW, ACC, 0, 0, "capucha" }, { N_HALL, D_HALL, SINO, SINJUEGO, T_CTOD }, { N_SCARF, D_SCARF, SINO, SINJUEGO, T_PANU }, { N_HCROU, D_HCROU, SINO, SINJUEGO, T_CAGA } };
 static Op VIAJE[] = { { N_GOAL, D_GOAL, ACC, 0, 0, "meta" }, { N_MARK, D_MARK, ACC, 0, 0, "marca" }, { N_SHIP, D_SHIP, ACC, 0, 0, "alabarco" }, { N_BACK, D_BACK, ACC, 0, 0, "vuelve" } };
 static Op BARCO[] = { { N_SGOD, D_SGOD, SINO, 0, T_BVIDA }, { N_SHID, D_SHID, SINO, 0, T_BINV }, { N_WIND, D_WIND, SINO, 0, T_VIENTO } };
@@ -36,7 +38,7 @@ static Op AJUSTES[] = { { N_LANG, D_LANG, CONF, SINJUEGO, 0, 0, NULL, NI + 1, 0 
 #define OPMAPA (&AJUSTES[2])
 #define OPCLIMA (&MUNDO[4])
 #define OPDUREZA (&PERSONAS[2])
-static Op DATOS[] = { { N_ST0, D_STAT, DATO, SINJUEGO, 0 }, { N_ST1, D_STAT, DATO, SINJUEGO, 1 }, { N_ST2, D_STAT, DATO, SINJUEGO, 2 }, { N_ST3, D_STAT, DATO, SINJUEGO, 3 }, { N_ST4, D_STAT, DATO, SINJUEGO, 4 } };
+static Op DATOS[] = { { N_ST0, D_STAT, DATO, SINJUEGO, 0 }, { N_ST1, D_STAT, DATO, SINJUEGO, 1 }, { N_ST2, D_STAT, DATO, SINJUEGO, 2 }, { N_ST3, D_STAT, DATO, SINJUEGO, 3 }, { N_ST4, D_STAT, DATO, SINJUEGO, 4 }, { N_REC, D_REC, SINO, SINJUEGO, T_SES }, { N_MAL, D_MAL, ACC, SINJUEGO, 0, "@fallo" }, { N_ST5, D_REC, DATO, SINJUEGO, 5 }, { N_ST6, D_ST6, DATO, SINJUEGO, 6 } };
 static const struct { int v; const wchar_t *n; } TECLAS_[20] = { { VK_F1, L"F1" }, { VK_F2, L"F2" }, { VK_F3, L"F3" }, { VK_F4, L"F4" }, { VK_F5, L"F5" }, { VK_F6, L"F6" }, { VK_F7, L"F7" }, { VK_F8, L"F8" }, { VK_F9, L"F9" }, { VK_F10, L"F10" }, { VK_F11, L"F11" }, { VK_INSERT, L"Insert" }, { VK_HOME, L"Home" }, { VK_END, L"End" }, { VK_DELETE, L"Delete" }, { VK_PRIOR, L"Page Up" }, { VK_NEXT, L"Page Down" }, { VK_MULTIPLY, L"Num *" }, { VK_DIVIDE, L"Num /" }, { VK_DECIMAL, L"Num ." } };
 static const wchar_t *const *const CIELOS[6] = { U_AUTO, U_W1, U_W2, U_W3, U_W4, U_W0 }, *const *const FUERZAS[3] = { U_F0, U_F1, U_F2 };
 typedef struct { const wchar_t *const *n; Op *o; int k; } Cat;

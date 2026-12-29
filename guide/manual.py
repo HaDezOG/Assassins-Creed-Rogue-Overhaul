@@ -1,6 +1,6 @@
 # Guia de la descarga manual (sin instalador), en los 12 idiomas del mod.
 import sys
-V='2.11.4, Revision 29'
+V='2.11.5, Revision 30 (pre-release)'
 D=[
 ('English','Close the game.','Extract the zip. Copy dinput8.dll and the whole plugins folder next to ACC.exe, and accept replacing the files.','If you use your own menu picture or have changed the .ini files, keep a copy of them first.','Play. F1, or Back + Start on the controller, opens the menu.','To remove it, delete dinput8.dll and the files in plugins that start with AC-Rogue or AC.Rogue. If you turned on the Templar outfit, first set Enabled = 0 in its .ini and start the game once.','Nothing shows up? Check that ACC.exe, dinput8.dll and plugins are in the same folder.'),
 ('Español','Cierra el juego.','Extrae el zip. Copia dinput8.dll y la carpeta plugins entera junto a ACC.exe, y acepta reemplazar los archivos.','Si usas tu propia imagen en el menú o cambiaste los .ini, guarda antes una copia.','Juega. F1, o Back + Start en el mando, abre el menú.','Para quitarlo, borra dinput8.dll y los archivos de plugins que empiezan por AC-Rogue o AC.Rogue. Si encendiste el traje templario, pon antes Enabled = 0 en su .ini y abre el juego una vez.','¿No sale nada? Mira que ACC.exe, dinput8.dll y plugins estén en la misma carpeta.'),
