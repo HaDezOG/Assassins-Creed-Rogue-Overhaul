@@ -8,7 +8,7 @@ I'm HaDezOG. I make overhauls that bring games I love up to date: wide screens, 
 
 **Everything I publish is free, for everyone, and on the same day.** Supporting me does not buy a mod, a version or an answer. It is a way to say thanks and to give me more hours for these projects.
 
-The sponsor page is being prepared. These are the amounts I have in mind, in US dollars, and you can stop at any time:
+**[Sponsor me on GitHub](https://github.com/sponsors/HaDezOG)**. The amounts are in US dollars, and you can stop at any time:
 
 | | Each month | As a thank you |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Soy HaDezOG. Hago overhauls que ponen al día juegos que me gustan: pantallas an
 
 **Todo lo que publico es gratis, para todos y el mismo día.** Apoyarme no compra un mod, ni una versión, ni una respuesta. Es una forma de dar las gracias y de que pueda dedicar más horas a estos proyectos.
 
-La página de patrocinio está en preparación. Estas son las cantidades que tengo pensadas, en dólares, y puedes parar cuando quieras:
+**[Apóyame en GitHub](https://github.com/sponsors/HaDezOG)**. Las cantidades son en dólares, y puedes parar cuando quieras:
 
 | | Al mes | Como agradecimiento |
 | --- | --- | --- |
