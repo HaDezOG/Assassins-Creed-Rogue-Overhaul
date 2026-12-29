@@ -31,6 +31,7 @@ static wstring nice(const wstring &x) { return x.size() < 15 ? x : x.substr(0, 4
 static int guard(const wstring &from, ULONGLONG sec, bool crash, bool sure) {
   wstring s = saveDir(); if (s.empty() || from.empty()) return 0; bool changed = !sameSet(s, from);
   if (!crash) { if (sec >= 180 || (changed && sec >= 60)) { markOK(from); sset(L"Suspect", L""); sset(L"Count", L""); sset(L"Bad", L""); sset(L"Given", L""); } if (changed) snap(L"-new"); return 0; }
+  if (sec < 15 && !sure) { note("Saves: it closed before a save could be loaded, none is blamed"); return 0; }
   if (changed) snap(L"-new"); bool ok = isOK(from) && sget(L"Given") != tstamp(from); if (sec >= 600 || ok) return ok && sec < 600 ? 2 : 0; // si esa partida ya habia funcionado, la culpa no es suya
   wstring k = tstamp(from); int n = sget(L"Suspect") == k ? _wtoi(sget(L"Count").c_str()) + 1 : 1; sset(L"Suspect", k); sset(L"Count", std::to_wstring(n)); note("Saves: " + u8(k) + " failed " + std::to_string(n) + (sure ? ", the kind of crash a broken save causes" : "")); if (n < 2 && !sure) return 0; wstring bad = sget(L"Bad"); if (bad.find(k) == wstring::npos) sset(L"Bad", bad = bad + k + L","); if (!autoOn() || bad.size() > 16 * 4) return 2;
   auto v = copies(); for (size_t i = v.size(); i--;) { wstring d = vault() + L"\\" + v[i]; if (!isOK(d) || bad.find(tstamp(d)) != wstring::npos || sameSet(d, s)) continue; if (!restore(d)) return 2; sset(L"Suspect", L""); sset(L"Count", L""); sset(L"Given", tstamp(d)); msg = nice(v[i]); return 1; } return 2; }

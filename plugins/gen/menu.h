@@ -415,9 +415,26 @@ static void enCadena(IDXGISwapChain *c) {
     free(n - 1); nota("Different presentation chain left untouched"); return;
   }
   oPr = n[8]; n[8] = hPr; if (dos && n[22]) { oP1 = n[22]; n[22] = hP1; } InterlockedExchangePointer(*(void *volatile **)&g, n); nota("Picture ready: factory swap chain"); enganchado = 1; }
-static HRESULT (WINAPI *oFab)(REFIID, void **); static HRESULT (WINAPI *oCS)(IDXGIFactory *, IUnknown *, DXGI_SWAP_CHAIN_DESC *, IDXGISwapChain **);
-static HRESULT WINAPI hCS(IDXGIFactory *f, IUnknown *d, DXGI_SWAP_CHAIN_DESC *q, IDXGISwapChain **c) { HRESULT h = oCS(f, d, q, c); if (SUCCEEDED(h) && c && *c && q && !(q->BufferDesc.Height && q->BufferDesc.Height < 400)) enCadena(*c); return h; }
-static HRESULT WINAPI hFab(REFIID r, void **o) { HRESULT h = oFab(r, o); if (SUCCEEDED(h) && o && *o) { void **t = *(void ***)*o, **n; if (t && t[10] != (void *)hCS && (!oCS || oCS == t[10]) && (n = suTabla(t))) { oCS = t[10]; n[10] = hCS; *(void ***)*o = n; } } return h; }
+/* What the game asks for its picture is a stand-in of ours, and the real factory is never written on. Changing the table of the real one closed the game at the start when ReShade and the Ubisoft overlay were both there: the overlay got a factory it did not know and called an empty address (29 December 2026, ACC.exe 54ed8f46) */
+typedef struct { const IDXGIFactory1Vtbl *lpVtbl; IDXGIFactory1 *f; int uno; volatile LONG n; } Suplente;
+#define SU(x) ((Suplente *)(x))->f
+static ULONG WINAPI suAdd(IDXGIFactory1 *t) { return InterlockedIncrement(&((Suplente *)t)->n); }
+static ULONG WINAPI suRel(IDXGIFactory1 *t) { Suplente *s = (Suplente *)t; LONG n = InterlockedDecrement(&s->n); if (!n) { IDXGIFactory1_Release(s->f); free(s); } return n; }
+static HRESULT WINAPI suQI(IDXGIFactory1 *t, REFIID r, void **o) { if (o && (IsEqualGUID(r, &IID_IUnknown) || IsEqualGUID(r, &IID_IDXGIObject) || IsEqualGUID(r, &IID_IDXGIFactory) || (((Suplente *)t)->uno && IsEqualGUID(r, &IID_IDXGIFactory1)))) { suAdd(t); *o = t; return S_OK; } return IDXGIFactory1_QueryInterface(SU(t), r, o); }
+static HRESULT WINAPI suSPD(IDXGIFactory1 *t, REFGUID g, UINT n, const void *d) { return IDXGIFactory1_SetPrivateData(SU(t), g, n, d); }
+static HRESULT WINAPI suSPI(IDXGIFactory1 *t, REFGUID g, const IUnknown *d) { return IDXGIFactory1_SetPrivateDataInterface(SU(t), g, d); }
+static HRESULT WINAPI suGPD(IDXGIFactory1 *t, REFGUID g, UINT *n, void *d) { return IDXGIFactory1_GetPrivateData(SU(t), g, n, d); }
+static HRESULT WINAPI suPar(IDXGIFactory1 *t, REFIID r, void **o) { return IDXGIFactory1_GetParent(SU(t), r, o); }
+static HRESULT WINAPI suEA(IDXGIFactory1 *t, UINT i, IDXGIAdapter **a) { return IDXGIFactory1_EnumAdapters(SU(t), i, a); }
+static HRESULT WINAPI suMWA(IDXGIFactory1 *t, HWND h, UINT f) { return IDXGIFactory1_MakeWindowAssociation(SU(t), h, f); }
+static HRESULT WINAPI suGWA(IDXGIFactory1 *t, HWND *h) { return IDXGIFactory1_GetWindowAssociation(SU(t), h); }
+static HRESULT WINAPI suCS(IDXGIFactory1 *t, IUnknown *d, DXGI_SWAP_CHAIN_DESC *q, IDXGISwapChain **c) { HRESULT h = IDXGIFactory1_CreateSwapChain(SU(t), d, q, c); if (SUCCEEDED(h) && c && *c && q && !(q->BufferDesc.Height && q->BufferDesc.Height < 400)) enCadena(*c); return h; }
+static HRESULT WINAPI suSoft(IDXGIFactory1 *t, HMODULE m, IDXGIAdapter **a) { return IDXGIFactory1_CreateSoftwareAdapter(SU(t), m, a); }
+static HRESULT WINAPI suEA1(IDXGIFactory1 *t, UINT i, IDXGIAdapter1 **a) { return IDXGIFactory1_EnumAdapters1(SU(t), i, a); }
+static WINBOOL WINAPI suCur(IDXGIFactory1 *t) { return IDXGIFactory1_IsCurrent(SU(t)); }
+static const IDXGIFactory1Vtbl SUPL = { suQI, suAdd, suRel, suSPD, suSPI, suGPD, suPar, suEA, suMWA, suGWA, suCS, suSoft, suEA1, suCur };
+static HRESULT (WINAPI *oFab)(REFIID, void **);
+static HRESULT WINAPI hFab(REFIID r, void **o) { HRESULT h = oFab(r, o); int uno = IsEqualGUID(r, &IID_IDXGIFactory1); if (SUCCEEDED(h) && o && *o && (uno || IsEqualGUID(r, &IID_IDXGIFactory))) { Suplente *s = malloc(sizeof *s); if (s) { s->lpVtbl = &SUPL; s->f = *o; s->uno = uno; s->n = 1; *o = s; } } return h; }
 static void esperaCadena(void) { B *b = (B *)GetModuleHandleW(NULL); IMAGE_NT_HEADERS64 *n = (void *)(b + ((IMAGE_DOS_HEADER *)b)->e_lfanew); IMAGE_IMPORT_DESCRIPTOR *d; DWORD v = n->OptionalHeader.DataDirectory[1].VirtualAddress; if (!v) return; for (d = (void *)(b + v); d->Name; d++) if (!_stricmp((char *)b + d->Name, "dxgi.dll") && d->OriginalFirstThunk) { ULONGLONG *o = (void *)(b + d->OriginalFirstThunk), *a = (void *)(b + d->FirstThunk); for (; *o; o++, a++) if (!(*o >> 63) && !strncmp((char *)b + *o + 2, "CreateDXGIFactory", 17) && !oFab) { oFab = (void *)*a; pon((Q)a, hFab); } } }
 static int engancha(void) { WNDCLASSW w = { 0 }; HWND h; HMODULE m; HRESULT (WINAPI *f)(void *, D3D_DRIVER_TYPE, HMODULE, UINT, const D3D_FEATURE_LEVEL *, UINT, UINT, const DXGI_SWAP_CHAIN_DESC *, IDXGISwapChain **, ID3D11Device **, D3D_FEATURE_LEVEL *, ID3D11DeviceContext **); DXGI_SWAP_CHAIN_DESC q = { 0 }; IDXGISwapChain *c = NULL; ID3D11Device *d = NULL; HRESULT r = E_FAIL; int i; char p[MAX_PATH]; (void)p; m = trae_("d3d11.dll"); f = m ? (void *)GetProcAddress(m, "D3D11CreateDeviceAndSwapChain") : NULL; if (!f) return 0; w.lpfnWndProc = DefWindowProcW; w.hInstance = yo; w.lpszClassName = L"RogueDebugMenu"; RegisterClassW(&w); h = CreateWindowExW(0, w.lpszClassName, L"", WS_POPUP, 0, 0, 64, 64, 0, 0, yo, 0);
   q.BufferCount = 1; q.BufferDesc.Width = q.BufferDesc.Height = 64; q.BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM; q.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT; q.OutputWindow = h; q.SampleDesc.Count = 1; q.Windowed = TRUE; for (i = 0; i < 2 && FAILED(r); i++) r = f(NULL, i ? D3D_DRIVER_TYPE_WARP : D3D_DRIVER_TYPE_HARDWARE, NULL, 0, NULL, 0, D3D11_SDK_VERSION, &q, &c, &d, NULL, NULL);
