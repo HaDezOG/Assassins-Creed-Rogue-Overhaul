@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/logo.svg" alt="Rogue Overhaul" width="100%"></p>
 
-<p align="center"><img src="docs/hero.jpg" alt="Shay with his hood and neckerchief" width="100%"></p>
+<p align="center"><img src="docs/hero.jpg" alt="New update 2.11.4: crouch anywhere and whistle from the rooftops" width="100%"></p>
 
 <p align="center">
 <a href="https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/HaDezOG/Assassins-Creed-Rogue-Overhaul?style=for-the-badge&labelColor=0b1219&color=9c1f22&label=version"></a>
@@ -382,6 +382,8 @@ And everybody who downloads it, endorses it and comments on [Nexus Mods](https:/
 ---
 
 ## Español
+
+<p align="center"><img src="docs/hero-es.jpg" alt="Nueva actualización 2.11.4: agáchate donde quieras y silba desde los tejados" width="100%"></p>
 
 <p align="center"><b>Juega como Haytham, sal a la tormenta, llama a tus aliados y abre el mapa de un capitán. Todo en el juego que ya tienes.</b></p>
 
