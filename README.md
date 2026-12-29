@@ -46,13 +46,21 @@ One file, [`RogueOverhaul-Setup.exe`](https://github.com/HaDezOG/Assassins-Creed
 | **Updates itself** | Tells you about each new version and checks its fingerprint before opening it |
 | **12 languages** | The same as the game |
 
+**[Install guide in 12 languages](docs/install.md)**
+
+<p align="center"><img src="docs/launcher-card-en.jpg" alt="Launcher" width="1000"></p>
+
 #### Crouching
+
+<p align="center"><img src="docs/crouch-en.jpg" alt="Crouched on a roof, whistling: the waves of the whistle are on the screen" width="1000"></p>
 
 <p align="center"><img src="docs/crouch-en.svg" alt="Crouch with one button, guards see him from nearer, and run crouched" width="1000"></p>
 
 <p align="center"><img src="docs/one-button-en.gif" alt="A tap crouches, a tap whistles when he is still, and holding stands up" width="860"></p>
 
 A tap crouches him, with the hood and the neckerchief. Crouched and still, a tap whistles and holding stands him up. With RT he runs crouched. It is Circle or B at first, and you can choose another one or a key. **[How it was done, step by step](docs/crouching.md)**
+
+<p align="center"><img src="docs/whistle-en.jpg" alt="The whistle on the deck of a ship" width="1000"></p>
 
 #### Mods by other authors, with a switch
 
@@ -88,6 +96,8 @@ Left, the game with only the ultrawide part, so that both fill the same screen. 
 ### See it
 
 #### 35 characters
+
+<p align="center"><img src="docs/company-en.jpg" alt="A skeleton with allies on a roof" width="1000"></p>
 
 <p align="center"><img src="docs/characters.gif" alt="Shay with the looks of other characters, front and back" width="820"></p>
 
@@ -229,7 +239,7 @@ The animation of the game goes at 1.4 m/s whatever speed it is told. So he is mo
 
 **Tested on** Windows 11 at 2560x1080, with an RTX 5060 Ti and a DualSense. Other resolutions and cards have not been tried here: if something looks wrong on yours, open an issue.
 
-**Tried in the game, and not yet:** revision 27 was played for 45 minutes on the PC above: crouching, the crouched run at 2.5 m/s, the hood with the neckerchief and six mods at once. A shorter session afterwards ended in a crash inside the game, on an empty entry of its graphics list; revision 28 skips it. The one-tap crouch, the whistle, the calmer hood and that repair have passed their simulated tests and are waiting for hours of play. That is why it comes out first as a pre-release.
+**Tried in the game, and not yet:** revision 28 was played twice on the PC above, the first time for 10 minutes with six mods at once and no crash. Crouching with a tap, the whistle on a deck and on a roof, the hood with the neckerchief and the settings that come back all worked. Revision 29 changes the sign beside the button and cleans two plugins: that passed its simulated tests and is still to be played. That is why it comes out first as a pre-release.
 
 **Not in:** changing ships, combat stances and emotes. There is no way found yet to do them that works.
 
@@ -407,13 +417,21 @@ Un solo archivo, [`RogueOverhaul-Setup.exe`](https://github.com/HaDezOG/Assassin
 | **Se actualiza** | Avisa de cada versión nueva y comprueba su huella antes de abrirla |
 | **12 idiomas** | Los mismos que el juego |
 
+**[Guía de instalación en 12 idiomas](docs/install.md)**
+
+<p align="center"><img src="docs/launcher-card-es.jpg" alt="Launcher" width="1000"></p>
+
 #### Agacharse
+
+<p align="center"><img src="docs/crouch-es.jpg" alt="Agachado en un tejado y silbando: se ven las ondas del silbido" width="1000"></p>
 
 <p align="center"><img src="docs/crouch-es.svg" alt="Agacharse con un botón, los guardias lo ven de más cerca y correr agachado" width="1000"></p>
 
 <p align="center"><img src="docs/one-button-es.gif" alt="Un toque agacha, otro silba si está quieto, y mantener levanta" width="860"></p>
 
 Un toque lo agacha, con la capucha y el pañuelo. Agachado y quieto, un toque silba y mantener lo levanta. Con RT corre agachado. Es Círculo o B de serie, y puedes elegir otro o una tecla. **[Cómo se hizo, paso a paso](docs/agacharse.md)**
+
+<p align="center"><img src="docs/whistle-es.jpg" alt="El silbido en la cubierta de un barco" width="1000"></p>
 
 #### Mods de otros autores, con un interruptor
 
@@ -449,6 +467,8 @@ A la izquierda, el juego solo con la parte de pantalla ancha, para que las dos l
 ### Míralo
 
 #### 35 personajes
+
+<p align="center"><img src="docs/company-es.jpg" alt="Un esqueleto con aliados en un tejado" width="1000"></p>
 
 <p align="center"><img src="docs/characters.gif" alt="Shay con el aspecto de otros personajes, por delante y por detrás" width="820"></p>
 
@@ -590,7 +610,7 @@ La animación del juego va a 1,4 m/s, se le diga la velocidad que se le diga. As
 
 **Probado en** Windows 11 a 2560x1080, con una RTX 5060 Ti y un DualSense. Otras resoluciones y tarjetas no se han probado aquí: si algo se ve mal en la tuya, abre un issue.
 
-**Lo probado en el juego y lo que falta:** la revisión 27 se jugó 45 minutos en ese PC: agacharse, correr agachado a 2,5 m/s, la capucha con el pañuelo y seis mods a la vez. Una sesión posterior, más corta, acabó en un cierre dentro del juego, por una entrada vacía de su lista gráfica; la revisión 28 la salta. Agacharse de un toque, el silbido, la capucha más tranquila y ese arreglo pasaron sus pruebas simuladas y esperan horas de juego. Por eso sale primero como versión preliminar.
+**Lo probado en el juego y lo que falta:** la revisión 28 se jugó dos veces en ese PC, la primera 10 minutos con seis mods a la vez y sin cierres. Funcionaron agacharse de un toque, el silbido en una cubierta y en un tejado, la capucha con el pañuelo y los ajustes que vuelven. La 29 cambia el rótulo junto al botón y limpia dos plugins: pasó sus pruebas simuladas y falta jugarla. Por eso sale primero como versión preliminar.
 
 **No está:** cambiar de barco, posturas de combate y gestos. Aún no hay una forma de hacerlo que funcione.
 

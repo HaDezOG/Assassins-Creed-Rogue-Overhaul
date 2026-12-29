@@ -1,4 +1,4 @@
-/* Precise menu pointer for Assassin's Creed Rogue, PC (MIT, RFC12).
+/* Precise menu pointer for Assassin's Creed Rogue, PC (MIT, HaDezOG).
  * The game moves its menu pointer on a 1280x720 grid and truncates every step, so slow movements are lost; on wide screens it is
  * faster sideways, it selects a few pixels away from the tip of the arrow, and the Windows cursor stays on screen as a second pointer.
  * This puts the arrow exactly where the Windows pointer is, hides that second cursor and selects at the tip. It only patches memory. If the game version is unknown it changes nothing. */
@@ -20,10 +20,8 @@ static UINT aviso;
 static LRESULT CALLBACK proc(HWND w, UINT m, WPARAM a, LPARAM b) { if (m == aviso && aviso) { CURSORINFO c = {sizeof c}; if (GetForegroundWindow() == w && GetCursorInfo(&c) && (c.flags & CURSOR_SHOWING)) { SetCursor(NULL); for (int i = 0; i < 20 && ShowCursor(FALSE) >= 0; i++); } return 0; } if (m == WM_SETCURSOR && LOWORD(b) == HTCLIENT) { SetCursor(NULL); return TRUE; } return IsWindowUnicode(w) ? CallWindowProcW(antesW, w, m, a, b) : CallWindowProcA(antesW, w, m, a, b); }
 static BOOL CALLBACK mira(HWND w, LPARAM p) { DWORD id = 0; RECT r; wchar_t k[40] = L""; GetClassNameW(w, k, 40); GetWindowThreadProcessId(w, &id); if (id == GetCurrentProcessId() && !wcsstr(k, L"Console") && IsWindowVisible(w) && !GetWindow(w, GW_OWNER) && GetClientRect(w, &r) && r.right >= 640 && r.bottom >= 360) { *(HWND *)p = w; return FALSE; } return TRUE; }
 /* The cursor stays where it was when the mouse is still (or the controller is in use), so it is checked all the time, also while playing */
-/* [Pointer] TestX / TestY (pixels): puts the mouse there, to measure what the game selects */
-static void ensayo(void) { static int a = -1, b = -1; int x = GetPrivateProfileIntW(L"Pointer", L"TestX", -1, ini), y = GetPrivateProfileIntW(L"Pointer", L"TestY", -1, ini); if (x < 0 || y < 0 || (x == a && y == b)) return; a = x; b = y; POINT p = {x, y}; if (GetForegroundWindow() == vent) { ClientToScreen(vent, &p); SetCursorPos(p.x, p.y); } else a = -1; }
 static DWORD WINAPI vigila(void *x) {
-  (void)x; aviso = RegisterWindowMessageW(L"AC-Rogue-Menu-Pointer"); for (;; Sleep(250)) { if (vent && !IsWindow(vent)) vent = NULL; if (!vent) { HWND w = NULL; EnumWindows(mira, (LPARAM)&w); if (!w) continue; RECT r; GetClientRect(w, &r); WNDPROC a = (WNDPROC)(IsWindowUnicode(w) ? GetWindowLongPtrW(w, GWLP_WNDPROC) : GetWindowLongPtrA(w, GWLP_WNDPROC)); if (a != proc) { antesW = a; if (IsWindowUnicode(w)) SetWindowLongPtrW(w, GWLP_WNDPROC, (LONG_PTR)proc); else SetWindowLongPtrA(w, GWLP_WNDPROC, (LONG_PTR)proc); } vent = w; di("window %ldx%ld", r.right, r.bottom); } if (GetForegroundWindow() == vent) PostMessageW(vent, aviso, 0, 0); ensayo(); } return 0;
+  (void)x; aviso = RegisterWindowMessageW(L"AC-Rogue-Menu-Pointer"); for (;; Sleep(250)) { if (vent && !IsWindow(vent)) vent = NULL; if (!vent) { HWND w = NULL; EnumWindows(mira, (LPARAM)&w); if (!w) continue; RECT r; GetClientRect(w, &r); WNDPROC a = (WNDPROC)(IsWindowUnicode(w) ? GetWindowLongPtrW(w, GWLP_WNDPROC) : GetWindowLongPtrA(w, GWLP_WNDPROC)); if (a != proc) { antesW = a; if (IsWindowUnicode(w)) SetWindowLongPtrW(w, GWLP_WNDPROC, (LONG_PTR)proc); else SetWindowLongPtrA(w, GWLP_WNDPROC, (LONG_PTR)proc); } vent = w; di("window %ldx%ld", r.right, r.bottom); } if (GetForegroundWindow() == vent) PostMessageW(vent, aviso, 0, 0); } return 0;
 }
 static void mueve(u8 *m) {
   if (m[oA] || m[oB]) { orig(m); ux = -9999; return; } DWORD t = GetTickCount();
@@ -44,10 +42,9 @@ static void punta(void *a) {
   int x = *px, y = *py; DWORD t = GetTickCount();
   /* On screens wider than 16:9 the game looks for the tile as if the screen were 16:9, so it selects further out than the arrow */
   if (t - hora2 > 1000) { hora2 = t; static float u; u8 *v = *duena ? vista(*duena) : NULL; if (v) { float *m = (float *)(v + 0x100); float q = m[5] != 0 ? m[0] / m[5] : 0; if (q > .1f && q < 2) { razon = q; if (q != u) { u = q; di("view ratio %.4f", q); } } } ancho = num(L"Width", L"0", ini); if (!(ancho > .3f && ancho < 3)) ancho = razon < .5625f ? razon / .5625f : 1; }
-  static int ax, ay; if (x != ax || y != ay) { ax = x; ay = y; if ((int)GetPrivateProfileIntW(L"Pointer", L"TestX", -1, ini) >= 0) { POINT c; GetCursorPos(&c); di("at %ld,%ld grid %d,%d", c.x, c.y, x, y); } }
   int nx = (int)(640 + (x + ox - 640) * ancho + .5f), ny = y + oy; *px = nx < 0 ? 0 : nx > 1279 ? 1279 : nx; *py = ny > 719 ? 719 : ny; rayo(a); *px = x; *py = y;
 }
-static u8 *cerca(u8 *q) { SYSTEM_INFO i; GetSystemInfo(&i); for (uintptr_t d = i.dwAllocationGranularity; d < 0x70000000; d += i.dwAllocationGranularity) { u8 *r = VirtualAlloc(q - d - ((uintptr_t)q % i.dwAllocationGranularity), 4096, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE); if (r) return r; } return NULL; }
+static u8 *cerca(u8 *q) { SYSTEM_INFO i; GetSystemInfo(&i); for (uintptr_t d = i.dwAllocationGranularity; d < 0x70000000; d += i.dwAllocationGranularity) { u8 *r = VirtualAlloc(q - d - ((uintptr_t)q % i.dwAllocationGranularity), 4096, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE); if (r) return r; } return NULL; }
 static int salto(u8 *p, void *a) { p[0] = 0xff; p[1] = 0x25; memset(p + 2, 0, 4); memcpy(p + 6, &a, 8); return 14; }
 static void escribe(u8 *p, const void *b, int n) { DWORD o; if (VirtualProtect(p, n, PAGE_EXECUTE_READWRITE, &o)) { memcpy(p, b, n); VirtualProtect(p, n, o, &o); FlushInstructionCache(GetCurrentProcess(), p, n); } }
 static void pon(void) {
@@ -59,6 +56,7 @@ static void pon(void) {
   py = (int *)(y + 6 + *(int *)(y + 2)); px = py - 1; if ((int *)(r + 6 + *(int *)(r + 2)) != py) { di("addresses do not match: nothing changed"); return; }
   u8 *z = cerca(f); if (!z) { di("no memory near the game"); return; }
   memcpy(z, f, 14); salto(z + 14, f + 14); orig = (Mueve)(void *)z; u8 *w = z + 64; salto(w, (void *)punta); u8 *l = r + 8; rayo = (Rayo)(void *)(l + 5 + *(int *)(l + 1)); u8 *q = (u8 *)(void *)rayo; if (q[0x13] != 0x48 || q[0x14] != 0x8b || q[0x15] != 0x0d || q[0x1a] != 0xe8) { di("unknown view: nothing changed"); return; } duena = (void **)(q + 0x1a + *(int *)(q + 0x16)); vista = (Vista)(void *)(q + 0x1f + *(int *)(q + 0x1b)); wcscpy(ini, i);
+  { DWORD o; if (!VirtualProtect(z, 4096, PAGE_EXECUTE_READ, &o)) { di("no memory near the game"); return; } FlushInstructionCache(GetCurrentProcess(), z, 4096); } /* written once, then only read and run */
   u8 j[14]; salto(j, (void *)mueve); escribe(f, j, 14); int64_t d = w - (l + 5); if (d == (int32_t)d) { int32_t e = (int32_t)d; escribe(l + 1, &e, 4); }
   if (sigue) CloseHandle(CreateThread(NULL, 0, vigila, NULL, 0, NULL));
   di("ready: speed %.2f, tip %d,%d (%x %x %x)", vel, ox, oy, oA, oX, oS);

@@ -36,7 +36,7 @@ typedef int(*Mete)(Q*,int,int,B,B,B); typedef int(*Eq)(Q*,int,int); typedef int(
 #define F_CUENTA ((Cu)D(70))
 #define F_TOPE ((Cu)D(71))
 static volatile int telaAhora,esperaMov;
-#define VERSION_MENU "2.11.4-r28"
+#define VERSION_MENU "2.11.4-r29"
 #include "busca.h"
 static volatile ULONGLONG crouchReady, tViva, lastPauseDraw;
 #include "puerta.h"
@@ -267,7 +267,7 @@ static void trabaja(void){
  if(valid && !!hidden!=cover){cover=!!hidden;nota("Native concealment: %s%s",cover?"enter":"leave",agachado?" (crouched by hand)":"");}
  crouchReady=0; culpa=P_SIGILO;
  if(roto[P_SIGILO]<3){ int p=agaPuede(valid&&entero(c),cine(0)>0,!!((Q(*)(Q))D(92))(objeto)); if(peleando(c))agaPelea=t; { static ULONGLONG tce; if(quiero[T_ROT]&&t-tce>500){ tce=t; if(hayEnemigo(c,25)) agaCerca=t; } } if(p)crouchReady=t; { V4 pz=donde(c),g_; int agua=pz.z<-.3f&&!suelo(c,pz,.6f,1.2f,&g_); agaTapado=(hidden&&!agachado)||trepa(c,pz,t)||agua; } if(valid&&!agaTapado&&agaPuede(1,cine(0)>0,!!((Q(*)(Q))D(92))(objeto))) agaCasi=t; agaSigue(cap(c),c,p,t);
-  /* what changes in him while he whistles, to know whether the game did it */ { static unsigned ua[16]; static int van; static ULONGLONG tw; if(aga.silb) tw=t; if(valid&&tw&&t-tw<1200&&van<60){ char z[400]=""; int l=0,k; for(k=0;k<512&&l<370;k++) if((states[k/32]^ua[k/32])>>(k%32)&1) l+=snprintf(z+l,400-l,"%c%d ",states[k/32]>>(k%32)&1?'+':'-',k); if(l){ van++; nota("  whistle states %s",z); } } if(valid) memcpy(ua,states,64); } }
+  /* what changes in him while he whistles, to know whether the game did it */ { static unsigned ua[16]; static int van; static ULONGLONG tw; if(aga.silb||t-agaSono<900) tw=t; if(valid&&tw&&t-tw<1200&&van<60){ char z[400]=""; int l=0,k; for(k=0;k<512&&l<370;k++) if((states[k/32]^ua[k/32])>>(k%32)&1) l+=snprintf(z+l,400-l,"%c%d ",states[k/32]>>(k%32)&1?'+':'-',k); if(l){ van++; nota("  whistle states %s",z); } } if(valid) memcpy(ua,states,64); } }
  culpa=P_GENTE; } } } culpa=P_CIELO; if(roto[culpa]<3) cielo(c); culpa=P_CUENTA; if(roto[culpa]<3) lleva(c); culpa=P_EMPUJA; if(roto[culpa]<3) sinEmpujar(c); culpa=P_SOCIO; if(roto[culpa]<3) socios(c,quiero[T_SOCIO]); culpa=P_OBJETIVO;
 #ifdef LAB
   labPiezas(c);
@@ -362,7 +362,7 @@ static DWORD WINAPI hilo(void*z){ (void)z;
 #ifdef LAB
  oCL=pon(0x142a8b720+8*3,hCL); oNC=pon(0x143153e58+0x30,hNC); oCC=pon(0x142a8b720+8*8,hCC); oRH=pon(0x142ac9280+8*8,hRH); oFi=pon(0x1429c9eb0+8*21,hFi); pon(0x1429c9fd0+8*21,hFi); pon(0x1429ca0f0+8*21,hFi);
 #endif
- rP=pon(D(96),mP); rA=pon(VT+8*15,mA); /* The stock pause pages own their data. Queue edits until live gameplay. */ oIA=pon(VT_IA,hIA); nota("r28: native pause pages; inventory edits deferred until gameplay"); CreateThread(0,0,hiloMapa,0,0,0);
+ rP=pon(D(96),mP); rA=pon(VT+8*15,mA); /* The stock pause pages own their data. Queue edits until live gameplay. */ oIA=pon(VT_IA,hIA); nota("r29: native pause pages; inventory edits deferred until gameplay"); CreateThread(0,0,hiloMapa,0,0,0);
  oNext=pon(D(98),hNext); nota("Ready");
  for(;;){ if(!persona()) busca(); Sleep(persona()?2000:4000); } }
 /* the game itself, whatever its file is called: a big 64-bit program with the video library of the game */

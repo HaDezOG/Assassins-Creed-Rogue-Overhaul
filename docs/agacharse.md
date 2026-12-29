@@ -44,7 +44,11 @@ Algunos mandos llegan al juego por dos caminos a la vez. Una pulsación cuenta c
 
 El juego solo deja silbar a quien está escondido. Al tocar el botón, el mod pide la postura una segunda vez, ahora con el dato de escondido, y le pasa el botón al juego. A los 0,9 segundos la devuelve.
 
-**Todavía en pruebas:** la petición y su vuelta están comprobadas en simulación. Falta confirmar en más partidas que el silbido suena y atrae en cualquier sitio. Se apaga con `Whistle = 0`.
+<p align="center"><img src="whistle-es.jpg" alt="Las ondas del silbido en la cubierta de un barco" width="860"></p>
+
+**Visto en el juego:** el 29 de diciembre de 2026, en la cubierta de un barco y en un tejado, salieron las ondas doradas del silbido, y el registro anota cada vez la petición y su vuelta. Durante esos 0,9 segundos los guardias lo toman por escondido. `Whistle = 0` lo apaga, y `Whistle = 2` pasa el botón sin esconderlo, algo que aún no se ha probado.
+
+Cerca de un borde, el juego ofrece «Descolgarse» en el mismo botón. Un toque también lo agacha ahí: mantenlo para descolgarte.
 
 ## 5. Correr agachado
 
@@ -66,6 +70,6 @@ En la revisión 27, la capucha bajaba nada más dejar de correr. Si justo entonc
 
 ## 7. El nombre junto al botón
 
-Sale al lado del botón del juego, en 12 idiomas, y solo mientras el juego dibuja su propio minimapa. En menús, mapa, tiendas, escenas y cargas no aparece. Tampoco cuando no hace falta: solo con soldados cerca o unos segundos al agacharte.
+Sale al lado del botón del juego, en el idioma del juego, y solo mientras el juego dibuja su propio minimapa. En menús, mapa, tiendas, escenas y cargas no aparece. Tampoco cuando no hace falta: solo con soldados cerca o unos segundos al agacharte.
 
 El código está en [`plugins/gen/sigilo.h`](../plugins/gen/sigilo.h), y sus pruebas en [`plugins/sigilo_prueba.c`](../plugins/sigilo_prueba.c).

@@ -3,7 +3,7 @@
  * +0x5d0 asks (it only counts one more), +0x5d8 takes back (one less), +0x600 says whether somebody is asking. The second argument means "and hidden": here it is always 0,
  * so he moves the same way, but guards can still see him, from nearer: the game already multiplies their sight by a number of its own while somebody is asking.
  * Everything is a count, so a real bush and this one never get in each other's way. Nothing is ever asked twice. */
-static struct { Q h, c; int si, nivel; float *vista[5], v0[5]; int quitaV; ULONGLONG silb; } aga = { .nivel = 1 };
+static int agaSilbaSi = 1; static ULONGLONG agaSono; static struct { Q h, c; int si, nivel; float *vista[5], v0[5]; int quitaV; ULONGLONG silb; } aga = { .nivel = 1 };
 static volatile LONG agaPide, agaTapado, agaDentro, agaSilba; static volatile ULONGLONG agaCerca; /* soldiers near */ static volatile ULONGLONG agaCasi; /* nothing against it but he is in the middle of something */ /* and inside a real bush, where it whistles */ /* on a wall or in a bush the game uses those buttons for something else */ static volatile ULONGLONG agaCorre, agaRapido, agaPelea; /* asked to run upright, asked to run crouched, in a fight */
 #define AGA_PELEA (GetTickCount64() - agaPelea < 600)
  static const float AGA_F[3] = { 1, .65f, .4f };
@@ -28,9 +28,10 @@ static void agaVista(int si) { Q a, b; float v; int i, n = 0; if (aga.quitaV) { 
 /* h: his body, c: him. puede: nothing going on that would make it wrong */
 static void agaSigue(Q h, Q c, int puede, ULONGLONG t) { int d = h ? agaCuenta(h) : 0, n = d ? *(volatile int *)(h + d) : 0; LONG p = InterlockedExchange(&agaPide, 0); static ULONGLONG tp; if (p) tp = t; else if (tp && t - tp < 900) p = 1; else tp = 0; /* asked in the middle of a step where he can't: it waits a moment for him */
   if (aga.si && (h != aga.h || c != aga.c || n < 1)) { nota("Crouch: somebody else now, forgotten"); aga.si = 0; } /* the other body went away with its count */
-  /* The whistle. The game only lets him whistle where he is hidden, so for a moment his body is told that he is, with the same count a bush uses, and the button goes to the game meanwhile */
+  /* The whistle. For a moment his body is told that he is hidden, with the same count a bush uses, and the button goes to the game meanwhile. Seen in the game on 29 December 2026, on the deck of a ship: the waves of the whistle come out.
+     In that game "Whistle" was also on the screen before the trick, so [Stance] Whistle=2 only passes the button on, without hiding him: not tried yet */
   if (aga.silb && (h != aga.h || c != aga.c || n < 2)) aga.silb = 0;
-  if (InterlockedExchange(&agaSilba, 0) && d && aga.si && puede && !p && !aga.silb) { ((void (*)(Q, B))AGA(h, 0x5d0))(h, 1); aga.silb = t; nota("Whistle: asked, crouched and still"); }
+  if (InterlockedExchange(&agaSilba, 0) && d && aga.si && puede && !p && !aga.silb) { agaSono = t; if (agaSilbaSi > 1) nota("Whistle: crouched and still"); else { ((void (*)(Q, B))AGA(h, 0x5d0))(h, 1); aga.silb = t; nota("Whistle: asked, crouched and still"); } }
   else if (aga.silb && (p || !puede || !aga.si || t - aga.silb > 900)) { ((void (*)(Q, B))AGA(h, 0x5d8))(h, 1); aga.silb = 0; }
   if (!d) { agachado = aga.si = 0; aga.silb = 0; agaVista(0); return; }
   if (aga.si && (p || !puede || t - agaCorre < 160)) { tp = 0; ((void (*)(Q, B))AGA(h, 0x5d8))(h, 0); aga.si = 0; nota("Crouch: up (%s), %d left", p ? "asked" : puede ? "running" : "scene or helm", *(volatile int *)(h + d)); }
@@ -70,17 +71,17 @@ typedef struct { int abajo, usado, fuera, eco, modo, libre, sil, ok0; DWORD t, t
    Returns 1 to hide it from the game, 2 to press it for the game, 3 to press the one that whistles, 0 to leave it as it is.
    In a fight these buttons block and strike, and there a late tap is a lost fight: nothing is hidden, it only counts how long it is held */
 #define AGA_TOQUE 300
-static int agaToca = 1, agaSilbaSi = 1; static volatile ULONGLONG agaPalanca; /* the stick or the keys that move him, when they were last pushed */
+static int agaToca = 1; static volatile ULONGLONG agaPalanca; /* the stick or the keys that move him, when they were last pushed */
 #define AGA_QUIETO (GetTickCount64() - agaPalanca > 180)
 static DWORD agaUlt; static int agaHubo; /* some controllers reach the game two ways at once: one press, one change */
 static int agaDa(DWORD desde, DWORD t) { if (agaHubo && ((int)(agaUlt - desde) >= -120 || t - agaUlt < 120)) return 0; agaHubo = 1; agaUlt = t; InterlockedExchange(&agaPide, 1); return 1; }
 static int agaBoton(Boton *b, int modo, int baja, int otro, int gatillo, int ok, DWORD t) { int toque = modo == AGA_B && agaToca; if (b->modo != modo) { *b = (Boton){ .modo = modo, .fuera = baja }; }
-  if (b->eco == 1 && (t - b->te >= 65 || baja)) b->eco = 0; if (b->eco == 2 && (t - b->te >= 240 || baja)) b->eco = 0;
+  if (b->eco == 1 && (t - b->te >= 65 || baja)) b->eco = 0; if (b->eco == 2 && (t - b->te >= (agaSilbaSi > 1 ? 110 : 240) || baja)) b->eco = 0;
   if (!baja) { int corto = b->abajo && !b->usado && !b->fuera, r = 0;
     if (corto && modo == AGA_LT && !b->libre && t - b->t < 250 && ok == 1) agaDa(b->t, t);
     if (corto && modo < AGA_LT) { if (b->sil) { if (AGA_QUIETO) { InterlockedExchange(&agaSilba, 1); b->eco = 2; b->te = t; } else agaDa(b->t, t); }
       else if (toque) { if (t - b->t < AGA_TOQUE && b->ok0 && ok && !AGA_PELEA) agaDa(b->t, t); } else if (!b->libre) { b->eco = 1; b->te = t; } }
-    b->abajo = b->usado = b->fuera = b->libre = b->sil = 0; if (b->eco == 1) r = 2; if (b->eco == 2 && t - b->te >= 140) r = 3; return r; }
+    b->abajo = b->usado = b->fuera = b->libre = b->sil = 0; if (b->eco == 1) r = 2; if (b->eco == 2 && t - b->te >= (agaSilbaSi > 1 ? 0 : 140)) r = 3; return r; }
   if (b->fuera) return 0;
   if (!b->abajo) { b->abajo = 1; b->usado = b->libre = b->sil = 0; b->t = t; b->ok0 = ok;
     if (agachado && modo < AGA_LT) { if (agaDentro) { b->fuera = 1; return 0; } if (agaSilbaSi && !otro && !gatillo && !AGA_PELEA && AGA_QUIETO) { b->sil = 1; return 1; }

@@ -44,7 +44,11 @@ Some controllers reach the game two ways at once. One press counts as one change
 
 The game only lets somebody whistle when he is hidden. On the tap, the mod asks for the posture a second time, now with the hidden value, and passes the button to the game. It gives it back after 0.9 seconds.
 
-**Still being tested:** the request and its return are checked in simulation. It has to be confirmed in more games that the whistle sounds and draws guards anywhere. `Whistle = 0` turns it off.
+<p align="center"><img src="whistle-en.jpg" alt="The waves of the whistle on the deck of a ship" width="860"></p>
+
+**Seen in the game:** on 29 December 2026, on the deck of a ship and on a roof, the golden waves of the whistle came out, and the log shows the request and its return each time. During that 0.9 seconds guards take him as hidden. `Whistle = 0` turns it off, and `Whistle = 2` passes the button on without hiding him, which has not been tried yet.
+
+Near an edge the game offers "Drop" on the same button. A tap crouches him there too: hold it to drop.
 
 ## 5. Running crouched
 
@@ -66,6 +70,6 @@ In revision 27, the hood came down as soon as he stopped running. If you aimed r
 
 ## 7. The name next to the button
 
-It shows beside the button of the game, in 12 languages, and only while the game draws its own minimap. It does not appear in menus, the map, shops, scenes or loading screens. Nor when it is not needed: only with soldiers near, or for a few seconds when you crouch.
+It shows beside the button of the game, in the language of the game, and only while the game draws its own minimap. It does not appear in menus, the map, shops, scenes or loading screens. Nor when it is not needed: only with soldiers near, or for a few seconds when you crouch.
 
 The code is in [`plugins/gen/sigilo.h`](../plugins/gen/sigilo.h), and its tests in [`plugins/sigilo_prueba.c`](../plugins/sigilo_prueba.c).

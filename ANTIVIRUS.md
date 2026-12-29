@@ -26,24 +26,29 @@ sudo apt install gcc-mingw-w64-x86-64 libz-mingw-w64-dev
 sh compila.sh /tmp/check
 ```
 
-The debug menu and the map are built with `sh plugins/compila.sh`, and the launcher with `sh launcher/compila.sh`. They have to give these (2.11.4, revision 28):
+The debug menu and the map are built with `sh plugins/compila.sh`, and the launcher with `sh launcher/compila.sh`. They have to give these (2.11.4, revision 29):
 
 ```
-c30d39756b05e41d563cf5cb7c2354b2888e2d8c043fd7361f53295a9db5eff7  RogueOverhaul-Setup.exe
-9cb35a8ad2ffbf4b92d0e1fc5f74a83f087cd475b42616acbb4ae5902ff4fa75  AC-Rogue-Cheats.asi
-be11be9a0ae4389df19eb3453cf8e1661b907c384ceca5fb563ffc518d445b5a  AC-Rogue-Menu-Background.asi
-bac634fdea348df1fb1550575321b1a2c8f5f0d6121684a7b5612593171edc1f  AC-Rogue-Menu-Pointer.asi
+8a7ae83f418008fe497890dfeb187402ba93d75a1e6a7b2b9d16ff5f9cc1af00  RogueOverhaul-Setup.exe
+8e86c6feaf409740527fac17a2cefb80d99c376aee94c3038f9179d45d2b56ac  AC-Rogue-Cheats.asi
+e6531ba15e7b15492f6b4b6d356372ee1f0cebcbb09fd27c8d69c23ed4133117  AC-Rogue-Menu-Background.asi
+4ecd9de7d1098ca99a7fc3ac80597c32bdf0a09660898ce00705a775b746ea8f  AC-Rogue-Menu-Pointer.asi
+0091d635d4bdbf60f0cefe92c1615e61e164008fff78a99d1165d179b05c4a60  AC-Rogue-Sharp-Textures.asi
 ```
 
 The launcher connects to GitHub, to ask whether there is a new version, and checks the SHA-256 that GitHub gives before opening it. It also asks Nexus Mods for the main picture of the mods in the list, and sends only their numbers. It also carries AC5Tools, by 45hgv43whgf, as its author published it: `3e75be8eda15252a6dd2328faa2c5b5637cc811b87b1ff3c18f391c66d9e943b`. It is off until you switch it on.
 
-`AC-Rogue-Sharp-Textures.asi` is older and carries the date it was built, so it is not in `compila.sh`. Build it with:
+The last two come out of `sh compila.sh /tmp/check`.
 
-```
-x86_64-w64-mingw32-gcc -O2 -s -shared -static nitidez.c -o AC-Rogue-Sharp-Textures.asi
-```
+**What VirusTotal said on 29 December 2026.** Revision 28 of the installer was flagged by [6 of 70 engines](https://www.virustotal.com/gui/file/c30d39756b05e41d563cf5cb7c2354b2888e2d8c043fd7361f53295a9db5eff7). Looking at each part on its own, the warnings came from two small old plugins. Revision 29 builds them again, cleaner, from the source you can read here:
 
-Only the date (twice) and the checksum that depends on it change, 8 bytes in all. The published file is `90a927772f5ae39edfd7c0929dd32700fca86d88e7d8cd4888075aa0f1641549`. On 26 December 2026, [5 of 66 engines](https://www.virustotal.com/gui/file/90a927772f5ae39edfd7c0929dd32700fca86d88e7d8cd4888075aa0f1641549) flag it with generic names (ESET, Google, Ikarus and the two of K7), and Nexus holds the two downloads that carry it until it reviews them.
+| Plugin | Before | Now | What changed |
+| --- | --- | --- | --- |
+| Sharp textures | [10 of 70](https://www.virustotal.com/gui/file/90a927772f5ae39edfd7c0929dd32700fca86d88e7d8cd4888075aa0f1641549) | [3 of 69](https://www.virustotal.com/gui/file/0091d635d4bdbf60f0cefe92c1615e61e164008fff78a99d1165d179b05c4a60) | It exported 20 KB of Direct3D names by mistake, and did not say who made it or its version |
+| Menu pointer | [5 of 70](https://www.virustotal.com/gui/file/bac634fdea348df1fb1550575321b1a2c8f5f0d6121684a7b5612593171edc1f) | [1 of 70](https://www.virustotal.com/gui/file/4ecd9de7d1098ca99a7fc3ac80597c32bdf0a09660898ce00705a775b746ea8f) | Test code of ours taken out, and its memory is no longer writable once it runs |
+| Controller, PatchFix, `dinput8.dll` | 0 | 0 | The same files |
+
+AC5Tools, by its own author, has [3 of 65](https://www.virustotal.com/gui/file/3e75be8eda15252a6dd2328faa2c5b5637cc811b87b1ff3c18f391c66d9e943b). Some warnings are left, from ESET, Microsoft and Symantec among others, with generic names. Nothing is hidden or packed to avoid them: the way to clear them is to send the file to each of them for review.
 
 **3. The 2.9.0 and 2.10.0 files.** They carry the date they were built, so they can't come out identical. Built again from [the source of `v2.10.0`](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/tree/v2.10.0), only 9 bytes change in each: the date (twice) and the checksum that depends on it. All the code is the same.
 
@@ -77,8 +82,8 @@ Windows Defender puede marcar algunos complementos de Rogue Overhaul, sobre todo
 Los complementos **no** se conectan a internet, no ejecutan comandos, no arrancan con Windows y no tocan nada fuera del juego. No hace falta que te fíes de mi palabra:
 
 1. **Lee el código.** La tabla de arriba dice qué carpeta corresponde a cada archivo.
-2. **Compílalo y compara.** `sh plugins/compila.sh` y `sh launcher/compila.sh` dan los mismos archivos, byte a byte. Los SHA-256 están arriba. El de texturas nítidas (`nitidez.c`) se compila aparte, con la orden de arriba: solo cambian la fecha y su suma, 8 bytes. El 26 de diciembre de 2026 lo marcan 5 de 66 antivirus con nombres genéricos, y Nexus retiene las dos descargas que lo llevan hasta revisarlas.
-3. **Míralo en VirusTotal.** El 25 de diciembre de 2026, el [mapa y menús](https://www.virustotal.com/gui/file/b0775785cd6b35f14ddaa263bea7aeba61e74b4c590483d9af93ade074587947) de la 2.11.1 no lo marcaba ningún antivirus, y las [espadas rojas](https://www.virustotal.com/gui/file/47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826) solo Microsoft. En la 2.11.2 el mapa y el menú de trucos son nuevos: Microsoft Defender no encontró nada en ellos el 26 de diciembre de 2026. Los archivos están enviados a Microsoft para que los revise.
+2. **Compílalo y compara.** `sh plugins/compila.sh` y `sh launcher/compila.sh` dan los mismos archivos, byte a byte. Los SHA-256 están arriba. Los de texturas nítidas y puntero salen de `sh compila.sh`. El de texturas nítidas de versiones anteriores se compilaba aparte, con la orden de arriba: solo cambian la fecha y su suma, 8 bytes. El 26 de diciembre de 2026 lo marcan 5 de 66 antivirus con nombres genéricos, y Nexus retiene las dos descargas que lo llevan hasta revisarlas.
+3. **Míralo en VirusTotal.** El 29 de diciembre de 2026, 6 de 70 motores marcaban el instalador de la revisión 28. Los avisos venían de dos plugins pequeños y antiguos; la 29 los compila de nuevo, más limpios: texturas nítidas baja de 10 a 3 y el puntero de 5 a 1 (tabla de arriba). Los que quedan son nombres genéricos, y no se oculta nada para evitarlos. El 25 de diciembre de 2026, el [mapa y menús](https://www.virustotal.com/gui/file/b0775785cd6b35f14ddaa263bea7aeba61e74b4c590483d9af93ade074587947) de la 2.11.1 no lo marcaba ningún antivirus, y las [espadas rojas](https://www.virustotal.com/gui/file/47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826) solo Microsoft. En la 2.11.2 el mapa y el menú de trucos son nuevos: Microsoft Defender no encontró nada en ellos el 26 de diciembre de 2026. Los archivos están enviados a Microsoft para que los revise.
 
 **Si Defender se lleva un archivo:** abre **Seguridad de Windows > Protección contra virus y amenazas > Historial de protección**; el launcher se ofrece a abrirlo cuando ve que falta. Compara su SHA-256 con la lista de arriba: si es el mismo, **Acciones > Restaurar**; si no, bórralo y descárgalo otra vez de aquí. Y [envíalo a Microsoft](https://www.microsoft.com/wdsi/filesubmission) como detección equivocada. El launcher no añade exclusiones ni cambia tu antivirus: eso lo decides tú.
 

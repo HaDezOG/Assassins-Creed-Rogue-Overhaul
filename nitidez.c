@@ -1,8 +1,7 @@
-/* Sharper textures for Direct3D 11 games (MIT, RFC12).
+/* Sharper textures for Direct3D 11 games (MIT, HaDezOG).
  * Every trilinear or anisotropic sampler that tiles (world textures) becomes 16x anisotropic with a small negative LOD bias.
  * Clamped, point and comparison samplers (post effects, shadows, HUD) are left alone. Memory only, no game file is changed. */
 #define COBJMACROS
-#define INITGUID
 #include <windows.h>
 #include <d3d11.h>
 #include <stdio.h>
