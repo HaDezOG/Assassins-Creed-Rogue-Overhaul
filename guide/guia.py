@@ -17,7 +17,7 @@ L={
 S=[('h_i',['i1','i2','i3'],1),('h_u',['u'],0),('h_p',['p1','p2','p3','p4','p5'],0),('h_m',['m'],0),('h_s',['s'],0),('h_c',['c1','c2','c3'],1),('h_a',['a'],0),('h_x',['x'],0)]
 D={k:dict(zip(C,v)) for k,v in L.items()}
 for k,v in L.items(): assert len(v)==len(C),(k,len(v),len(C))
-V='2.11.5 r30'; GH='https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul'; NX='https://www.nexusmods.com/assassinscreedrogue/mods/502'
+V='2.11.5 r31'; GH='https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul'; NX='https://www.nexusmods.com/assassinscreedrogue/mods/502'
 def txt():
     o=['ROGUE OVERHAUL '+V+'   HaDezOG',GH,NX,'','   '.join(d['name'] for d in D.values()),'']
     for d in D.values():

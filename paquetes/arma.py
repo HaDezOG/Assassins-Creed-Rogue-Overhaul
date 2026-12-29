@@ -2,7 +2,7 @@
 """The three packages to copy and replace: Light, Standard and Experimental.
 python3 paquetes/arma.py folder-with-AC-Rogue-Templar-Outfit out-folder"""
 import sys, zipfile, hashlib, pathlib
-R = pathlib.Path(__file__).resolve().parent.parent; P = R/'payload'; leeme = R/'paquetes/LEEME.txt'; traje, sale = map(pathlib.Path, sys.argv[1:3]); NEXUS = 'nexus' in sys.argv[3:]; V = '2.11.5-r30' # Nexus: the sharp textures are a file of their own there
+R = pathlib.Path(__file__).resolve().parent.parent; P = R/'payload'; leeme = R/'paquetes/LEEME.txt'; traje, sale = map(pathlib.Path, sys.argv[1:3]); NEXUS = 'nexus' in sys.argv[3:]; V = '2.11.5-r31' # Nexus: the sharp textures are a file of their own there
 BASE = ['AC-Rogue-Cheats.asi', 'AC-Rogue-Menu-Background.asi', 'AC-Rogue-Menu-Background.ini', 'AC-Rogue-Menu-Background-Story.jpg', 'AC.Rogue.PatchFix.asi', 'AC.Rogue.PatchFix.ini']
 MAS = ['AC-Rogue-Controller.asi', 'AC-Rogue-Menu-Pointer.asi', 'AC-Rogue-Menu-Pointer.ini', 'AC-Rogue-Sharp-Textures.asi', 'AC-Rogue-Sharp-Textures.ini']
 LLEVA = {1: 'FPS-Ultrawide-HUD-Maps-DebugMenu', 2: 'Light-Controller-Textures-RedBlades-Characters-Crouch-Whistle', 3: 'Standard-ClimbAnything-TemplarOutfit'}
@@ -31,15 +31,15 @@ for n, (nom, fs, cambia, trepa, en, es) in ED.items():
     c = f'''{en}
 {ben}
 Changing from another edition or an older version? Delete first the files in plugins that start with AC-Rogue or AC.Rogue. If the Templar outfit was on, first set Enabled = 0 in its .ini and start the game once.
-The game stays at 60 FPS. For more: Target in plugins/AC.Rogue.PatchFix.ini (120, 144... or 0 for no limit).
+The game stays at 60 FPS. For more, in plugins/AC.Rogue.PatchFix.ini: FPSUnlock=true and Target=120, 144... or 0 for no limit.
 
 {es}
 {bes}
 ¿Vienes de otra edición o de una versión anterior? Borra antes los archivos de plugins que empiezan por AC-Rogue o AC.Rogue. Si tenías encendido el traje templario, pon antes Enabled = 0 en su .ini y abre el juego una vez.
-El juego queda a 60 FPS. Para subirlos: Target en plugins/AC.Rogue.PatchFix.ini (120, 144... o 0 sin límite).
+El juego queda a 60 FPS. Para subirlos, en plugins/AC.Rogue.PatchFix.ini: FPSUnlock=true y Target=120, 144... o 0 sin límite.
 
 '''
-    t_ = t.replace('ROGUE OVERHAUL 2.11.5, Revision 30 (pre-release)', 'ROGUE OVERHAUL ' + nom.upper() + '   2.11.5, Revision 30'); assert t_ != t; i = t_.index('=' * 20); x['LEEME - README.txt'] = ('\ufeff' + (t_[:i] + c + t_[i:])).replace('\n', '\r\n').encode('utf-8')
+    t_ = t.replace('ROGUE OVERHAUL 2.11.5, Revision 31 (pre-release)', 'ROGUE OVERHAUL ' + nom.upper() + '   2.11.5, Revision 31'); assert t_ != t; i = t_.index('=' * 20); x['LEEME - README.txt'] = ('\ufeff' + (t_[:i] + c + t_[i:])).replace('\n', '\r\n').encode('utf-8')
     assert not any('HDR' in k.upper() for k in x)
     z = sale/f'Rogue-Overhaul-{nom}_{LLEVA[n]}_{V}.zip'
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as q:
