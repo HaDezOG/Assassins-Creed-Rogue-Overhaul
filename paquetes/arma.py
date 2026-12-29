@@ -2,7 +2,7 @@
 """The three packages to copy and replace: Light, Standard and Experimental.
 python3 paquetes/arma.py folder-with-AC-Rogue-Templar-Outfit out-folder"""
 import sys, zipfile, hashlib, pathlib
-R = pathlib.Path(__file__).resolve().parent.parent; P = R/'payload'; leeme = R/'paquetes/LEEME.txt'; traje, sale = map(pathlib.Path, sys.argv[1:3]); V = '2.11.5-r30'
+R = pathlib.Path(__file__).resolve().parent.parent; P = R/'payload'; leeme = R/'paquetes/LEEME.txt'; traje, sale = map(pathlib.Path, sys.argv[1:3]); NEXUS = 'nexus' in sys.argv[3:] # there the sharp textures are a file of their own; V = '2.11.5-r30'
 BASE = ['AC-Rogue-Cheats.asi', 'AC-Rogue-Menu-Background.asi', 'AC-Rogue-Menu-Background.ini', 'AC-Rogue-Menu-Background-Story.jpg', 'AC.Rogue.PatchFix.asi', 'AC.Rogue.PatchFix.ini']
 MAS = ['AC-Rogue-Controller.asi', 'AC-Rogue-Menu-Pointer.asi', 'AC-Rogue-Menu-Pointer.ini', 'AC-Rogue-Sharp-Textures.asi', 'AC-Rogue-Sharp-Textures.ini']
 LLEVA = {1: 'FPS-Ultrawide-HUD-Maps-DebugMenu', 2: 'Light-Controller-Textures-RedBlades-Characters-Crouch-Whistle', 3: 'Standard-ClimbAnything-TemplarOutfit'}
@@ -16,6 +16,9 @@ def ini(n, cambia, trepa):
         k = l.split('=')[0].strip(); out.append(f'{k}={cambia[k]}' if '=' in l and k in cambia else l)
         if k == 'Edition': out[-1] = f'Edition={n}'; out += ['ClimbAnything=1'] if trepa else []
     assert f'Edition={n}' in out; return '\r\n'.join(x.rstrip('\r') for x in out).encode()
+if NEXUS:
+    LLEVA[2] = LLEVA[2].replace('-Textures', '')
+    ED = {n: (nom, [f for f in fs if 'Sharp' not in f], c, tr, en.replace('sharper textures, ', ''), es.replace('texturas más nítidas, ', '')) for n, (nom, fs, c, tr, en, es) in ED.items()}
 t = leeme.read_text(encoding='utf-8-sig').replace('\r\n', '\n'); sale.mkdir(parents=True, exist_ok=True); sumas = []
 for n, (nom, fs, cambia, trepa, en, es) in ED.items():
     x = {'dinput8.dll': (P/'dinput8.dll').read_bytes(), 'plugins/RogueOverhaul-LICENSES.txt': (P/'LICENSES.txt').read_bytes(), 'plugins/AC-Rogue-Menu-Background.jpg': (P/'fondo-16x9.jpg').read_bytes()}
