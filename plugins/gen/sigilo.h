@@ -98,7 +98,7 @@ static volatile int agaLugar; /* by one of those places, or the game has somethi
 static int agaToca = 1;
 #define AGA_QUIETO (GetTickCount64() - agaPalanca > 180)
 static DWORD agaUlt; static int agaHubo; /* some controllers reach the game two ways at once: one press, one change */
-static int agaDa(DWORD desde, DWORD t) { if (agaHubo && ((int)(agaUlt - desde) >= -120 || t - agaUlt < 120)) return 0; agaHubo = 1; agaUlt = t; InterlockedExchange(&agaPide, 1); return 1; }
+static int agaDa(DWORD desde, DWORD t) { if (agaHubo && ((int)(agaUlt - desde) >= -60 || t - agaUlt < 60)) return 0; agaHubo = 1; agaUlt = t; InterlockedExchange(&agaPide, 1); return 1; }
 /* After a whistle the same button gets him up, for a moment: pressing again always does something */
 #define AGA_OTRA 2500
 static volatile DWORD agaSilbo; static int agaBoton(Boton *b, int modo, int baja, int otro, int gatillo, int ok, DWORD t) { int toque = modo == AGA_B && agaToca; if (b->modo != modo) { *b = (Boton){ .modo = modo, .fuera = baja }; }
