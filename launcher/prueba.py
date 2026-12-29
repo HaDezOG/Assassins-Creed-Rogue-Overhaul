@@ -1,0 +1,125 @@
+# Pruebas del instalador en Wine con carpetas sinteticas (ACC.exe falso). No usa el juego ni partidas reales.
+import subprocess,os,shutil,sys,hashlib,time
+here=os.path.dirname(os.path.abspath(__file__)); X=os.path.join(here,'..','RogueOverhaul-Setup.exe'); PAY=os.path.join(here,'..','payload')
+R='/tmp/ro test/Assassin\'s Creed Rogue'; OUT='/tmp/ro test/out.txt'; bad=0
+env=dict(HOME=os.environ['HOME'],PATH=os.environ['PATH'],DISPLAY=os.environ.get('DISPLAY',':9'),WINEDEBUG='-all',LANG='C.UTF-8')
+W=lambda p:'Z:'+p.replace('/','\\')
+def run(do,*a):
+    if os.path.exists(OUT): os.remove(OUT)
+    r=subprocess.run(['wine',X,'/quiet','/do:'+do,'/game:'+W(R),'/out:'+W(OUT),'/lang:en',*a],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=120).returncode
+    return r,(open(OUT,encoding='utf-8-sig').read() if os.path.exists(OUT) else '')
+def new():
+    shutil.rmtree('/tmp/ro test',ignore_errors=True); os.makedirs(R); put('ACC.exe',b'MZfake'); put('DataPC_RiverValley.forge',b'x')
+def put(p,d): f=R+'/'+p; os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'wb').write(d if isinstance(d,bytes) else d.encode())
+def snap(): return {os.path.relpath(os.path.join(d,f),R):open(os.path.join(d,f),'rb').read() for d,_,fs in os.walk(R) for f in fs if '_RogueOverhaul_backup' not in d}
+pay=lambda p:open(PAY+'/'+p,'rb').read()
+def ck(n,c):
+    global bad; print(('ok    ' if c else 'FALLA ')+n); bad+=not c
+def states(): return [l.split(' ')[0] for l in run('status')[1].splitlines()[:8]]
+ASI=['AC-Rogue-Cheats','AC-Rogue-Menu-Background','AC-Rogue-Menu-Pointer','AC-Rogue-Sharp-Textures','AC-Rogue-Controller','AC.Rogue.PatchFix']
+DLL='dinput8.dll'
+new(); a=snap(); ck('vacio: nada instalado',states()==['2']*7+['0'])
+r,_=run('install'); b=snap(); ck('instala todo',r==0 and states()==['0']*8 and all(b['plugins/%s.asi'%x]==pay('plugins/%s.asi'%x) for x in ASI) and b[DLL]==pay(DLL))
+r,m=run('install'); ck('repetir no cambia nada',r==0 and snap()==b and 'nothing' in m and len(os.listdir(R+'/_RogueOverhaul_backup'))==1)
+r,_=run('undo'); ck('deshacer deja el juego como estaba',r==0 and snap()==a)
+new(); put('plugins/AC-Rogue-Cheats.asi',b'MZ old Rogue Debug Menu 2.11.3, Windows'); put('plugins/AC-Rogue-Cheats.ini','[Menu]\nKey=113\n'); put('plugins/OptiPatcher.asi','third'); put('scripts/AC-Rogue-Controller.asi','stray'); put('plugins/AC-Rogue-Menu-Background.jpg','mine'); a=snap()
+_,s=run('status'); ck('detecta la version anterior, el plugin ajeno y la copia mal puesta','1 2.11.3' in s and 'OptiPatcher.asi' in s and 'scripts\\AC-Rogue-Controller.asi dup' in s)
+r,_=run('install'); b=snap(); ck('actualiza y conserva ajustes, imagen propia y plugin ajeno',r==0 and states()==['0']*8 and b['plugins/AC-Rogue-Cheats.ini']==a['plugins/AC-Rogue-Cheats.ini'] and b['plugins/OptiPatcher.asi']==b'third' and b['plugins/AC-Rogue-Menu-Background.jpg']==b'mine' and 'scripts/AC-Rogue-Controller.asi' not in b)
+r,_=run('extra','/file:plugins\\OptiPatcher.asi'); ck('desactiva plugin ajeno','plugins/OptiPatcher.asi.ro-off' in snap() and r==0)
+r,_=run('extra','/file:plugins\\OptiPatcher.asi.ro-off'); ck('lo vuelve a activar',snap()==b)
+[run('undo') for _ in range(3)]; ck('deshacer tres veces vuelve al inicio',snap()==a)
+run('install'); put('plugins/AC-Rogue-Sharp-Textures.asi','roto'); r,_=run('repair'); b=snap(); ck('reparar arregla y conserva ajustes',r==0 and states()==['0']*8 and b['plugins/AC-Rogue-Cheats.ini']==a['plugins/AC-Rogue-Cheats.ini'])
+r,_=run('repair','/reset'); ck('reparar no toca la imagen propia',snap()['plugins/AC-Rogue-Menu-Background.jpg']==b'mine'); ck('reparar con ajustes de fabrica',snap()['plugins/AC-Rogue-Cheats.ini']==pay('plugins/AC-Rogue-Cheats.ini'))
+r,_=run('uninstall','/parts:16'); s=states(); ck('quita solo una parte',s==['0','0','0','0','2','0','0','0'])
+r,_=run('uninstall'); b=snap(); ck('desinstala y deja el cargador para el plugin ajeno',r==0 and DLL in b and not any(k.endswith('.asi') and 'Rogue' in k for k in b) and 'plugins/AC-Rogue-Menu-Background.jpg' in b)
+new(); a=snap(); run('install'); r,_=run('uninstall'); ck('desinstalar todo deja el juego original',snap()==a and not os.path.exists(R+'/plugins'))
+new(); put(DLL,b'MZ'+b'\0'*58+(64).to_bytes(4,'little')+b'PE\0\0'+(0x8664).to_bytes(2,'little')+b'\0'*600); a=snap(); run('install'); b=snap(); ck('encadena un dinput8 de otro mod',b.get('dinput8Hooked.dll')==a[DLL] and b[DLL]==pay(DLL)); run('uninstall'); ck('y lo devuelve al quitar',snap()==a)
+new(); put(DLL,b'MZ'+b'\0'*58+(64).to_bytes(4,'little')+b'PE\0\0'+(0x14c).to_bytes(2,'little')+b'\0'*600); s=states()[0]; run('install'); ck('sustituye un cargador de 32 bits',s=='4' and states()[0]=='0')
+new(); put(DLL,b'MZ'+b'\0'*58+(64).to_bytes(4,'little')+b'PE\0\0'+(0x8664).to_bytes(2,'little')+b'\0'*600+'Ultimate ASI Loader'.encode('utf-16le')); a=snap(); s=states()[0]; run('install'); ck('conserva otro cargador compatible',s=='3' and snap()[DLL]==a[DLL])
+new(); put('plugins/AC-Rogue-Templar-Outfit.asi','t'); put('plugins/AC-Rogue-Templar-Outfit.ini','[Outfit]\r\nEnabled = 1\r\n'); r,m=run('extra','/file:plugins\\AC-Rogue-Templar-Outfit.asi'); b=snap(); ck('traje: primero lo apaga y conserva el plugin',b'Enabled = 0' in b['plugins/AC-Rogue-Templar-Outfit.ini'] and 'plugins/AC-Rogue-Templar-Outfit.asi' in b and 'outfit' in m); run('extra','/file:plugins\\AC-Rogue-Templar-Outfit.asi'); ck('traje: despues lo desactiva','plugins/AC-Rogue-Templar-Outfit.asi.ro-off' in snap())
+new(); put('plugins/.owner16','abc'); a=snap(); r,_=run('install'); ck('no toca una sesion pendiente del lanzador RC',r==2 and snap()==a)
+new(); os.makedirs(R+'/plugins/AC-Rogue-Sharp-Textures.asi/x'); a=snap(); r,m=run('install'); ck('fallo a mitad: todo vuelve (carpeta con nombre de archivo)',(r==1 and snap()==a) or states()==['0']*8); print('      codigo',r)
+new(); put('plugins/AC-Rogue-Sharp-Textures.asi','viejo'); os.makedirs(R+'/plugins/AC-Rogue-Controller.asi.ro-new'); a=snap(); r,_=run('install'); ck('fallo real a mitad: vuelve todo atras',r==1 and snap()==a)
+new(); os.remove(R+'/DataPC_RiverValley.forge'); ck('rechaza una carpeta que no es Rogue',run('install')[0]==2)
+new(); shutil.copy('/usr/lib/x86_64-linux-gnu/wine/x86_64-windows/notepad.exe',R+'/ACC.exe'); p=subprocess.Popen(['wine',R+'/ACC.exe'],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(5); a=snap(); r,_=run('install'); ck('se niega con el juego abierto',r==2 and snap()==a); subprocess.run(['wine','taskkill','/f','/im','ACC.exe'],env=env,capture_output=True)
+put('plugins/AC-Rogue-Cheats.log','17:07:09 Another version17:07:09 Rogue Debug Menu 2.11.3\nC:\\users\\root\\x\n'); r,m=run('report'); ck('informe: doble inicio y rutas ocultas','looks mixed' in m and '/ro test' not in m and 'ro test' not in m); open('/tmp/informe.txt','w').write(m)
+def reg(*a): subprocess.run(['wine','reg','add',*a,'/f'],env=env,capture_output=True)
+B='/tmp/ro games'; shutil.rmtree(B,ignore_errors=True)
+for g in ('lib2/steamapps/common','ubi'): d=B+'/'+g+"/Assassin's Creed Rogue"; os.makedirs(d); open(d+'/ACC.exe','w').close(); open(d+'/DataPC.forge','w').close()
+os.makedirs(B+'/steam/steamapps'); open(B+'/steam/steamapps/libraryfolders.vdf','w').write('"libraryfolders"\n{\n"0"\n{\n"path"\t\t"%s"\n}\n}'%W(B+'/lib2').replace('\\','\\\\'))
+reg(r'HKCU\Software\Valve\Steam','/v','SteamPath','/d',W(B+'/steam').replace('\\','/')); reg(r'HKLM\SOFTWARE\WOW6432Node\Ubisoft\Launcher\Installs\895','/v','InstallDir','/d',W(B+"/ubi/Assassin's Creed Rogue").replace('\\','/')+'/')
+g=run('games')[1]; ck('encuentra el juego en Steam (segunda biblioteca) y Ubisoft Connect',len(g.splitlines())==2 and 'lib2' in g and 'ubi' in g)
+import json
+J='plugins/AC-Rogue-Menu-Background.jpg'
+for r_,n_ in (('2.37','21x9'),('3.56','32x9'),('1.6','16x9')):
+    new(); env['RO_ASPECT']=r_; run('install'); ck('fondo para '+n_,snap()[J]==pay('fondo-%s.jpg'%n_) and states()==['0']*8)
+env['RO_ASPECT']='2.37'; s_=states()[2]; run('install'); ck('al cambiar de pantalla cambia el fondo',s_=='1' and snap()[J]==pay('fondo-21x9.jpg'))
+put(J,open('/tmp/sh/wall.jpg','rb').read()); s_=states()[2]; run('install'); ck('el fondo de la 20 se renueva',s_=='1' and snap()[J]==pay('fondo-21x9.jpg'))
+put(J,'mia'); run('install'); run('repair'); ck('la imagen del jugador se respeta',snap()[J]==b'mia'); run('uninstall'); ck('y tambien al desinstalar',snap()[J]==b'mia'); del env['RO_ASPECT']
+new(); run('install'); [put(f,'x') for f in ('plugins/a.dmp','plugins/AC.Rogue.PatchFix.1.log','plugins/AC.Rogue.PatchFix.log','plugins/x.asi.ro-new','dinput8.dll.ro-new')]; run('repair'); b=snap(); ck('reparar limpia volcados y restos, y conserva el registro actual',not any(k.endswith(('.dmp','.ro-new','.1.log')) for k in b) and 'plugins/AC.Rogue.PatchFix.log' in b)
+import glob
+S='/tmp/ro test/partidas'; B2='/tmp/ro test/buena'
+def sset(d,**k):
+    shutil.rmtree(d,ignore_errors=True); os.makedirs(d); [open(d+'/'+a+'.sav','w').write(v) for a,v in k.items()]
+def sget(d): return {f:open(d+'/'+f).read() for f in sorted(os.listdir(d))}
+doc=[d for d in glob.glob('/root/Documents/RogueOverhaul')+glob.glob('/root/.wine/drive_c/users/*/Documents/RogueOverhaul') if os.path.isdir(d)][0]; shutil.rmtree(doc+'/Saves',ignore_errors=True)
+sset(S,a='1',b='2'); ck('partidas: elegir carpeta',run('saves','/file:'+W(S))[1]=='ok'); ck('partidas: rechaza una carpeta que no es de partidas',run('saves','/file:'+W(R))[1]=='no')
+run('snap'); time.sleep(1.1); run('snap'); c=os.listdir(doc+'/Saves'); ck('partidas: una copia, sin repetir',len(c)==1 and sget(doc+'/Saves/'+c[0])==sget(S))
+run('good'); ck('partidas: marca la buena',os.listdir(doc+'/Saves')[0].endswith('-OK')); good=sget(S); sset(S,a='rota',c='3'); mala=sget(S); time.sleep(1.1)
+ck('partidas: restaurar la buena',run('restore','/file:'+W(doc+'/Saves/'+os.listdir(doc+'/Saves')[0]))[1]=='ok' and sget(S)==good); ck('partidas: la anterior quedo copiada',any(sget(doc+'/Saves/'+d)==mala for d in os.listdir(doc+'/Saves')))
+sset(B2,z='9'); time.sleep(1.1); ck('partidas: restaurar desde otra carpeta',run('restore','/file:'+W(B2))[1]=='ok' and sget(S)==sget(B2)); ck('partidas: no restaura basura',run('restore','/file:'+W(R))[1]=='no' and sget(S)==sget(B2))
+V=['videos/acr_logo.bik','videos/ubi_logo.bik','videos/abstergo_logo.bik','videos/en/warning_disclaimer.bik','videos/es/warning_disclaimer.bik']
+def vid(): [put(v,v) for v in V+['videos/en/otro.bik','videos/creditos.bik']]
+new(); vid(); a=snap(); ck('inicio rapido: pendiente',states()[7]=='2'); run('install'); b=snap(); ck('inicio rapido: aparta los cinco videos y ninguno mas',all(v+'.ro-off' in b and v not in b for v in V) and 'videos/en/otro.bik' in b and 'videos/creditos.bik' in b and states()==['0']*8)
+run('undo'); ck('inicio rapido: deshacer',snap()==a); run('install','/parts:128'); b=snap(); ck('inicio rapido solo, sin instalar el mod',V[0]+'.ro-off' in b and 'dinput8.dll' not in b)
+put(V[0],'nuevo de Steam'); run('install','/parts:128'); ck('inicio rapido: Steam repuso un video',V[0] not in snap()); run('uninstall'); b=snap(); ck('desinstalar devuelve los videos',all(v in b for v in V) and not any('.ro-off' in k for k in b))
+new(); run('install'); ck('fondo de HaDezOG para el menu y cruz roja en el titulo',snap()['plugins/AC-Rogue-Menu-Background.jpg']==pay('fondo-16x9.jpg') and b'RedEmblem = 1' in snap()['plugins/AC-Rogue-Menu-Background.ini'])
+new(); run('install'); a='plugins/AC-Rogue-Menu-Background'; put(a+'.asi',b'MZ Rogue Overhaul 2.11.4-r21, map and menus'); put(a+'.ini','[Menu]\nRedEmblem = 0\nButtons = 2\n'); run('install'); ck('quien viene de la 21 recupera la cruz roja y conserva el resto',snap()[a+'.ini']==b'[Menu]\nRedEmblem = 1\nButtons = 2\n' and states()==['0']*8)
+put(a+'.ini','[Menu]\nRedEmblem = 0\n'); run('install'); run('repair'); ck('si luego la apaga el jugador, se respeta',snap()[a+'.ini']==b'[Menu]\nRedEmblem = 0\n')
+new(); run('install'); os.remove(R+'/plugins/AC-Rogue-Menu-Background.jpg'); put('plugins/AC-Rogue-Menu-Background.ini','[Menu]\nRedEmblem = 1\nButtons = 2\n'); s7=states()[2]; run('install'); ck('quien viene de la 19 recibe el fondo y conserva el resto',s7=='1' and b'RedEmblem = 1\nButtons = 2' in snap()['plugins/AC-Rogue-Menu-Background.ini'] and states()==['0']*8)
+new(); put('plugins/AC-Rogue-Menu-Background.png','mia'); run('install'); ck('respeta la imagen propia en png','plugins/AC-Rogue-Menu-Background.jpg' not in snap() and states()==['0']*8)
+def diag(t):
+    p='/tmp/ro test/inf.txt'; open(p,'w',encoding='utf-8').write(t); return run('diag','/file:'+W(p))[1].strip().split('\n')
+C=lambda t,m,o,g='<game>',n=1:'  2026-12-28T%s UTC | ACC.exe | 0.0.0.0 | 54d3bf92 | %s | 0.0.0.0 | 54d3bf92 | c0000005 | %s | 0x1 | 0x2 | %s\\ACC.exe | %s\\%s | x |  | \n'%(t,m,o,g,g,m)
+ck('detector: informe limpio',diag('Rogue Overhaul\nplugins\\AC-Rogue-Cheats.asi: installed  ab\n')==['No known problems found'])
+ck('detector: partida danada, dos veces',diag(C('10:00:00','ACC.exe','000000000055e977')+C('09:00:00','ACC.exe','000000000055e6e0'))==['A saved game closes the game while loading [2] 2026-12-28T10:00:00'])
+ck('detector: partida danada, el otro punto (55b5cc)',diag(C('10:00:00','ACC.exe','000000000055b5cc'))==['A saved game closes the game while loading [1] 2026-12-28T10:00:00'])
+ck('detector: otra carpeta del juego no cuenta',diag(C('10:00:00','ACC.exe','000000000055e977','D:\\otro'))==['No known problems found'])
+d=diag(C('10:00:00','AC-Rogue-Cheats.asi','0000000000001000')+C('10:00:00','nvwgf2umx.dll','0000000000001000')+C('10:00:00','ACC.exe','0000000000001000')); ck('detector: mod, archivo ajeno y punto desconocido','inside the mod: AC-Rogue-Cheats.asi' in d[0]+d[1] and 'another file: nvwgf2umx.dll' in d[0]+d[1] and 'not known' in d[2])
+d=diag('plugins\\AC-Rogue-Cheats.asi: missing\ndinput8.dll: other ASI loader\nplugins\\AC-Rogue-Controller.asi: other version 2.11.3  ab\n  scripts\\x.asi (copy in the wrong folder)\n== AC-Rogue-Cheats.log  (w)\n1 Rogue Debug Menu 2\n1 Rogue Debug Menu 2\n1 Turned off by itself: hood (it failed, last at 1)\n'); ck('detector: archivos, copias, doble inicio y funcion apagada',len(d)==4 and any('AC-Rogue-Cheats.asi, AC-Rogue-Controller.asi' in x for x in d) and any('x.asi' in x for x in d) and any('opened twice' in x for x in d) and any('itself off: hood' in x for x in d))
+import glob
+for f in sorted(glob.glob('/mnt/user-data/attachments/*/8db6213d-attachment.txt')+glob.glob('/mnt/user-data/attachments/*/9aac59c3-attachment.txt')): print('informe real',os.path.basename(f),run('diag','/file:'+W(f))[1])
+d=diag(C('10:00:00','binkw64.dll','0000000000026639')+'== AC-Rogue-Cheats.log  (w)\n16:57:04 video skipped (1 of 2309)\n'); ck('detector: cierre por saltar un video es del mod',d==['The game closed inside the mod: AC-Rogue-Cheats.asi [1] 2026-12-28T10:00:00'])
+opt=lambda n:run('option','/file:%d'%n)
+I=lambda f:snap()['plugins/'+f].decode()
+new(); run('install'); ck('opciones: de fabrica, espadas rojas y FPS del juego','RedBlades = 0' in I('AC-Rogue-Menu-Background.ini') and 'RedBlades=1' in I('AC-Rogue-Cheats.ini') and 'FPSUnlock=false' in I('AC.Rogue.PatchFix.ini'))
+r=[opt(0) for _ in range(3)]; ck('opciones: espadas Shay, no, todos',[x[1].split(': ')[1] for x in r]==['Off','Everyone','Only Shay (beta)'] and all(x[0]==0 for x in r))
+ck('opciones: espadas de Shay en su archivo','RedBlades=0' in I('AC-Rogue-Menu-Background.ini').replace(' ','') and 'RedBlades=1' in I('AC-Rogue-Cheats.ini'))
+r=[opt(1)[1].split(': ')[1] for _ in range(6)]; ck('opciones: limite de FPS',r==['60 FPS','100 FPS','120 FPS','144 FPS','No limit','As the game'])
+for _ in range(5): opt(1)
+a=I('AC.Rogue.PatchFix.ini'); ck('opciones: sin limite escrito y el resto intacto','FPSUnlock=true' in a and '\nTarget=0' in a and a.count(';')==pay('plugins/AC.Rogue.PatchFix.ini').decode().count(';') and 'WidescreenMenus=true' in a)
+norm=lambda:{k:v.replace(b' ',b'') for k,v in snap().items() if k.endswith('.ini')}
+for n,z in ((2,4),(3,2),(4,2),(5,2),(6,5),(7,2)):
+    a=norm(); s1=[opt(n) for _ in range(z)]; ck('opciones: la fila %d pasa por %d valores y vuelve'%(n,z),len({x[1] for x in s1})==z and all(x[0]==0 for x in s1) and s1[-1][1]==(opt(n),[opt(n) for _ in range(z-1)])[1][-1][1])
+b=snap(); r=run('switch','/file:1'); ck('interruptor: apagar el menu debug',r[1].endswith('Off') and 'plugins/AC-Rogue-Cheats.asi.ro-off' in snap() and 'plugins/AC-Rogue-Cheats.asi' not in snap() and states()==['0']*8 and '(disabled)' in run('report')[1])
+run('install'); ck('interruptor: actualizar no lo vuelve a encender','plugins/AC-Rogue-Cheats.asi' not in snap()); run('repair'); ck('interruptor: reparar tampoco','plugins/AC-Rogue-Cheats.asi' not in snap())
+put('plugins/AC-Rogue-Cheats.asi.ro-off',b'MZ Rogue Debug Menu 2.11.3, x'); run('install'); ck('interruptor: el apagado tambien se actualiza',snap()['plugins/AC-Rogue-Cheats.asi.ro-off']==pay('plugins/AC-Rogue-Cheats.asi'))
+r=run('switch','/file:1'); ck('interruptor: encender',r[1].endswith('On') and 'plugins/AC-Rogue-Cheats.asi' in snap()); run('switch','/file:2'); run('uninstall'); ck('interruptor: desinstalar quita tambien los apagados',not any('.asi' in k for k in snap()))
+vid(); run('install'); r=run('switch','/file:7'); ck('interruptor: inicio rapido',r[1].endswith('Off') and V[0] in snap() and run('switch','/file:7')[1].endswith('On') and V[0]+'.ro-off' in snap())
+A='plugins/AC-Rogue-Menu-Background'; Ch='plugins/AC-Rogue-Cheats.ini'
+def viene(r,cruz,todos,shay):
+    new(); run('install'); put(A+'.asi',('MZ Rogue Overhaul 2.11.4-r%d, map'%r).encode()); put(A+'.ini','[Menu]\nRedEmblem = %d\n[Weapons]\nRedBlades = %d\n'%(cruz,todos)); put(Ch,'[Menu]\nRedBlades=%d\nOutfit=3\n'%shay); run('install'); a,b=snap()[A+'.ini'].decode(),snap()[Ch].decode(); assert 'Outfit=3' in b; return a.split('RedEmblem = ')[1][0]+a.split('RedBlades = ')[1][0]+b.split('RedBlades=')[1][0]
+ck('quien viene de la 22 recupera la cruz, y las espadas rojas solo Shay',viene(22,0,0,0)=='101')
+ck('quien viene de la 25 con espadas para todos pasa a solo Shay',viene(25,1,2,0)=='101')
+ck('quien las tenia apagadas en la 25 las conserva apagadas',viene(25,1,0,0)=='100' and viene(24,0,0,0)=='000')
+ck('desde la 26 manda el jugador',viene(26,1,2,0)=='120')
+ck('detector: hueco en las partidas',diag(C('10:00:00','ACC.exe','0000000000025534'))==['The game closes on starting [1] 2026-12-28T10:00:00'])
+ck('detector: video, tambien sin registro',diag(C('10:00:00','binkw64.dll','0000000000026639'))==['The game closed inside the mod: AC-Rogue-Cheats.asi [1] 2026-12-28T10:00:00'])
+new(); ck('detector: sobre este equipo',run('diag')[0]==0 and 'missing' in run('diag')[1])
+new(); run('install'); put('plugins/AC-Rogue-Cheats.asi',b'MZ Rogue Debug Menu 2.11.4-r30, Windows'); ck('una revision posterior no se rebaja',states()==['0']*8 and run('install')[0]==0 and b'r30' in snap()['plugins/AC-Rogue-Cheats.asi'])
+def rel(tag,url='https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/download/x/RogueOverhaul-Setup.exe',dg='sha256:'+'a'*64):
+    json.dump({'tag_name':tag,'name':'x','assets':[{'name':'otro.zip','digest':'sha256:'+'b'*64,'browser_download_url':'https://x/otro.zip'},{'name':'RogueOverhaul-Setup.exe','label':None,'uploader':{'login':'x'},'digest':dg,'browser_download_url':url}]},open('/tmp/ro test/rel.json','w')); return run('release','/file:'+W('/tmp/ro test/rel.json'))[1].split('|')
+new(); a=rel('v2.11.4-r28'); ck('actualizacion: r28 es nueva, con su huella',a[1]=='newer' and a[2].endswith('Setup.exe') and a[3]=='a'*64)
+ck('actualizacion: r27 y 2.11.3 no lo son, 2.12.0 si',[rel(t)[1] for t in ('v2.11.4-r27','v2.11.3','v2.12.0')]==['same','same','newer'])
+ck('actualizacion: rechaza otra direccion o sin huella',rel('v3','https://evil.example/RogueOverhaul-Setup.exe')[2]=='' and rel('v3',dg='')[2]=='')
+print('Fallos:',bad); sys.exit(bad)

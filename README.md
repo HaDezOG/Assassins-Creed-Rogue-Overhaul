@@ -3,7 +3,7 @@
 <p align="center"><img src="docs/hero.jpg" alt="Shay with his hood and neckerchief" width="100%"></p>
 
 <p align="center">
-<a href="https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/RFC12/Assassins-Creed-Rogue-Overhaul?style=for-the-badge&labelColor=0b1219&color=9c1f22&label=version"></a>
+<a href="https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/HaDezOG/Assassins-Creed-Rogue-Overhaul?style=for-the-badge&labelColor=0b1219&color=9c1f22&label=version"></a>
 <a href="https://www.nexusmods.com/assassinscreedrogue/mods/502"><img alt="Nexus Mods" src="https://img.shields.io/badge/Nexus-Mods-c9a35c?style=for-the-badge&labelColor=0b1219"></a>
 <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-3d5a73?style=for-the-badge&labelColor=0b1219"></a>
 </p>
@@ -14,9 +14,9 @@
 
 <p align="center"><b>Play as Haytham, walk out into the storm, call your allies and open the map of a sea captain. All in the game you already have.</b></p>
 
-A free single-player mod for Assassin's Creed Rogue on PC. It does not change `ACC.exe`, it does not include files of the game, and every part can be taken off again.
+A free single-player mod for Assassin's Creed Rogue on PC. It does not change `ACC.exe`, and every part can be taken off again.
 
-<p align="center"><a href="#en-born">How it was born</a> &nbsp;·&nbsp; <a href="#en-before">Before and after</a> &nbsp;·&nbsp; <a href="#en-see-it">See it</a> &nbsp;·&nbsp; <a href="#en-made">How it was made</a> &nbsp;·&nbsp; <a href="#en-care">What was taken into account</a> &nbsp;·&nbsp; <a href="#en-tested">How it was tested</a> &nbsp;·&nbsp; <a href="#en-trust">Why trust it</a> &nbsp;·&nbsp; <a href="#en-install">Install</a> &nbsp;·&nbsp; <a href="#en-why">Not working?</a></p>
+<p align="center"><a href="#en-born">How it was born</a> &nbsp;·&nbsp; <a href="#en-new">What's new</a> &nbsp;·&nbsp; <a href="#en-before">Before and after</a> &nbsp;·&nbsp; <a href="#en-see-it">See it</a> &nbsp;·&nbsp; <a href="#en-made">How it was made</a> &nbsp;·&nbsp; <a href="#en-care">What was taken into account</a> &nbsp;·&nbsp; <a href="#en-tested">How it was tested</a> &nbsp;·&nbsp; <a href="#en-trust">Why trust it</a> &nbsp;·&nbsp; <a href="#en-install">Install</a> &nbsp;·&nbsp; <a href="#en-why">Not working?</a></p>
 
 <a name="en-born"></a>
 
@@ -27,6 +27,44 @@ Rogue is a great game that has deserved something at its level for years. This p
 The first version came out on 22 December 2026, and since then the people who play it have shaped it. The menu that works on any copy of the game, the mask that really protects from smoke, the weather, the tougher enemies, your own keys and playing as other characters all come from their comments.
 
 **The goal:** give everyone the best experience of Rogue, free, without touching what already makes it great. The story, the characters and the progress stay yours.
+
+<a name="en-new"></a>
+
+### What's new: a launcher, and much more
+
+<p align="center"><img src="docs/launcher.gif" alt="The launcher moving: install, see the mods and switch them on" width="860"></p>
+
+One file, [`RogueOverhaul-Setup.exe`](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases). It installs on a clean copy, updates 2.11.3 and older keeping your settings, and you play from it.
+
+| | |
+| --- | --- |
+| **Installs and repairs** | Finds the game of Steam or Ubisoft Connect, or you choose the folder. Every change can be undone |
+| **Mods by other authors** | A switch for each one, with its picture, its name and its author |
+| **Looks after your saves** | Copies them before you play and brings back the last one that worked |
+| **Says what fails** | Reads the logs and explains a crash in plain words. There is also a "Test without the mod" |
+| **Updates itself** | Tells you about each new version and checks its fingerprint before opening it |
+| **12 languages** | The same as the game |
+
+#### Crouching
+
+<p align="center"><img src="docs/crouch-en.svg" alt="Crouch with one button, guards see him from nearer, and run crouched" width="1000"></p>
+
+Hold the button to crouch, and tap it to stand up. With RT he runs crouched. It is Circle or B at first, and you can choose another one or a key. Its name shows on screen next to the button.
+
+#### Mods by other authors, with a switch
+
+<p align="center"><img src="docs/mods-en.png" alt="The Mods page of the launcher" width="860"></p>
+
+| Mod | Author | How it gets there |
+| --- | --- | --- |
+| [No slow motion](https://www.nexusmods.com/assassinscreedrogue/mods/365) | ForkNuke | Included, off |
+| [AC5Tools](https://www.nexusmods.com/assassinscreedrogue/mods/437) (B) | 45hgv43whgf | Included, off |
+| [Community Rewards Items Unlocked](https://www.nexusmods.com/assassinscreedrogue/mods/385) | 0xOFF, hfdhre243wgr, translu | You download it from its page and drop the file on the launcher |
+| [No-Effects - Toggle Fog - Outlines and MORE](https://www.nexusmods.com/assassinscreedrogue/mods/371) | Gametism, Frans Bouma, crosire | You download it from its page and drop the file on the launcher |
+| [Order and Chaos Sir Gunn Sword](https://www.nexusmods.com/assassinscreedrogue/mods/200) | Fruitfool | You download it from its page and drop the file on the launcher |
+| [AC3 NPC Musket And Axe](https://www.nexusmods.com/assassinscreedrogue/mods/484) | Shadowghost7 | You download it from its page and drop the file on the launcher |
+
+Each mod belongs to its author, and only the ones whose author allows sharing with credit are included. The others are downloaded from their page, and the launcher recognises them, installs them and takes them off. It accepts `.zip`, `.rar`, `.7z`, `.asi` and folders, also of mods that are not in the list. The pictures of the page are our own drawings.
 
 <a name="en-before"></a>
 
@@ -112,7 +150,7 @@ Three maps, or the one of the game. You change them from the menu, and the minim
 
 ### How it was made
 
-The mod is a set of small plugins in C. `dinput8.dll` loads them when the game starts, and almost everything happens in memory: when you close the game, only your settings and the logs are left. Only the Templar outfits write in a game file, and they undo it exactly.
+The mod is a set of small plugins in C. `dinput8.dll` loads them when the game starts, and almost everything happens in memory: when you close the game, only your settings and the logs are left. Only the Templar outfits and the mods of `.forge` type write in a game file, and they undo it exactly.
 
 <p align="center"><img src="docs/how-en.svg" alt="How the parts work" width="1000"></p>
 
@@ -135,13 +173,33 @@ Steam and Ubisoft Connect copies have things in different places. Instead of fix
 
 The blue frames, the bars and more than 100 icons were recoloured one by one. The maps are repainted while the game draws them, so your progress and your markers are always right.
 
+#### A mod inside a .forge
+
+<p align="center"><img src="docs/forge-en.svg" alt="The new data goes at the end of the file and the index points to it" width="1000"></p>
+
+The game keeps its things in `.forge` files, and until now changing one meant unpacking it with AnvilToolkit and packing it again. The launcher reads the container, the compressed blocks and the list of files inside, builds the changed block again with its own LZO compressor, and writes it at the end. Then it points the index there.
+
+- Several mods in the same file work together, and switching one off leaves the others on.
+- If Steam or Ubisoft puts the original file back, the launcher sees it and shows the mod as off.
+- A mod made for another version of the game is refused before anything is written.
+
+#### The save that works
+
+<p align="center"><img src="docs/saves-en.svg" alt="How the launcher copies saves and brings back the last good one" width="1000"></p>
+
+A session can end well and still leave a save that will not load. That is why the one marked as good is the one the game **loaded**, not the one it left on closing. If a save that did work closes the game, it is left alone, because then the cause is another.
+
+#### Running crouched
+
+The animation of the game goes at 1.4 m/s whatever speed it is told. So he is moved a little further along the way he has just walked by himself. Against a wall he does not move by himself, so there is nothing to add, and the ground is checked before each step so that he does not run off a roof.
+
 <a name="en-care"></a>
 
 ### What was taken into account
 
 | | |
 | --- | --- |
-| **Your game** | `ACC.exe` is never changed, and no files of the game are included |
+| **Your game** | `ACC.exe` is never changed. The only pieces of the game included are the three settings files, 10 KB, of ForkNuke's No slow motion |
 | **The story** | Outfits wear the face Shay has at that stage, young or adult. Mission disguises are left alone |
 | **Going back** | Every part comes off by itself, and the game ends up as it was |
 | **Faults** | An option that fails three times turns itself off, and a log says why |
@@ -161,9 +219,14 @@ The blue frames, the bars and more than 100 icons were recoloured one by one. Th
 | **Loading** | Loaded and reloaded with four different settings, with and without a character |
 | **Templar outfit** | Put on and taken off: the game file ends up identical, byte by byte |
 | **Removing parts** | Each part taken off on its own, with the rest left in place |
+| **Mods in .forge files** | On a real `DataPC.forge`: on, off, three at once and a power cut halfway. Always identical afterwards, byte by byte |
+| **Saves** | 13 simulated cases, with broken saves, two accounts and an unknown store |
+| **Crouching** | 40 times in a row without missing one, with a controller that reaches the game two ways at once |
 | **Antivirus** | Scanned with Windows Defender and looked up on [VirusTotal](ANTIVIRUS.md) |
 
 **Tested on** Windows 11 at 2560x1080, with an RTX 5060 Ti and a DualSense. Other resolutions and cards have not been tried here: if something looks wrong on yours, open an issue.
+
+**Tried in the game, and not yet:** revision 26 was played on the PC above without a crash. The new crouch button, the speed of the crouched run, the Mods page and the automatic return of saves of revision 27 passed their simulated tests and are waiting for more hours of play. That is why it comes out first as a pre-release.
 
 **Not in:** changing ships, combat stances and emotes. There is no way found yet to do them that works.
 
@@ -171,6 +234,7 @@ The blue frames, the bars and more than 100 icons were recoloured one by one. Th
 
 | Version | What came |
 | --- | --- |
+| **2.11.4** | The launcher, mods by other authors with a switch, saves that come back by themselves, crouching, the game language and exit from the menu |
 | **2.11.3** | The debug menu no longer closes the game in versions of it other than the one it was made with |
 | **2.11.2** | The map, the HUD and the menus work again on a clean game |
 | **2.11** | 35 characters, your own key and buttons, parts that come off one by one |
@@ -189,7 +253,7 @@ The blue frames, the bars and more than 100 icons were recoloured one by one. Th
 ### Why trust it
 
 - **All the code is here.** You can read every line, and build the plugins yourself. Since 2.11.0 most come out identical, byte by byte; the sharp textures one only differs in its date. [How to check each file](ANTIVIRUS.md).
-- **It stays inside the game.** It does not connect to the internet, start with Windows or collect anything about you.
+- **It stays inside the game.** The plugins do not connect to the internet. The launcher only asks GitHub whether there is a new version. Nothing starts with Windows or collects anything about you.
 - **It is free.** No ads, no payments, no accounts.
 - **It tells you what went wrong.** Each plugin writes a log in plain text, and only on your PC.
 - **It says what it does not know.** What has not been tested or could not be done is written on this page.
@@ -198,29 +262,33 @@ The blue frames, the bars and more than 100 icons were recoloured one by one. Th
 
 ### Install
 
-1. Download the **All in one** from [Releases](https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/releases/latest) and extract the whole zip.
-2. Close the game and open `INSTALL.bat`: **1** installs or updates, **2** checks it after playing once, **3** removes one part or everything.
-3. Play. **F1**, or **Back + Start** on the controller, opens the menu.
+1. Download `RogueOverhaul-Setup.exe` from [Releases](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases).
+2. Close the game, open it and press **Install**. If it does not find your game, press **Change** and choose the folder with `ACC.exe`.
+3. Press **Play**. **F1**, or **Back + Start** on the controller, opens the menu.
 
-By hand: copy `dinput8.dll` and the `plugins` folder next to `ACC.exe`.
+**You already have the mod?** The same button updates it, whatever your version. Your settings, your picture and the parts you had switched off stay as they were, and the old files are kept in `_RogueOverhaul_backup`.
+
+Windows may say that it does not know the file, because it is not signed. Compare its SHA-256 with the one of the release page before going on.
 
 ### The parts and their source
 
 | Part | File in `plugins` | Source |
 | --- | --- | --- |
-| Debug menu | `AC-Rogue-Cheats.asi` | [`trucos/`](trucos) |
-| Map, HUD and menus | `AC-Rogue-Menu-Background.asi`<br>`AC-Rogue-Menu-Pointer.asi` | [`fondo/`](fondo), [`puntero.c`](puntero.c) |
+| Launcher and installer | `RogueOverhaul-Setup.exe` | [`launcher/`](launcher) |
+| Debug menu | `AC-Rogue-Cheats.asi` | [`plugins/gen/`](plugins/gen) |
+| Map, HUD and menus | `AC-Rogue-Menu-Background.asi`<br>`AC-Rogue-Menu-Pointer.asi` | [`plugins/fondo/`](plugins/fondo), [`puntero.c`](puntero.c) |
 | Templar outfits | `AC-Rogue-Templar-Outfit.asi` | [`traje/`](traje) |
-| Red blades | `AC-Rogue-Red-Blades.asi` | [`hojas/`](hojas) |
 | Ultrawide and FPS | `AC.Rogue.PatchFix.asi` | [PatchFix](https://github.com/playday3008/PatchFix) + [our change](menus-panoramicos.patch) |
 | Sharp textures | `AC-Rogue-Sharp-Textures.asi` | [`nitidez.c`](nitidez.c) |
 | Controller that reconnects | `AC-Rogue-Controller.asi` | [`mando.c`](mando.c) |
 
-To build the small plugins and compare them:
+To build everything and compare it:
 
 ```sh
-sudo apt install gcc-mingw-w64-x86-64 libz-mingw-w64-dev
-sh compila.sh /tmp/check
+sudo apt install gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 libz-mingw-w64-dev
+sh plugins/compila.sh    # debug menu, map and HUD
+sh launcher/compila.sh   # RogueOverhaul-Setup.exe
+sh compila.sh /tmp/check # pointer and Templar outfit
 ```
 
 All the settings: [docs/settings.md](docs/settings.md).
@@ -232,30 +300,43 @@ All the settings: [docs/settings.md](docs/settings.md).
 **The fault was in the mod, not in your game, your PC or the way you installed it.** It is fixed in 2.11.3.
 
 - **The map, the HUD and the menus did not change.** The mod was made on a PC with ReShade installed, and there everything worked. Without ReShade or a similar overlay, Windows undid those changes while the game was drawing. The debug menu and the outfits did work, so it looked like a bad install. 2.11.2 was tested on a clean game, with nothing else installed.
-- **The game closed when a game loaded.** There is more than one version of `ACC.exe`. The debug menu looks for each thing inside yours, but the weather, the weapons, the characters and the red blades of the menu were left out of that search and used the places of a single version. The weather starts on, so in the other versions it could close the game by itself. Fixed in 2.11.3. If yours still closes, [open an issue](https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/issues) with `AC-Rogue-Cheats.log` and `AC.Rogue.PatchFix.log`.
+- **The game closed when a game loaded.** There is more than one version of `ACC.exe`. The debug menu looks for each thing inside yours, but the weather, the weapons, the characters and the red blades of the menu were left out of that search and used the places of a single version. The weather starts on, so in the other versions it could close the game by itself. Fixed in 2.11.3. If yours still closes, [open an issue](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues) with `AC-Rogue-Cheats.log` and `AC.Rogue.PatchFix.log`.
 - **The antivirus warns, or Nexus doesn't let you download a file.** Some antivirus flag small unsigned plugins with generic names. Since 26 December 2026 Nexus is reviewing the All in one and the Sharp textures files for that reason. [What each file does and how to check it](ANTIVIRUS.md).
-- **Your saves:** the mod does not delete them, and removing it leaves them where they are.
+- **Your saves:** the mod does not delete them, and removing it leaves them where they are. The launcher copies them before each game.
 
 ### How to make it work on Windows
 
-1. Close the game and extract the whole zip first. Do not run or copy files from inside the zip window.
-2. Open `INSTALL.bat` > **1**, or copy `dinput8.dll` and the whole `plugins` folder next to `ACC.exe`. Replace every file: do not mix versions. If Windows asks for permission to copy to that folder, accept.
+1. Close the game and open `RogueOverhaul-Setup.exe`.
+2. Press **Install**, or **Repair** if it was already there: it puts back every file that is missing or changed.
 3. Use the `dinput8.dll` of this download. One from another site may be for 32-bit games, and then nothing loads.
 4. You don't need ReShade. If you already use it, you can keep it.
 5. If a file disappears from `plugins`, Windows Defender may have removed it. Don't turn your antivirus off:
    - [Check the file](ANTIVIRUS.md) first. If you don't trust it, play without that part, the others work the same.
    - If you trust it, restore only that file: Windows Security > Protection history > the file > Actions.
    - If it is removed again, you can exclude the game folder: Windows Security > Virus & threat protection > Manage settings > Add or remove exclusions > Add an exclusion > Folder. Windows stops scanning everything in that folder, so do it only with files from this page or from our Nexus page, choose only the game folder, and take the exclusion off if you remove the mod.
-6. Play once and open `plugins\AC-Rogue-Menu-Background.log`. It has to say `Rogue Overhaul 2.11.2` and `map: nautical chart ON`.
+6. If something still fails, **Find problems** says what it is, and **Create report** writes a file you can send. It stays on your PC until you send it.
 
 Tested on Windows 11.
+
+### The game closes on loading
+
+The launcher tries first: when a save that never worked closes the game twice, it brings back the last good one and tells you. If that is not enough:
+
+1. **Test without the mod**, in the launcher. If it works that way, press **Repair**.
+2. **Verify the files of the game.**
+   - Steam: Library > right click the game > Properties > Installed files > Verify integrity. In the launcher: **Change** > **Verify the game files**.
+   - Ubisoft Connect: the game > Properties > Local files > Verify files.
+3. **Your save is in the cloud?** In the launcher: **Back up saves** > **Use the cloud save**. The one on your PC is set aside, never deleted, and Ubisoft Connect downloads the other one the next time you play.
+4. **Choose another copy** in **Back up saves**: the good ones have a tick.
+
+After verifying the files, open the launcher again: it shows whether anything has to be installed again.
 
 ### If something fails
 
 - **Windows Defender, `Wacatac.B!ml`:** it is a false positive. [What it is and how to check every file](ANTIVIRUS.md).
 - **Other mods with `.asi` files:** one `dinput8.dll` is enough for all. Use the one of this download.
 - **A menu looks wrong in ultrawide:** `WidescreenMenus=false` in `plugins\AC.Rogue.PatchFix.ini`.
-- **Anything else:** [open an issue](https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/issues) with the `.log` files of `plugins`.
+- **Anything else:** [open an issue](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues) with the `.log` files of `plugins`.
 
 ### Made better by the community
 
@@ -278,6 +359,9 @@ And everybody who downloads it, endorses it and comments on [Nexus Mods](https:/
 - [PatchFix](https://github.com/playday3008/PatchFix), PlayDay (MIT): ultrawide.
 - [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader), ThirteenAG (MIT): loads the plugins.
 - Pirata One (OFL): the letters of your name on the outfit.
+- [AnvilToolkit](https://www.nexusmods.com/site/mods/455), Kamzik123: the tool most mods of this game are made with. It is not included.
+- [Dear ImGui](https://github.com/ocornut/imgui) and [MinHook](https://github.com/TsudaKageyu/minhook), inside AC5Tools.
+- The authors of each mod: [the table above](#en-new). Their mods are theirs, and cannot be sold.
 - The picture of the story tile was made with AI, and the code and this page were written with the help of AI. The pictures of the game are real captures of the mod.
 
 ---
@@ -286,9 +370,9 @@ And everybody who downloads it, endorses it and comments on [Nexus Mods](https:/
 
 <p align="center"><b>Juega como Haytham, sal a la tormenta, llama a tus aliados y abre el mapa de un capitán. Todo en el juego que ya tienes.</b></p>
 
-Un mod gratuito para un jugador de Assassin's Creed Rogue en PC. No modifica `ACC.exe`, no incluye archivos del juego y cada parte se puede quitar.
+Un mod gratuito para un jugador de Assassin's Creed Rogue en PC. No modifica `ACC.exe` y cada parte se puede quitar.
 
-<p align="center"><a href="#es-born">Cómo nació</a> &nbsp;·&nbsp; <a href="#es-before">Antes y después</a> &nbsp;·&nbsp; <a href="#es-see-it">Míralo</a> &nbsp;·&nbsp; <a href="#es-made">Cómo se hizo</a> &nbsp;·&nbsp; <a href="#es-care">Qué se tuvo en cuenta</a> &nbsp;·&nbsp; <a href="#es-tested">Cómo se probó</a> &nbsp;·&nbsp; <a href="#es-trust">Por qué fiarte</a> &nbsp;·&nbsp; <a href="#es-install">Instalar</a> &nbsp;·&nbsp; <a href="#es-why">¿No te funciona?</a></p>
+<p align="center"><a href="#es-born">Cómo nació</a> &nbsp;·&nbsp; <a href="#es-new">Lo nuevo</a> &nbsp;·&nbsp; <a href="#es-before">Antes y después</a> &nbsp;·&nbsp; <a href="#es-see-it">Míralo</a> &nbsp;·&nbsp; <a href="#es-made">Cómo se hizo</a> &nbsp;·&nbsp; <a href="#es-care">Qué se tuvo en cuenta</a> &nbsp;·&nbsp; <a href="#es-tested">Cómo se probó</a> &nbsp;·&nbsp; <a href="#es-trust">Por qué fiarte</a> &nbsp;·&nbsp; <a href="#es-install">Instalar</a> &nbsp;·&nbsp; <a href="#es-why">¿No te funciona?</a></p>
 
 <a name="es-born"></a>
 
@@ -299,6 +383,44 @@ Rogue es un gran juego que llevaba años mereciendo algo a su altura. Este proye
 La primera versión salió el 22 de diciembre de 2026, y desde entonces le ha dado forma la gente que lo juega. El menú que funciona en cualquier copia, la máscara que de verdad protege del humo, el clima, los enemigos más duros, tus propias teclas y jugar como otros personajes salieron de sus comentarios.
 
 **El objetivo:** que cualquiera disfrute Rogue como se merece, gratis y sin tocar lo que ya lo hace grande. La historia, los personajes y tu progreso siguen siendo tuyos.
+
+<a name="es-new"></a>
+
+### Lo nuevo: un launcher y mucho más
+
+<p align="center"><img src="docs/launcher.gif" alt="El launcher en movimiento: instalar, ver los mods y encenderlos" width="860"></p>
+
+Un solo archivo, [`RogueOverhaul-Setup.exe`](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases). Instala en una copia limpia, pone al día la 2.11.3 y anteriores conservando tus ajustes, y desde él se juega.
+
+| | |
+| --- | --- |
+| **Instala y repara** | Encuentra el juego de Steam o de Ubisoft Connect, o eliges tú la carpeta. Cada cambio se puede deshacer |
+| **Mods de otros autores** | Un interruptor para cada uno, con su imagen, su nombre y su autor |
+| **Cuida tus partidas** | Copia antes de jugar y repone sola la última que funcionó |
+| **Dice qué falla** | Lee los registros y explica el cierre en claro. También hay «Probar sin mod» |
+| **Se actualiza** | Avisa de cada versión nueva y comprueba su huella antes de abrirla |
+| **12 idiomas** | Los mismos que el juego |
+
+#### Agacharse
+
+<p align="center"><img src="docs/crouch-es.svg" alt="Agacharse con un botón, los guardias lo ven de más cerca y correr agachado" width="1000"></p>
+
+Mantén el botón para agacharte, y tócalo para levantarte. Con RT corre agachado. Es Círculo o B de serie, y puedes elegir otro o una tecla. Su nombre sale en pantalla junto al botón.
+
+#### Mods de otros autores, con un interruptor
+
+<p align="center"><img src="docs/mods-es.png" alt="La página de Mods del launcher" width="860"></p>
+
+| Mod | Autor | Cómo llega |
+| --- | --- | --- |
+| [No slow motion](https://www.nexusmods.com/assassinscreedrogue/mods/365) | ForkNuke | Viene incluido, apagado |
+| [AC5Tools](https://www.nexusmods.com/assassinscreedrogue/mods/437) (B) | 45hgv43whgf | Viene incluido, apagado |
+| [Community Rewards Items Unlocked](https://www.nexusmods.com/assassinscreedrogue/mods/385) | 0xOFF, hfdhre243wgr, translu | Lo descargas de su página y sueltas el archivo en el launcher |
+| [No-Effects - Toggle Fog - Outlines and MORE](https://www.nexusmods.com/assassinscreedrogue/mods/371) | Gametism, Frans Bouma, crosire | Lo descargas de su página y sueltas el archivo en el launcher |
+| [Order and Chaos Sir Gunn Sword](https://www.nexusmods.com/assassinscreedrogue/mods/200) | Fruitfool | Lo descargas de su página y sueltas el archivo en el launcher |
+| [AC3 NPC Musket And Axe](https://www.nexusmods.com/assassinscreedrogue/mods/484) | Shadowghost7 | Lo descargas de su página y sueltas el archivo en el launcher |
+
+Cada mod es de su autor, y aquí solo se incluyen los que su autor permite compartir con crédito. Los demás se descargan de su página, y el launcher los reconoce, los instala y los quita. Acepta `.zip`, `.rar`, `.7z`, `.asi` y carpetas, también de mods que no estén en la lista. Las láminas son dibujos propios.
 
 <a name="es-before"></a>
 
@@ -384,7 +506,7 @@ Tres mapas, o el del juego. Se cambian desde el menú, y el minimapa va con ello
 
 ### Cómo se hizo
 
-El mod es un conjunto de complementos pequeños en C. `dinput8.dll` los carga al abrir el juego y casi todo ocurre en memoria: al cerrarlo solo quedan tus ajustes y los registros. Solo los trajes templarios escriben en un archivo del juego, y lo deshacen exactamente.
+El mod es un conjunto de complementos pequeños en C. `dinput8.dll` los carga al abrir el juego y casi todo ocurre en memoria: al cerrarlo solo quedan tus ajustes y los registros. Solo los trajes templarios y los mods de tipo `.forge` escriben en un archivo del juego, y lo deshacen exactamente.
 
 <p align="center"><img src="docs/how-es.svg" alt="Cómo funcionan las partes" width="1000"></p>
 
@@ -407,13 +529,33 @@ Las copias de Steam y de Ubisoft Connect tienen las cosas en sitios distintos. E
 
 Los marcos azules, las barras y más de 100 iconos se recolorearon uno por uno. Los mapas se repintan mientras el juego los dibuja, así que tu progreso y tus marcas siempre están bien.
 
+#### Un mod dentro de un .forge
+
+<p align="center"><img src="docs/forge-es.svg" alt="Los datos nuevos van al final del archivo y el índice apunta a ellos" width="1000"></p>
+
+El juego guarda sus cosas en archivos `.forge`, y hasta ahora cambiar uno era desempaquetarlo con AnvilToolkit y volverlo a empaquetar. El launcher lee el contenedor, los bloques comprimidos y la lista de archivos de dentro, rehace el bloque que cambia con su propio compresor LZO y lo escribe al final. Después apunta el índice allí.
+
+- Varios mods del mismo archivo conviven, y al apagar uno los otros siguen.
+- Si Steam o Ubisoft reponen el archivo original, el launcher se da cuenta y muestra el mod como apagado.
+- Un mod hecho para otra versión del juego se rechaza antes de escribir nada.
+
+#### La partida que funciona
+
+<p align="center"><img src="docs/saves-es.svg" alt="Cómo copia las partidas el launcher y repone la última buena" width="1000"></p>
+
+Una sesión puede terminar bien y aun así dejar una partida que no carga. Por eso se marca como buena la que el juego **cargó**, no la que dejó al cerrar. Si una partida que ya funcionaba cierra el juego, no se toca, porque entonces la causa es otra.
+
+#### Correr agachado
+
+La animación del juego va a 1,4 m/s, se le diga la velocidad que se le diga. Así que se le adelanta un poco más por el camino que acaba de andar él solo. Contra una pared no avanza solo, así que no hay nada que sumar, y antes de cada paso se comprueba el suelo para que no salga corriendo de un tejado.
+
 <a name="es-care"></a>
 
 ### Qué se tuvo en cuenta
 
 | | |
 | --- | --- |
-| **Tu juego** | `ACC.exe` nunca se modifica y no se incluyen archivos del juego |
+| **Tu juego** | `ACC.exe` nunca se modifica. Lo único del juego que se incluye son los tres archivos de ajustes, 10 KB, de No slow motion, de ForkNuke |
 | **La historia** | Los trajes llevan la cara que Shay tiene en esa etapa, joven o adulto. Los disfraces de las misiones no se tocan |
 | **Volver atrás** | Cada parte se quita por separado y el juego queda como estaba |
 | **Fallos** | Una opción que falla tres veces se apaga sola, y un registro dice por qué |
@@ -433,9 +575,14 @@ Los marcos azules, las barras y más de 100 iconos se recolorearon uno por uno. 
 | **Cargar** | Cargas y recargas con cuatro configuraciones, con y sin personaje |
 | **Traje templario** | Puesto y quitado: el archivo del juego queda idéntico, byte a byte |
 | **Quitar partes** | Cada parte quitada por separado, con el resto puesto |
+| **Mods en archivos .forge** | Con un `DataPC.forge` real: encender, apagar, tres a la vez y un corte de luz a medias. Siempre queda idéntico, byte a byte |
+| **Partidas** | 13 casos simulados, con partidas rotas, dos cuentas y una tienda desconocida |
+| **Agacharse** | 40 veces seguidas sin fallar ninguna, con un mando que llega al juego por dos caminos a la vez |
 | **Antivirus** | Analizado con Windows Defender y consultado en [VirusTotal](ANTIVIRUS.md#español) |
 
 **Probado en** Windows 11 a 2560x1080, con una RTX 5060 Ti y un DualSense. Otras resoluciones y tarjetas no se han probado aquí: si algo se ve mal en la tuya, abre un issue.
+
+**Lo probado en el juego y lo que falta:** la revisión 26 se jugó en ese PC sin cierres. El nuevo botón de agacharse, la velocidad al correr agachado, la página de Mods y la vuelta automática de partidas de la revisión 27 pasaron sus pruebas simuladas y esperan más horas de juego. Por eso sale primero como versión preliminar.
 
 **No está:** cambiar de barco, posturas de combate y gestos. Aún no hay una forma de hacerlo que funcione.
 
@@ -443,6 +590,7 @@ Los marcos azules, las barras y más de 100 iconos se recolorearon uno por uno. 
 
 | Versión | Qué llegó |
 | --- | --- |
+| **2.11.4** | El launcher, mods de otros autores con interruptor, partidas que vuelven solas, agacharse, y el idioma del juego y salir desde el menú |
 | **2.11.3** | El menú debug ya no cierra el juego en versiones distintas a la que se usó para hacerlo |
 | **2.11.2** | El mapa, el HUD y los menús vuelven a funcionar en un juego limpio |
 | **2.11** | 35 personajes, tu propia tecla y botones, partes que se quitan una por una |
@@ -461,7 +609,7 @@ Los marcos azules, las barras y más de 100 iconos se recolorearon uno por uno. 
 ### Por qué fiarte
 
 - **Todo el código está aquí.** Puedes leer cada línea y compilar los complementos tú mismo. Desde la 2.11.0 casi todos salen idénticos, byte a byte; el de texturas nítidas solo cambia en la fecha. [Cómo comprobar cada archivo](ANTIVIRUS.md#español).
-- **No sale del juego.** No se conecta a internet, no arranca con Windows y no recoge nada tuyo.
+- **No sale del juego.** Los complementos no se conectan a internet. El launcher solo pregunta a GitHub si hay una versión nueva. Nada arranca con Windows ni recoge nada tuyo.
 - **Es gratis.** Sin anuncios, pagos ni cuentas.
 - **Te dice qué falló.** Cada complemento escribe un registro en texto normal, y solo en tu PC.
 - **Dice lo que no sabe.** Lo que no se ha probado o no se pudo hacer está escrito en esta página.
@@ -470,29 +618,33 @@ Los marcos azules, las barras y más de 100 iconos se recolorearon uno por uno. 
 
 ### Instalar
 
-1. Descarga el **All in one** de [Releases](https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/releases/latest) y extrae todo el zip.
-2. Cierra el juego y abre `INSTALL.bat`: **1** instala o actualiza, **2** comprueba después de jugar una vez, **3** quita una parte o todo.
-3. Juega. **F1**, o **Back + Start** en el mando, abre el menú.
+1. Descarga `RogueOverhaul-Setup.exe` de [Releases](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases).
+2. Cierra el juego, ábrelo y pulsa **Instalar**. Si no encuentra tu juego, pulsa **Cambiar** y elige la carpeta donde está `ACC.exe`.
+3. Pulsa **Iniciar partida**. **F1**, o **Back + Start** en el mando, abre el menú.
 
-A mano: copia `dinput8.dll` y la carpeta `plugins` junto a `ACC.exe`.
+**¿Ya tienes el mod?** El mismo botón lo pone al día, tengas la versión que tengas. Tus ajustes, tu imagen y las partes que tenías apagadas se quedan igual, y los archivos viejos se guardan en `_RogueOverhaul_backup`.
+
+Windows puede decir que no conoce el archivo, porque no está firmado. Compara su SHA-256 con el de la página de la versión antes de seguir.
 
 ### Las partes y su código
 
 | Parte | Archivo en `plugins` | Código |
 | --- | --- | --- |
-| Menú debug | `AC-Rogue-Cheats.asi` | [`trucos/`](trucos) |
-| Mapa, HUD y menús | `AC-Rogue-Menu-Background.asi`<br>`AC-Rogue-Menu-Pointer.asi` | [`fondo/`](fondo), [`puntero.c`](puntero.c) |
+| Launcher e instalador | `RogueOverhaul-Setup.exe` | [`launcher/`](launcher) |
+| Menú debug | `AC-Rogue-Cheats.asi` | [`plugins/gen/`](plugins/gen) |
+| Mapa, HUD y menús | `AC-Rogue-Menu-Background.asi`<br>`AC-Rogue-Menu-Pointer.asi` | [`plugins/fondo/`](plugins/fondo), [`puntero.c`](puntero.c) |
 | Trajes templarios | `AC-Rogue-Templar-Outfit.asi` | [`traje/`](traje) |
-| Espadas rojas | `AC-Rogue-Red-Blades.asi` | [`hojas/`](hojas) |
 | Pantalla ancha y FPS | `AC.Rogue.PatchFix.asi` | [PatchFix](https://github.com/playday3008/PatchFix) + [nuestro cambio](menus-panoramicos.patch) |
 | Texturas nítidas | `AC-Rogue-Sharp-Textures.asi` | [`nitidez.c`](nitidez.c) |
 | Mando que se reconecta | `AC-Rogue-Controller.asi` | [`mando.c`](mando.c) |
 
-Para compilar los complementos pequeños y compararlos:
+Para compilarlo todo y compararlo:
 
 ```sh
-sudo apt install gcc-mingw-w64-x86-64 libz-mingw-w64-dev
-sh compila.sh /tmp/prueba
+sudo apt install gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 libz-mingw-w64-dev
+sh plugins/compila.sh     # menú debug, mapa y HUD
+sh launcher/compila.sh    # RogueOverhaul-Setup.exe
+sh compila.sh /tmp/prueba # puntero y traje templario
 ```
 
 Todos los ajustes: [docs/ajustes.md](docs/ajustes.md).
@@ -504,30 +656,43 @@ Todos los ajustes: [docs/ajustes.md](docs/ajustes.md).
 **El fallo era del mod, no de tu juego, de tu PC ni de cómo lo instalaste.** Está arreglado en la 2.11.3.
 
 - **No cambiaban el mapa, el HUD ni los menús.** El mod se hizo en un PC con ReShade instalado, y ahí todo funcionaba. Sin ReShade u otra capa parecida, Windows deshacía esos cambios mientras el juego dibujaba. El menú debug y los trajes sí funcionaban, y por eso parecía una mala instalación. La 2.11.2 se probó en un juego limpio, sin nada más instalado.
-- **El juego se cerraba al cargar partida.** Hay más de una versión de `ACC.exe`. El menú debug busca cada cosa dentro de la tuya, pero el clima, las armas, los personajes y las espadas rojas del menú se quedaron fuera de esa búsqueda y usaban los sitios de una sola versión. El clima viene encendido, así que en las otras versiones podía cerrar el juego él solo. Arreglado en la 2.11.3. Si el tuyo sigue, [abre un issue](https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/issues) con `AC-Rogue-Cheats.log` y `AC.Rogue.PatchFix.log`.
+- **El juego se cerraba al cargar partida.** Hay más de una versión de `ACC.exe`. El menú debug busca cada cosa dentro de la tuya, pero el clima, las armas, los personajes y las espadas rojas del menú se quedaron fuera de esa búsqueda y usaban los sitios de una sola versión. El clima viene encendido, así que en las otras versiones podía cerrar el juego él solo. Arreglado en la 2.11.3. Si el tuyo sigue, [abre un issue](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues) con `AC-Rogue-Cheats.log` y `AC.Rogue.PatchFix.log`.
 - **El antivirus avisa, o Nexus no deja descargar un archivo.** Algunos antivirus marcan con nombres genéricos los complementos pequeños y sin firmar. Por eso, desde el 26 de diciembre de 2026, Nexus está revisando la All in one y la de texturas nítidas. [Qué hace cada archivo y cómo comprobarlo](ANTIVIRUS.md#español).
-- **Tus partidas:** el mod no las borra, y al quitarlo se quedan donde están.
+- **Tus partidas:** el mod no las borra, y al quitarlo se quedan donde están. El launcher las copia antes de cada sesión.
 
 ### Para que te funcione en Windows
 
-1. Cierra el juego y extrae primero todo el zip. No abras ni copies archivos desde la ventana del zip.
-2. Abre `INSTALL.bat` > **1**, o copia `dinput8.dll` y la carpeta `plugins` entera junto a `ACC.exe`. Reemplaza todos los archivos: no mezcles versiones. Si Windows pide permiso para copiar en esa carpeta, acepta.
+1. Cierra el juego y abre `RogueOverhaul-Setup.exe`.
+2. Pulsa **Instalar**, o **Reparar** si ya estaba: repone cada archivo que falte o haya cambiado.
 3. Usa el `dinput8.dll` de esta descarga. Uno de otra página puede ser para juegos de 32 bits, y entonces no carga nada.
 4. No necesitas ReShade. Si ya lo usas, puedes dejarlo.
 5. Si desaparece un archivo de `plugins`, puede que lo haya quitado Windows Defender. No apagues el antivirus:
    - [Comprueba el archivo](ANTIVIRUS.md#español) primero. Si no te fías, juega sin esa parte, que las demás funcionan igual.
    - Si te fías, restaura solo ese archivo: Seguridad de Windows > Historial de protección > el archivo > Acciones.
    - Si lo vuelve a quitar, puedes excluir la carpeta del juego: Seguridad de Windows > Protección contra virus y amenazas > Administrar la configuración > Agregar o quitar exclusiones > Agregar una exclusión > Carpeta. Windows deja de analizar todo lo que haya en esa carpeta, así que hazlo solo con archivos de esta página o de la nuestra en Nexus, elige solo la carpeta del juego y quita la exclusión si quitas el mod.
-6. Juega una vez y abre `plugins\AC-Rogue-Menu-Background.log`. Tiene que decir `Rogue Overhaul 2.11.2` y `map: nautical chart ON`.
+6. Si algo sigue fallando, **Detectar problemas** dice qué es, y **Crear informe** escribe un archivo que puedes mandar. No sale de tu PC hasta que lo envías.
 
 Probado en Windows 11.
+
+### El juego se cierra al cargar
+
+El launcher lo intenta primero: cuando una partida que nunca funcionó cierra el juego dos veces, repone la última buena y te lo dice. Si no basta:
+
+1. **Probar sin mod**, en el launcher. Si así funciona, pulsa **Reparar**.
+2. **Verifica los archivos del juego.**
+   - Steam: Biblioteca > clic derecho en el juego > Propiedades > Archivos instalados > Verificar integridad. En el launcher: **Cambiar** > **Verificar los archivos del juego**.
+   - Ubisoft Connect: el juego > Propiedades > Archivos locales > Verificar archivos.
+3. **¿Tienes la partida en la nube?** En el launcher: **Respaldar partidas** > **Usar la partida de la nube**. La de tu PC se aparta, nunca se borra, y Ubisoft Connect baja la otra la próxima vez que juegues.
+4. **Elige otra copia** en **Respaldar partidas**: las buenas llevan una marca.
+
+Después de verificar los archivos, abre otra vez el launcher: verás si hay que volver a instalar algo.
 
 ### Si algo falla
 
 - **Windows Defender, `Wacatac.B!ml`:** es un falso positivo. [Qué es y cómo comprobar cada archivo](ANTIVIRUS.md#español).
 - **Otros mods con archivos `.asi`:** basta un `dinput8.dll` para todos. Usa el de esta descarga.
 - **Un menú se ve mal en pantalla ancha:** `WidescreenMenus=false` en `plugins\AC.Rogue.PatchFix.ini`.
-- **Otra cosa:** [abre un issue](https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/issues) con los archivos `.log` de `plugins`.
+- **Otra cosa:** [abre un issue](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues) con los archivos `.log` de `plugins`.
 
 ### Mejorado por la comunidad
 
@@ -550,6 +715,9 @@ Y todos los que lo descargan, lo recomiendan y comentan en [Nexus Mods](https://
 - [PatchFix](https://github.com/playday3008/PatchFix), PlayDay (MIT): pantalla ancha.
 - [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader), ThirteenAG (MIT): carga los complementos.
 - Pirata One (OFL): las letras de tu nombre en el traje.
+- [AnvilToolkit](https://www.nexusmods.com/site/mods/455), Kamzik123: la herramienta con la que se hace la mayoría de los mods de este juego. No viene incluida.
+- [Dear ImGui](https://github.com/ocornut/imgui) y [MinHook](https://github.com/TsudaKageyu/minhook), dentro de AC5Tools.
+- Los autores de cada mod: [la tabla de arriba](#es-new). Sus mods son suyos y no se pueden vender.
 - La imagen del recuadro de la historia se hizo con IA, y el código y esta página se escribieron con ayuda de IA. Las imágenes del juego son capturas reales del mod.
 
 ---

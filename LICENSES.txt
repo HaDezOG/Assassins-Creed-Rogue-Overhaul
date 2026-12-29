@@ -1,9 +1,10 @@
 Licencias
 
-AC.Rogue.PatchFix: PlayDay, MIT (https://github.com/playday3008/PatchFix), con el cambio de https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/blob/main/menus-panoramicos.patch
+AC.Rogue.PatchFix: PlayDay, MIT (https://github.com/playday3008/PatchFix), con el cambio de https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/blob/main/menus-panoramicos.patch
 dinput8-x64.dll y dinput8-x86.dll: Ultimate ASI Loader, ThirteenAG, MIT (https://github.com/ThirteenAG/Ultimate-ASI-Loader)
-AC-Rogue-*: RFC12, MIT
-AC-Rogue-Menu-Background-Story.jpg: imagen original de RFC12, creada con IA (Canva)
+AC-Rogue-*: HaDezOG, MIT
+AC-Rogue-Menu-Background-Story.jpg: imagen original de HaDezOG, creada con IA (Canva)
+AC-Rogue-Menu-Background.jpg: imagen de HaDezOG
 
 MIT License
 
@@ -82,7 +83,7 @@ SOFTWARE.
 ----
 MIT License
 
-Copyright (c) 2026 RFC12
+Copyright (c) 2026 HaDezOG
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -198,3 +199,33 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+---- Icons of GitHub and Nexus Mods in the installer ----
+Simple Icons, CC0 1.0 (https://simpleicons.org). The logos are trademarks of their owners and are only used as links.
+
+====================================================================
+Mods by other authors that the launcher can switch on and off
+====================================================================
+All of them are off until you turn them on, and belong to their authors. None may be sold.
+
+INCLUDED, as their authors allow with credit
+- No slow motion, by ForkNuke
+  https://www.nexusmods.com/assassinscreedrogue/mods/365
+- AC5Tools v1.03 (Assassin's Creed V Rogue Tools), by 45hgv43whgf, not modified
+  https://www.nexusmods.com/assassinscreedrogue/mods/437
+  It uses Dear ImGui (Omar Cornut and contributors, MIT) and MinHook (Tsuda Kageyu, BSD 2-Clause; HDE by Vyacheslav Patkov).
+
+NOT INCLUDED: their authors do not allow it. You download them from their page and the launcher installs that file
+- Community Rewards Items Unlocked, by 0xOFF; credits: hfdhre243wgr, translu
+  https://www.nexusmods.com/assassinscreedrogue/mods/385
+- No-Effects - Toggle Fog - Outlines and MORE, by Gametism; ShaderToggler by Frans Bouma; ReShade by crosire
+  https://www.nexusmods.com/assassinscreedrogue/mods/371
+- Order and Chaos Sir Gunn Sword, by Fruitfool
+  https://www.nexusmods.com/assassinscreedrogue/mods/200
+- AC3 NPC Musket And Axe, by Shadowghost7
+  https://www.nexusmods.com/assassinscreedrogue/mods/484
+
+THANKS
+- AnvilToolkit, by Kamzik123, the tool these mods are made with. It is not included nor needed to install them.
+  https://www.nexusmods.com/site/mods/455

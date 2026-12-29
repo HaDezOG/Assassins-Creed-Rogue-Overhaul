@@ -39,3 +39,18 @@ Your own background: a picture called `AC-Rogue-Menu-Background.jpg` or `.png` i
 | `Name` | Your name on the black and red one, up to 23 letters |
 
 Before deleting this plugin, start the game once with `Enabled = 0`, or use option 3 of `INSTALL.bat`.
+
+## Crouching
+
+In `plugins\AC-Rogue-Cheats.ini`, section `[Stance]`, or in the menu, in Settings and Hood.
+
+- Holding the button (Circle or B at first) crouches, and a tap stands up. In a fight it has to be held for half a second.
+- `Crouch`: 0 Circle/B, 1 Cross/A, 2 Square/X, 3 a tap of L2/LT, 4 R2+R3, 5 none. `ScanCode` is the key, 29 is left Ctrl.
+- `Sight`: how hard it is to see you crouched. 0 as the game, 1 35% less, 2 60% less.
+- `Label = 0` takes off the name next to the button. `HoodCrouch` decides whether the hood and the neckerchief go up when you crouch.
+
+## Launcher
+
+- Your saves are copied to `Documents\RogueOverhaul\Saves`. The ones with `-OK` loaded and let you play. None is ever deleted.
+- Mods by other authors are kept in `Documents\RogueOverhaul\Mods`. A picture called `preview.jpg` inside the folder of a mod shows in its row.
+- "Bring back a good save by itself" is switched off in Options.

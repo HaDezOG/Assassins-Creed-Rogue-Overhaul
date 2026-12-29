@@ -4,7 +4,7 @@
 
 Windows Defender can flag some plugins of Rogue Overhaul, most often `AC-Rogue-Red-Blades.asi` and `AC-Rogue-Menu-Background.asi`. The `!ml` at the end means that no known virus was matched: it is the guess of an automatic model. These files look unusual to it because they are small, not signed, new, and they do what every mod of this kind does: load inside the game and change what it draws.
 
-What they do **not** do: connect to the internet, run commands, start with Windows, or touch anything outside the game. The two above only use `KERNEL32`, `USER32` and `msvcrt`; none of the plugins loads a network library. The debug menu listens on a pipe of your own PC, closed to other computers, so that the Rogue Overhaul app can switch the cheats. You don't have to take our word for it.
+What the plugins do **not** do: connect to the internet, run commands, start with Windows, or touch anything outside the game. The two above only use `KERNEL32`, `USER32` and `msvcrt`; none of the plugins loads a network library. The debug menu listens on a pipe of your own PC, closed to other computers, so that the Rogue Overhaul app can switch the cheats. You don't have to take our word for it.
 
 ## Check it yourself
 
@@ -12,12 +12,12 @@ What they do **not** do: connect to the internet, run commands, start with Windo
 
 | File | Source |
 | --- | --- |
-| `AC-Rogue-Red-Blades.asi` | [`hojas/hojas.c`](hojas/hojas.c) |
-| `AC-Rogue-Menu-Background.asi` | [`fondo/`](fondo) |
+| `RogueOverhaul-Setup.exe` | [`launcher/`](launcher) |
+| `AC-Rogue-Menu-Background.asi` | [`plugins/fondo/`](plugins/fondo) |
 | `AC-Rogue-Menu-Pointer.asi` | [`puntero.c`](puntero.c) |
 | `AC-Rogue-Templar-Outfit.asi` | [`traje/`](traje) |
 | `AC-Rogue-Sharp-Textures.asi` | [`nitidez.c`](nitidez.c) |
-| `AC-Rogue-Cheats.asi` | [`trucos/`](trucos) |
+| `AC-Rogue-Cheats.asi` | [`plugins/gen/`](plugins/gen) |
 
 **2. Build it and compare.** Since 2.11.0 the same source gives the same file, byte by byte. On Ubuntu 24.04:
 
@@ -26,15 +26,16 @@ sudo apt install gcc-mingw-w64-x86-64 libz-mingw-w64-dev
 sh compila.sh /tmp/check
 ```
 
-It prints the SHA-256 of each file (the debug menu has its own script, `trucos/haz.sh`, and needs an `ACC.exe` to take its landmarks from). They have to be these (2.11.3; the map is the one of 2.11.2, and the red blades, the outfit and the pointer are the same files as in 2.11.0):
+The debug menu and the map are built with `sh plugins/compila.sh`, and the launcher with `sh launcher/compila.sh`. They have to give these (2.11.4, revision 27):
 
 ```
-47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826  AC-Rogue-Red-Blades.asi
-f34565b85cd126626b76f5b5ad8a6d7d9b997d57d996bc7d616aec5a23ed905c  AC-Rogue-Menu-Background.asi
-acfba77b43b5f366f67aa8d8d775a8e7d0a971602d47590dbfd24c7937dcbd9f  AC-Rogue-Templar-Outfit.asi
+0d7fb41a69cdc4b70b24c820c6c14c70c3e3f1542dbaa119b0c79f7268b44f54  RogueOverhaul-Setup.exe
+9917f645cdccdbfc6e77da9c5a40497f3bca8b1f0d5d953d5017e9c53cd939f2  AC-Rogue-Cheats.asi
+4ec89ebd59e032e785d84b54a76e21809a32cd5541befb642e87cc7475bc5fd1  AC-Rogue-Menu-Background.asi
 bac634fdea348df1fb1550575321b1a2c8f5f0d6121684a7b5612593171edc1f  AC-Rogue-Menu-Pointer.asi
-8f6c1a2a690275a901fbf77039b7fed41f387a52766a45f9417df70d0c64ad3c  AC-Rogue-Cheats.asi
 ```
+
+The launcher connects only to GitHub, to ask whether there is a new version, and it checks the SHA-256 that GitHub gives before opening it. It also carries AC5Tools, by 45hgv43whgf, as its author published it: `3e75be8eda15252a6dd2328faa2c5b5637cc811b87b1ff3c18f391c66d9e943b`. It is off until you switch it on.
 
 `AC-Rogue-Sharp-Textures.asi` is older and carries the date it was built, so it is not in `compila.sh`. Build it with:
 
@@ -44,7 +45,7 @@ x86_64-w64-mingw32-gcc -O2 -s -shared -static nitidez.c -o AC-Rogue-Sharp-Textur
 
 Only the date (twice) and the checksum that depends on it change, 8 bytes in all. The published file is `90a927772f5ae39edfd7c0929dd32700fca86d88e7d8cd4888075aa0f1641549`. On 26 December 2026, [5 of 66 engines](https://www.virustotal.com/gui/file/90a927772f5ae39edfd7c0929dd32700fca86d88e7d8cd4888075aa0f1641549) flag it with generic names (ESET, Google, Ikarus and the two of K7), and Nexus holds the two downloads that carry it until it reviews them.
 
-**3. The 2.9.0 and 2.10.0 files.** They carry the date they were built, so they can't come out identical. Built again from [the source of `v2.10.0`](https://github.com/RFC12/Assassins-Creed-Rogue-Overhaul/tree/v2.10.0), only 9 bytes change in each: the date (twice) and the checksum that depends on it. All the code is the same.
+**3. The 2.9.0 and 2.10.0 files.** They carry the date they were built, so they can't come out identical. Built again from [the source of `v2.10.0`](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/tree/v2.10.0), only 9 bytes change in each: the date (twice) and the checksum that depends on it. All the code is the same.
 
 | File | SHA-256 | VirusTotal, 25 December 2026 |
 | --- | --- | --- |
@@ -65,10 +66,10 @@ If you are not comfortable with a file, don't run it: every part works without t
 
 Windows Defender puede marcar algunos complementos de Rogue Overhaul, sobre todo `AC-Rogue-Red-Blades.asi` y `AC-Rogue-Menu-Background.asi`. El `!ml` del final significa que no coinciden con ningún virus conocido: es la suposición de un modelo automático. Le parecen raros porque son pequeños, nuevos, no están firmados y se cargan dentro de un juego, como todos los mods de este tipo.
 
-**No** se conectan a internet, no ejecutan comandos, no arrancan con Windows y no tocan nada fuera del juego. No hace falta que te fíes de mi palabra:
+Los complementos **no** se conectan a internet, no ejecutan comandos, no arrancan con Windows y no tocan nada fuera del juego. No hace falta que te fíes de mi palabra:
 
 1. **Lee el código.** La tabla de arriba dice qué carpeta corresponde a cada archivo.
-2. **Compílalo y compara.** `sh compila.sh /tmp/prueba` da los mismos archivos, byte a byte. Los SHA-256 están arriba. El de texturas nítidas (`nitidez.c`) se compila aparte, con la orden de arriba: solo cambian la fecha y su suma, 8 bytes. El 26 de diciembre de 2026 lo marcan 5 de 66 antivirus con nombres genéricos, y Nexus retiene las dos descargas que lo llevan hasta revisarlas.
+2. **Compílalo y compara.** `sh plugins/compila.sh` y `sh launcher/compila.sh` dan los mismos archivos, byte a byte. Los SHA-256 están arriba. El de texturas nítidas (`nitidez.c`) se compila aparte, con la orden de arriba: solo cambian la fecha y su suma, 8 bytes. El 26 de diciembre de 2026 lo marcan 5 de 66 antivirus con nombres genéricos, y Nexus retiene las dos descargas que lo llevan hasta revisarlas.
 3. **Míralo en VirusTotal.** El 25 de diciembre de 2026, el [mapa y menús](https://www.virustotal.com/gui/file/b0775785cd6b35f14ddaa263bea7aeba61e74b4c590483d9af93ade074587947) de la 2.11.1 no lo marcaba ningún antivirus, y las [espadas rojas](https://www.virustotal.com/gui/file/47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826) solo Microsoft. En la 2.11.2 el mapa y el menú de trucos son nuevos: Microsoft Defender no encontró nada en ellos el 26 de diciembre de 2026. Los archivos están enviados a Microsoft para que los revise.
 
 Si no te quedas tranquilo con un archivo, no lo uses: las demás partes funcionan sin él.

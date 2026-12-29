@@ -1,0 +1,5 @@
+RogueOverhaul-Setup.exe
+__pycache__/
+*.o
+*.res.o
+*.log

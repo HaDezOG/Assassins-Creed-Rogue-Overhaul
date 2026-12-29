@@ -1,0 +1,76 @@
+/* Crouching by hand. MIT License.
+ * The game crouches Shay when he goes into a bush: the bush asks his body for it, and takes it back when he leaves. Body = cap(c), the one that also has the hood.
+ * +0x5d0 asks (it only counts one more), +0x5d8 takes back (one less), +0x600 says whether somebody is asking. The second argument means "and hidden": here it is always 0,
+ * so he moves the same way, but guards can still see him, from nearer: the game already multiplies their sight by a number of its own while somebody is asking.
+ * Everything is a count, so a real bush and this one never get in each other's way. Nothing is ever asked twice. */
+static struct { Q h, c; int si, nivel; float *vista[5], v0[5]; int quitaV; } aga = { .nivel = 1 };
+static volatile LONG agaPide, agaTapado, agaDentro; /* and inside a real bush, where it whistles */ /* on a wall or in a bush the game uses those buttons for something else */ static volatile ULONGLONG agaCorre, agaRapido, agaPelea; /* asked to run upright, asked to run crouched, in a fight */
+#define AGA_PELEA (GetTickCount64() - agaPelea < 600)
+ static const float AGA_F[3] = { 1, .65f, .4f };
+#define AGA(h, o) (*(Q **)(h))[(o) / 8]
+static int agaCuenta(Q h) { /* where the count is, read from the three pieces of code themselves; 0 if they are not the ones known */
+  static Q vt; static int d; Q v = 0, f[3]; B a[3][9]; SIZE_T r; int i, z; if (!leeq(h, &v) || !v) return 0; if (v == vt) return d; vt = v; d = 0;
+  static const int O[3] = { 0x5d0, 0x5d8, 0x600 }; for (i = 0; i < 3; i++) if (!leeq(v + O[i], f + i) || !ReadProcessMemory(GetCurrentProcess(), (void *)f[i], a[i], 9, &r) || r != 9) return 0;
+  if (a[0][0] != 0xff || a[0][1] != 0x81 || a[0][6] != 0x84 || a[0][7] != 0xd2 || a[1][0] != 0x8b || a[1][1] != 0x81 || a[2][0] != 0x33 || a[2][1] != 0xc0 || a[2][2] != 0x39 || a[2][3] != 0x81) { nota("Crouch: this body works in another way, left alone"); return 0; }
+  z = *(int *)(a[0] + 2); if (z != *(int *)(a[1] + 2) || z != *(int *)(a[2] + 4) || z < 0x100 || z > 0x4000) return 0; nota("Crouch: ready"); return d = z; }
+/* the number that multiplies the sight of the guards: mov rax,[x] / mov rcx,[rax+830] / mulss xmm6,[rcx+dc], only once in the whole game */
+static Q agaDonde; static void agaBusca(const B *t, SIZE_T n) { static const B P[] = { 0x48, 0x8b, 0x88, 0x30, 8, 0, 0, 0xf3, 0x0f, 0x59, 0xb1, 0xdc, 0, 0, 0 }; const B *p = t + 7, *e = t + n - 15; int k = 0; Q g = 0;
+  while (p < e && (p = memchr(p, 0xb1, e - p))) { const B *q = p - 10; if (q - 7 >= t && q + 15 <= t + n && !memcmp(q, P, 15) && q[-7] == 0x48 && q[-6] == 0x8b && q[-5] == 5) { k++; g = (Q)q + *(int *)(q - 4); } p++; }
+  agaDonde = k == 1 ? g : 0; nota("Crouch: sight of the guards %s", agaDonde ? "found" : "not found, it stays as the game has it"); }
+static void agaBuscaVel(const B *, SIZE_T);
+static void agaPrepara(void) { const B *m = (const B *)GetModuleHandleA(0); const IMAGE_NT_HEADERS *n = (const void *)(m + ((const IMAGE_DOS_HEADER *)m)->e_lfanew); const IMAGE_SECTION_HEADER *s = IMAGE_FIRST_SECTION(n); agaBusca(m + s->VirtualAddress, s->Misc.VirtualSize); agaBuscaVel(m + s->VirtualAddress, s->Misc.VirtualSize); }
+/* the ones beside it are the same thing for a guard who is looking for him or fighting him: without them, crouching would do nothing once they are after him. The last one is a distance that is added */
+static const int AGA_O[5] = { 0xdc, 0xd8, 0xe0, 0xe4, 0xe8 };
+static void agaVista(int si) { Q a, b; float v; int i, n = 0; if (aga.quitaV) { if (si && aga.nivel == aga.quitaV - 1) return; for (i = 0; i < 5; i++) if (aga.vista[i] && *aga.vista[i] == aga.v0[i] * AGA_F[aga.quitaV - 1]) *aga.vista[i] = aga.v0[i]; memset(aga.vista, 0, sizeof aga.vista); aga.quitaV = 0; }
+  if (!si || !aga.nivel || !agaDonde || !leeq(agaDonde, &a) || !a || !leeq(a + 0x830, &b) || !b) return;
+  for (i = 0; i < 5; i++) { SIZE_T r = 0; if (!ReadProcessMemory(GetCurrentProcess(), (void *)(b + AGA_O[i]), &v, 4, &r) || r != 4 || !(v > (i == 4 ? .01f : .05f) && v < (i == 4 ? 80.f : 4.f))) { static int d; if (d++ < 5) nota("Crouch: sight number %x is %g, left alone", AGA_O[i], v); continue; } aga.vista[i] = (float *)(b + AGA_O[i]); aga.v0[i] = v; *aga.vista[i] = v * AGA_F[aga.nivel]; n++; }
+  if (n) { static int k; aga.quitaV = aga.nivel + 1; if (k++ < 3) nota("Crouch: guards' sight x%.2f (they have %.2f %.2f %.2f %.2f %.2f)", AGA_F[aga.nivel], aga.v0[0], aga.v0[1], aga.v0[2], aga.v0[3], aga.v0[4]); } }
+/* h: his body, c: him. puede: nothing going on that would make it wrong */
+static void agaSigue(Q h, Q c, int puede, ULONGLONG t) { int d = h ? agaCuenta(h) : 0, n = d ? *(volatile int *)(h + d) : 0; LONG p = InterlockedExchange(&agaPide, 0); static ULONGLONG tp; if (p) tp = t; else if (tp && t - tp < 600) p = 1; else tp = 0; /* asked in the middle of a step where he can't: it waits a moment for him */
+  if (aga.si && (h != aga.h || c != aga.c || n < 1)) { nota("Crouch: somebody else now, forgotten"); aga.si = 0; } /* the other body went away with its count */
+  if (!d) { agachado = aga.si = 0; agaVista(0); return; }
+  if (aga.si && (p || !puede || t - agaCorre < 160)) { tp = 0; ((void (*)(Q, B))AGA(h, 0x5d8))(h, 0); aga.si = 0; nota("Crouch: up (%s), %d left", p ? "asked" : puede ? "running" : "scene or helm", *(volatile int *)(h + d)); }
+  else if (!aga.si && p && puede) { tp = 0; ((void (*)(Q, B))AGA(h, 0x5d0))(h, 0); aga.si = 1; aga.h = h; aga.c = c; nota("Crouch: down, %d asking", *(volatile int *)(h + d)); }
+  agachado = aga.si; agaDentro = *(volatile int *)(h + d) > (aga.si ? 1 : 0); agaVista(aga.si); }
+
+/* Running crouched. His steps come from his animations, and the game has a function that makes those of one person faster: he goes faster with his own steps, against the same walls, and his feet don't slide.
+   It aims at AGA_MS metres a second, little by little */
+#define AGA_MS 2.5f
+static Q agaF[3]; /* his animations, make them faster, how fast they are */
+static Q agaUno(const B *t, SIZE_T n, const char *p, const char *m, int k, int raro) { const B *q = t, *e = t + n - k; Q r = 0; int c = 0, i; while (q < e && (q = memchr(q, (B)p[raro], e - q))) { const B *z = q - raro; q++; if (z < t) continue; for (i = 0; i < k && (m[i] == '?' || z[i] == (B)p[i]); i++); if (i == k) { c++; r = (Q)z; } } return c == 1 ? r : 0; }
+static void agaBuscaVel(const B *t, SIZE_T n) {
+  agaF[0] = agaUno(t, n, "\x48\x8b\x51\x08\x48\x85\xd2\x74\x09\x48\x83\xc1\x18\xe9\0\0\0\0\x33\xc0\xc3", "xxxxxxxxxxxxxx????xxx", 21, 2);
+  agaF[1] = agaUno(t, n, "\x48\x89\x5c\x24\x10\x48\x89\x6c\x24\x18\x48\x89\x7c\x24\x20\x41\x54\x48\x83\xec\x20\x0f\xb7\x05\0\0\0\0\x45\x33\xe4\x4c\x8b\xd1\x44\x3b\xc0\x74\x21", "xxxxxxxxxxxxxxxxxxxxxxxx????xxxxxxxxxxx", 39, 32);
+  agaF[2] = agaUno(t, n, "\x48\x83\xec\x28\xe8\0\0\0\0\x48\x85\xc0\x75\x0d\xf3\x0f\x10\x05\0\0\0\0\x48\x83\xc4\x28\xc3\xf3\x0f\x10\x00\x48\x83\xc4\x28\xc3", "xxxxx????xxxxxxxxx????xxxxxxxxxxxxxx", 36, 13);
+  nota("Crouch: running crouched %s", agaF[0] && agaF[1] && agaF[2] ? "available" : "not available"); }
+static struct { float f, puesta, propia, total, dp, dt_, base; V4 p, meta; ULONGLONG t, tp; int hay; } agaV = { .f = 1, .puesta = 1, .propia = 1.4f, .base = 1.4f };
+static void agaPonVel(Q h, float f) { Q o, g; int k; static int dice; if (!agaF[0] || !agaF[1] || !agaF[2] || !leeq(h - 0x1f0 + 0x1e8, &o) || !o || !(g = ((Q (*)(Q))agaF[0])(o))) return;
+  for (k = 0; k < 2; k++) { float y = ((float (*)(Q, int, int))agaF[2])(g, k, 0); if (fabsf(y - f) < .004f) continue; ((void (*)(Q, float, int, int, int))agaF[1])(g, f, k, 0, 0); if (dice < 12 && f > 1.3f) { dice++; nota("Crouch: steps of layer %d were x%.2f, now x%.2f", k, y, ((float (*)(Q, int, int))agaF[2])(g, k, 0)); } } agaV.puesta = f; }
+/* His steps alone don't take him any further: seen in the game, 1.4 m/s whatever they are told. So each picture he is also moved a bit more along the way he has just moved by himself.
+   Never more than his own step, never towards a wall and never where there is no ground: against a wall he doesn't move by himself, and then there is nothing to add. Returns 1 and where to put him */
+static int agaAnda(Q h, V4 p, ULONGLONG t, V4 *da) { float dt, meta, dx, dy, d; int corre; if (!h) return 0; if (!agachado) { if (agaV.puesta != 1) agaPonVel(h, 1); agaV.f = 1; agaV.hay = 0; agaV.tp = 0; agaV.propia = agaV.base; agaV.t = t; return 0; }
+  dt = agaV.t && t > agaV.t && t - agaV.t < 500 ? (t - agaV.t) / 1000.f : .016f; agaV.t = t; dx = agaV.hay ? p.x - agaV.p.x : 0; dy = agaV.hay ? p.y - agaV.p.y : 0; d = sqrtf(dx * dx + dy * dy); if (d > .3f) { d = dx = dy = 0; agaV.tp = 0; } agaV.p = p; agaV.hay = 1;
+  if (!agaV.tp) { agaV.tp = t; agaV.dp = agaV.dt_ = 0; } else { agaV.dp += d; if (t - agaV.tp >= 180) { float s = 1000.f / (t - agaV.tp), v = agaV.dp * s; if (v < 6) { agaV.propia += (v - agaV.propia) * .5f; agaV.total = (agaV.dp + agaV.dt_) * s; } agaV.tp = t; agaV.dp = agaV.dt_ = 0; } }
+  corre = t - agaRapido < 200; meta = 1; if (corre) { float v = agaV.propia > 1 ? agaV.propia : 1; meta = AGA_MS / v; if (meta < 1) meta = 1; if (meta > 1.9f) meta = 1.9f; }
+  agaV.f += (meta - agaV.f) * (dt * 5 > 1 ? 1 : dt * 5); if (fabsf(agaV.f - meta) < .01f) agaV.f = meta; agaPonVel(h, corre && agaV.f > 1.02f ? agaV.f > 1.6f ? 1.6f : agaV.f : 1);
+  if (corre) { static ULONGLONG tn; static int k; if (t - tn > 2500 && k < 60) { tn = t; k++; nota("Crouch: running, x%.2f, %.1f m/s, %.1f of his own", agaV.f, agaV.total, agaV.propia); } }
+  if (agaV.f < 1.02f || d < .002f) return 0; *da = p; d = agaV.f - 1; if (d > .9f) d = .9f; da->x += dx * d; da->y += dy * d; return 1; }
+static void agaPuesto(V4 p) { float x = p.x - agaV.p.x, y = p.y - agaV.p.y; agaV.dt_ += sqrtf(x * x + y * y); agaV.p = p; } /* he was moved: the next look starts from here */
+
+/* The buttons. A long press for A, B and X, so a tap still does what it always did; a tap for the left trigger, so aiming stays the same; R3 with the right trigger held */
+enum { AGA_B, AGA_A, AGA_X, AGA_LT, AGA_R3, AGA_NO, AGA_N };
+typedef struct { int abajo, usado, fuera, eco, modo, libre; DWORD t, te; } Boton;
+/* baja: pressed now. otro: something else that makes it a combination. gatillo: running, where the button also has its own use. Returns 1 to hide it from the game, 2 to press it for the game, 0 to leave it as it is */
+/* In a fight these buttons block and strike, and there a late tap is a lost fight: nothing is hidden, it only counts how long it is held. The same while he runs or when he can't crouch yet */
+static DWORD agaUlt; static int agaHubo; /* some controllers reach the game two ways at once: one press, one change */
+static int agaDa(DWORD desde, DWORD t) { if (agaHubo && ((int)(agaUlt - desde) >= -120 || t - agaUlt < 120)) return 0; agaHubo = 1; agaUlt = t; InterlockedExchange(&agaPide, 1); return 1; }
+static int agaBoton(Boton *b, int modo, int baja, int otro, int gatillo, int ok, DWORD t) { if (b->modo != modo) { *b = (Boton){ .modo = modo, .fuera = baja }; }
+  if (b->eco && (t - b->te >= 65 || baja)) b->eco = 0;
+  if (!baja) { int corto = b->abajo && !b->usado && !b->fuera && !b->libre, r = 0; if (corto && modo == AGA_LT && t - b->t < 250 && ok) agaDa(b->t, t); if (corto && modo < AGA_LT) { b->eco = 1; b->te = t; } b->abajo = b->usado = b->fuera = b->libre = 0; if (b->eco) r = 2; return r; }
+  if (b->fuera) return 0;
+  if (!b->abajo) { b->abajo = 1; b->usado = b->libre = 0; b->t = t;
+    if (agachado && modo < AGA_LT) { if (agaDentro) { b->fuera = 1; return 0; } b->usado = 1; agaDa(t, t); if (AGA_PELEA) b->libre = 1; return !b->libre; } /* down already: the same button gets him up at once, whatever else is pressed */
+    if (modo < AGA_LT && !otro && (AGA_PELEA || gatillo || !ok)) { b->libre = 1; return 0; }
+    if (!ok || otro) { b->fuera = 1; return 0; } if (modo == AGA_R3) { b->usado = 1; agaDa(t, t); return 1; } }
+  if (b->libre) { if (otro && !b->usado) b->fuera = 1; else if (ok && !b->usado && t - b->t >= (AGA_PELEA ? 500 : 350)) { b->usado = 1; agaDa(b->t, t); } return 0; }
+  if (b->usado) return 1; if (otro || !ok) { b->fuera = 1; return 0; } if (modo == AGA_LT) return 0; if (t - b->t >= 350) { b->usado = 1; agaDa(b->t, t); } return 1; }
