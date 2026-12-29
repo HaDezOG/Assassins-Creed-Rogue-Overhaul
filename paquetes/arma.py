@@ -2,7 +2,7 @@
 """The three packages to copy and replace: Light, Standard and Experimental.
 python3 paquetes/arma.py folder-with-AC-Rogue-Templar-Outfit out-folder"""
 import sys, zipfile, hashlib, pathlib
-R = pathlib.Path(__file__).resolve().parent.parent; P = R/'payload'; leeme = R/'paquetes/LEEME.txt'; traje, sale = map(pathlib.Path, sys.argv[1:3]); NEXUS = 'nexus' in sys.argv[3:] # there the sharp textures are a file of their own; V = '2.11.5-r30'
+R = pathlib.Path(__file__).resolve().parent.parent; P = R/'payload'; leeme = R/'paquetes/LEEME.txt'; traje, sale = map(pathlib.Path, sys.argv[1:3]); NEXUS = 'nexus' in sys.argv[3:]; V = '2.11.5-r30' # Nexus: the sharp textures are a file of their own there
 BASE = ['AC-Rogue-Cheats.asi', 'AC-Rogue-Menu-Background.asi', 'AC-Rogue-Menu-Background.ini', 'AC-Rogue-Menu-Background-Story.jpg', 'AC.Rogue.PatchFix.asi', 'AC.Rogue.PatchFix.ini']
 MAS = ['AC-Rogue-Controller.asi', 'AC-Rogue-Menu-Pointer.asi', 'AC-Rogue-Menu-Pointer.ini', 'AC-Rogue-Sharp-Textures.asi', 'AC-Rogue-Sharp-Textures.ini']
 LLEVA = {1: 'FPS-Ultrawide-HUD-Maps-DebugMenu', 2: 'Light-Controller-Textures-RedBlades-Characters-Crouch-Whistle', 3: 'Standard-ClimbAnything-TemplarOutfit'}
