@@ -286,6 +286,10 @@ This revision was corrected with what happened while playing it: crashes, missio
 
 If it closes, open an [issue](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues) with your Windows, your graphics card, where you bought the game, whether it was a new or an old save, and these files from `plugins`: `AC-Rogue-Session.log`, `AC-Rogue-Cheats.log` and `AC.Rogue.PatchFix.log`. "It works for me" helps too.
 
+### More projects on the way
+
+Rogue Overhaul is the first of several. I am trying the same with other games, and I will share them here when they work. If you like this kind of project, you can [support me](docs/support.md). The mods stay free for everyone, with or without it.
+
 <a name="en-trust"></a>
 
 ### Why trust it
@@ -691,6 +695,10 @@ Esta revisión se corrigió con lo que pasó al jugarla: cierres, misiones que n
 3. Agacharte, silbar, abrir un cofre, empezar una misión y tomar el timón.
 
 Si se cierra, abre un [issue](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues) con tu Windows, tu tarjeta gráfica, dónde compraste el juego, si la partida era nueva o vieja, y estos archivos de `plugins`: `AC-Rogue-Session.log`, `AC-Rogue-Cheats.log` y `AC.Rogue.PatchFix.log`. Un «a mí me funciona» también ayuda.
+
+### Vienen más proyectos
+
+Rogue Overhaul es el primero de varios. Estoy probando lo mismo con otros juegos y los compartiré aquí cuando funcionen. Si te interesa este tipo de proyectos, no dudes en [apoyarme](docs/support.md#español). Los mods siguen siendo gratis para todos, con apoyo o sin él.
 
 <a name="es-trust"></a>
 
