@@ -262,6 +262,7 @@ The animation of the game goes at 1.4 m/s whatever speed it is told. So he is mo
 | Version | What came |
 | --- | --- |
 | **2.11.5** | The whistle of the game itself, that calls the guards nearby and works while hanging. The crouch button gives way to missions, the helm, chests and points. Red blades that stay red. A start that protects itself. Three packages: Light, Standard and Experimental |
+| **2.11.6** | The game no longer closes on starting with ReShade and the Ubisoft overlay. Whole health bars. A launcher that finds the saves of Ubisoft Connect and explains more crashes. [Known problems](docs/problems.md) |
 | **2.11.4** | The launcher, mods by other authors with a switch, saves that come back by themselves, crouching, the game language and exit from the menu |
 | **2.11.3** | The debug menu no longer closes the game in versions of it other than the one it was made with |
 | **2.11.2** | The map, the HUD and the menus work again on a clean game |
@@ -672,6 +673,7 @@ La animación del juego va a 1,4 m/s, se le diga la velocidad que se le diga. As
 | Versión | Qué llegó |
 | --- | --- |
 | **2.11.5** | El silbido del propio juego, que atrae a los guardias cercanos y funciona colgado. El botón de agacharse cede el paso a misiones, timón, cofres y puntos. Espadas rojas que no vuelven a las normales. Un arranque que se protege solo. Tres paquetes: Light, Standard y Experimental |
+| **2.11.6** | El juego ya no se cierra al arrancar con ReShade y el overlay de Ubisoft. Barras de salud enteras. Un launcher que encuentra las partidas de Ubisoft Connect y explica más cierres. [Problemas conocidos](docs/problems.md) |
 | **2.11.4** | El launcher, mods de otros autores con interruptor, partidas que vuelven solas, agacharse, y el idioma del juego y salir desde el menú |
 | **2.11.3** | El menú debug ya no cierra el juego en versiones distintas a la que se usó para hacerlo |
 | **2.11.2** | El mapa, el HUD y los menús vuelven a funcionar en un juego limpio |

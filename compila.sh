@@ -1,5 +1,6 @@
 #!/bin/sh
 # Builds the small plugins from their source. Same compiler, same bytes: the files have no date inside, so anybody can check them.
+# These two have not changed since revision 29, so they keep its version and the same bytes. The version of each file is in MANIFEST.json, inside the packages.
 # Compiler of the published files: x86_64-w64-mingw32-gcc 13-win32 (Ubuntu 24.04, package gcc-mingw-w64-x86-64). The debug menu, the map and the launcher have their own: plugins/compila.sh and launcher/compila.sh
 set -e; cd "$(dirname "$0")"; S=${1:-.}; V="2.11.4 Revision 29"; N=2,11,4,29
 hace() { # source name description extra

@@ -109,12 +109,13 @@ static void cuidaCap(Q c) { static ULONGLONG tl, tq, tp, tc, te, ts, tn, tv, tb,
 #ifdef LAB
   { static int antes; if (trig != antes) nota("hood reasons %d (v%.1f)", trig, vel_); antes = trig; }
 #endif
-  q = esc ? quiero[T_CCIN] : capucha != 1 ? capucha == 2 : ((Q (*)(Q))D(92))(objeto) ? quiero[T_CTIM] : trig; q = q != 0;
+  /* Always on means always: with the switch for scenes, going aboard took it down and put it back with his hands (reported by BigJubs) */
+  q = esc ? quiero[T_CCIN] || capucha == 2 : capucha != 1 ? capucha == 2 : ((Q (*)(Q))D(92))(objeto) ? quiero[T_CTIM] : trig; q = q != 0;
   if (mano == 2 && q && !antesQ) mano = 0; antesQ = q; if (mano && !esc) q = mano == 1; /* in a scene only its own switch counts */ if (gesto.t || puesta(h) == q) { tMal = 0; return; }
   /* Seen in the game: he ran, stopped to aim, and in the middle of it his hands went to the hood; and with short runs, up and down every second. While he aims, and a moment after, his hands stay on the weapon;
      and it never goes down right after going up. Crouching always puts it on at once, and so does whatever is done by hand */
   if (!mano && !esc && !(q && agachado) && (HACE(tApunta, 1500) || (!q && HACE(tGesto, 5000)))) return; tGesto = t;
-  { static int nn, uq = -1; if (nn < 80 && uq != q * 2 + esc) { uq = q * 2 + esc; nn++; nota("hood %s: reasons %d, scene %d, hand %d", q ? "up" : "down", trig, esc, mano); } } if (ponCap(h, q, esc)) tMal = 0; else if (!tMal) tMal = t; else if (t - tMal > 250) { ponCap(h, q, 1); tMal = 0; } } /* hanging from a wall he has no free hands */
+  { static int nn, uq = -1; if (nn < 80 && uq != q * 2 + esc) { uq = q * 2 + esc; nn++; nota("hood %s: reasons %d, scene %d, hand %d", q ? "up" : "down", trig, esc, mano); } } if (ponCap(h, q, esc || (capucha == 2 && !mano))) tMal = 0; else if (!tMal) tMal = t; else if (t - tMal > 250) { ponCap(h, q, 1); tMal = 0; } } /* hanging from a wall he has no free hands */
 
 static int escondido(Q c) { unsigned v[16]; return estados(c, v) && v[0] >> 7 & 1; } /* in a bush, a haystack...: seen in game, on when going in and off when coming out */
 /* only with [Debug] States=1: which of his states change, to find new ones */

@@ -260,7 +260,7 @@ static void trabaja(void){
  int r=puerta(&pt,t,pausa,c,e,valid,valid?pos.x:0,valid?pos.y:0,nRegion); esperaMov=pt.g.player!=0;
  if(pt.nuevo){ EnterCriticalSection(&cs); cf=ci; LeaveCriticalSection(&cs); nota(pt.g.player?"Campaign: player detected, waiting for movement; world edits OFF":"Campaign: player gone, world edits OFF"); if(!pt.g.player) agachado=0; }
  if(!r){ crouchReady=0;tViva=0;eU=cU=vC=vU=0; return; }
- if(pt.abre){ nota("Campaign: movement confirmed, world edits ON"); if(!pt.vuelve) agaVuelve=1; /* another place, not back from the map */ }
+ if(pt.abre){ arrLlega(); nota("Campaign: movement confirmed, world edits ON"); if(!pt.vuelve) agaVuelve=1; /* another place, not back from the map */ }
  ticks++; tViva=t; if(raiz&&t-tRaiz>3000) raiz=0; eU=e; cU=c; vU=vC=0; leeq(e,&vU); leeq(c,&vC);
  if(__builtin_setjmp(salta)){ sigueDib(); if(hiloEs){ *hiloEs=hiloEra; hiloEs=0; } { char z[400]; int l=0,i; for(i=0;i<nPila;i++) l+=snprintf(z+l,400-l," %llx",pilaF[i]-BASE); nota("  from%s | %llx %llx %llx %llx",z,regF[0],regF[1],regF[2],regF[3]); } if(culpa>=0&&culpa<64&&(roto[culpa]+=nIgual?1:3)>=3){ /* in a version of the game that was not tried, the first failure is enough */ nota("Turned off by itself: %s (it failed, last at %llx)",culpa<NT?NOM[culpa]:PARTE[culpa-NT],dondeF-BASE); if(culpa<NT) quiero[culpa]=0; } else nota("Something failed at %llx doing %s, trying again",dondeF-BASE,culpa<0?"?":culpa<NT?NOM[culpa]:PARTE[culpa-NT]); culpa=-1; return; } dentro=1; Q ee=e;
  if(fallos<300){
