@@ -128,8 +128,9 @@ static volatile ULONGLONG tTecla, tMando; static void stanceKeys(BYTE *b) { { in
 /* m: the button of each choice, in the numbers of this controller. Returns the buttons as the game should see them */
 static DWORD agaMando(Boton *s, DWORD b, int lt, int rt, const DWORD m[5], int ok) { int modo = stanceMode, baja, otro, r; DWORD k; b = prGuion(b, m[AGA_B]); if (modo < 0 || modo >= AGA_NO) return b; k = m[modo]; baja = modo == AGA_LT ? lt > 100 : (b & k) != 0;
   /* With the menu open, and until the button that closed it is let go, nothing is his: closing it with the crouch button made him whistle (29 December 2026) */
-  if (abierto || tapaM) { *s = (Boton){ .modo = modo, .fuera = baja }; agaCuelgaBoton(s, -1, 0, 0); return b; }
+  if (abierto || tapaM) { *s = (Boton){ .modo = modo, .fuera = baja }; agaCuelgaBoton(s, -1, 0, 0); puBoton(s, 0, 0, -1, 0, 0); return b; }
   otro = modo == AGA_R3 ? rt <= 100 : (b & ~k & ~0xC0u) || (modo == AGA_LT && rt > 40) || (modo != AGA_LT && lt > 40);
+  if (modo == AGA_B && useStance && (r = puBoton(s, puLee(), s->abajo || s->fuera, baja, otro || AGA_PELEA, GetTickCount())) >= 0) { *s = (Boton){ .modo = modo, .fuera = baja }; return r == 3 ? b | k : b; }
   if (modo == AGA_B && (r = agaCuelgaBoton(s, baja, otro, GetTickCount())) >= 0) return r == 1 ? b & ~k : r == 3 ? b | k : b;
   r = agaBoton(s, modo, baja, otro, rt > 40, ok, GetTickCount()); return r == 1 ? b & ~k : r == 2 ? b | k : r == 3 ? b | m[AGA_B] : b; }
 /* Start and Back wait a moment, in case they come together to open the menu. A quick tap reaches the game a bit later */

@@ -83,7 +83,12 @@ static void agaPuesto(V4 p) { float x = p.x - agaV.p.x, y = p.y - agaV.p.y; agaV
 
 /* The buttons. A long press for A, B and X, so a tap still does what it always did; a tap for the left trigger, so aiming stays the same; R3 with the right trigger held */
 enum { AGA_B, AGA_A, AGA_X, AGA_LT, AGA_R3, AGA_NO, AGA_N };
-typedef struct { int abajo, usado, fuera, eco, modo, libre, sil, ok0; DWORD t, te; } Boton;
+typedef struct { int abajo, usado, fuera, eco, modo, libre, sil, ok0; DWORD t, te, pasa; int paso; } Boton;
+/* What needs him on his feet: the helm, a chest, a body, a door. The game asks to hold the same button for all of them, so when holding it has got him up, the same press goes on to the game, once he is standing.
+   By the helm and by the doors, known places, it doesn't wait to see whether it was a tap */
+static volatile int agaLugar; /* by one of those places, or the game has something on the screen for it */
+#define AGA_DEPIE 220
+#define AGA_PASA(b, t) ((b)->pasa && !agachado && (t) - (b)->pasa >= AGA_DEPIE && (agaLugar || (t) - (b)->t >= AGA_TOQUE + 150))
 /* B by default: a short tap and he crouches. If it is held, the game gets it, so looting and the rest stay the same. A and X hit and jump with a tap: those are held.
    Crouched, the same button: a tap gets him up; standing still, a tap whistles and holding it gets him up.
    baja: pressed now. otro: something else that makes it a combination. gatillo: running. ok: 1 he can now, 2 he will in a moment, 0 he can't (a wall, a scene, the helm).
@@ -98,20 +103,22 @@ static int agaDa(DWORD desde, DWORD t) { if (agaHubo && ((int)(agaUlt - desde) >
 #define AGA_OTRA 2500
 static volatile DWORD agaSilbo; static int agaBoton(Boton *b, int modo, int baja, int otro, int gatillo, int ok, DWORD t) { int toque = modo == AGA_B && agaToca; if (b->modo != modo) { *b = (Boton){ .modo = modo, .fuera = baja }; }
   if (b->eco == 1 && (t - b->te >= 65 || baja)) b->eco = 0; if (b->eco == 2 && (t - b->te >= (agaSilbaSi > 1 ? 110 : 240) || baja)) b->eco = 0;
+  if (b->eco == 3 && ((int)(t - b->te) >= 110 || baja)) b->eco = 0;
   if (!baja) { int corto = b->abajo && !b->usado && !b->fuera, r = 0;
+    if (b->abajo && b->usado && b->pasa && !b->paso && agaLugar) { b->eco = 3; b->te = b->pasa + AGA_DEPIE; if ((int)(t - b->te) > 0) b->te = t; } /* only a tap, and there is something to do here: once he is up it is given to the game */
     if (corto && modo == AGA_LT && !b->libre && t - b->t < 250 && ok == 1) agaDa(b->t, t);
     if (corto && modo < AGA_LT) { if (b->sil) { if (AGA_QUIETO) { InterlockedExchange(&agaSilba, 1); agaSilbo = t ? t : 1; if (!siF) { b->eco = 2; b->te = t; } } else agaDa(b->t, t); }
       else if (toque) { if (t - b->t < AGA_TOQUE && b->ok0 && ok && !AGA_PELEA) agaDa(b->t, t); } else if (!b->libre) { b->eco = 1; b->te = t; } }
-    b->abajo = b->usado = b->fuera = b->libre = b->sil = 0; if (b->eco == 1) r = 2; if (b->eco == 2 && t - b->te >= (agaSilbaSi > 1 ? 0 : 140)) r = 3; return r; }
+    b->abajo = b->usado = b->fuera = b->libre = b->sil = 0; b->pasa = 0; b->paso = 0; if (b->eco == 3 && (int)(t - b->te) >= 0) r = 2; if (b->eco == 1) r = 2; if (b->eco == 2 && t - b->te >= (agaSilbaSi > 1 ? 0 : 140)) r = 3; return r; }
   if (b->fuera) return 0;
   if (!b->abajo) { b->abajo = 1; b->usado = b->libre = b->sil = 0; b->t = t; b->ok0 = ok;
-    if (agachado && modo < AGA_LT) { if (agaDentro) { b->fuera = 1; return 0; } if (agaSilbaSi && !otro && !gatillo && !AGA_PELEA && AGA_QUIETO && !(agaSilbo && t - agaSilbo < AGA_OTRA && t - agaSilbo > 120)) { b->sil = 1; return 1; }
-      b->usado = 1; agaDa(t, t); if (AGA_PELEA) b->libre = 1; return !b->libre; } /* down already and moving: the same button gets him up at once, whatever else is pressed */
+    if (agachado && modo < AGA_LT) { if (agaDentro) { b->fuera = 1; return 0; } if (agaSilbaSi && !agaLugar && !otro && !gatillo && !AGA_PELEA && AGA_QUIETO && !(agaSilbo && t - agaSilbo < AGA_OTRA && t - agaSilbo > 120)) { b->sil = 1; return 1; }
+      b->usado = 1; b->pasa = t ? t : 1; agaDa(t, t); if (AGA_PELEA) b->libre = 1; return !b->libre; } /* down already and moving: the same button gets him up at once, whatever else is pressed */
     if (modo < AGA_LT && !otro && (AGA_PELEA || gatillo || ok != 1)) { b->libre = 1; return 0; }
     if (ok != 1 || otro) { b->fuera = 1; return 0; } if (modo == AGA_R3) { b->usado = 1; agaDa(t, t); return 1; } }
-  if (b->sil) { if (t - b->t >= AGA_TOQUE) { b->sil = 0; b->usado = 1; agaDa(b->t, t); } return 1; }
+  if (b->sil) { if (t - b->t >= AGA_TOQUE) { b->sil = 0; b->usado = 1; b->pasa = t; agaDa(b->t, t); } return 1; }
   if (b->libre) { if (otro && !b->usado) b->fuera = 1; else if ((!toque || AGA_PELEA) && ok == 1 && !b->usado && t - b->t >= (AGA_PELEA ? 500 : 350)) { b->usado = 1; agaDa(b->t, t); } return 0; }
-  if (b->usado) return 1; if (otro || ok != 1) { b->fuera = 1; return 0; } if (modo == AGA_LT) return 0; if (toque) return t - b->t < AGA_TOQUE; if (t - b->t >= 350) { b->usado = 1; agaDa(b->t, t); } return 1; }
+  if (b->usado) { if (AGA_PASA(b, t)) { b->paso = 1; return 0; } return 1; } if (otro || ok != 1) { b->fuera = 1; return 0; } if (modo == AGA_LT) return 0; if (toque) return t - b->t < AGA_TOQUE; if (t - b->t >= 350) { b->usado = 1; agaDa(b->t, t); } return 1; }
 /* The button while he hangs. -1: the usual applies. 0 as it is, 1 hidden from the game, 3 pressed for the game.
    Moving the stick or holding it a moment: it is the button of the game, and it lets go */
 static volatile LONG reclama; static volatile ULONGLONG reHay;
