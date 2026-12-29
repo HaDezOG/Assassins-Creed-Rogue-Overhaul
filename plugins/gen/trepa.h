@@ -5,7 +5,7 @@
 typedef int (*TrRayo)(V4 a, V4 d, float dist, V4 *da); enum { TR_NADA, TR_SUBE, TR_ARRIBA, TR_JUEGO, TR_SUELTA };
 #define TR_PASO 2.4f
 #define TR_PEGADO .45f
-static struct { int on, era2; ULONGLONG t, t0, quieto, tm; V4 p, m, d; float z0, fuera; } tr; static volatile ULONGLONG trCorre; /* free run held */
+static struct { int on, era2; ULONGLONG t, t0, quieto, tm; V4 p, m, d; float z0, fuera; } tr; static volatile ULONGLONG trCorre, trAnda; /* free run held */
 static V4 trGira(V4 d, float a) { V4 r = { d.x * cosf(a) - d.y * sinf(a), d.x * sinf(a) + d.y * cosf(a), 0, 0 }; return r; }
 /* the wall in front, the nearest of three looks */
 static int trPared(TrRayo f, V4 p, V4 d, float alto, float dist, V4 *dir, V4 *hit) { static const float A[3] = { 0, .5f, -.5f }; int i, si = 0; float m = 1e9f; V4 a = p; a.z += alto; for (i = 0; i < 3; i++) { V4 q = trGira(d, A[i]), h; float l; if (!f(a, q, dist, &h)) continue; l = sqrtf((h.x - a.x) * (h.x - a.x) + (h.y - a.y) * (h.y - a.y)); if (l < m - (i ? .15f : 0)) { m = l; *dir = q; *hit = h; si = 1; } } return si; }
@@ -30,5 +30,5 @@ static int vivo(void); static volatile LONG abierto; static Q trMundo; static in
 static int cine(int); static void trepaJuego(Q c, ULONGLONG t) { V4 p = donde(c), mira = { 0, 0, 0, 0 }, da; float *f = (float *)(c + 0x30), l; Q at = 0; B dos = 0; Q o; int r, corre = t - trCorre < 200, puede; static float z0; if (!leeq(c + 0x70, &trMundo) || !trMundo) return; mira.x = f[0]; mira.y = f[1]; l = sqrtf(mira.x * mira.x + mira.y * mira.y); if (l < .2f) return; mira.x /= l; mira.y /= l;
   if (poTabla && leeq(poTabla, &o) && o) { SIZE_T k; if (!ReadProcessMemory(GetCurrentProcess(), (void *)(o + 0x108 + 2), &dos, 1, &k)) dos = 0; } if (!leeq(c + 0x18, &at)) at = 0;
   puede = (tr.on || !at) && !agachado && !peleando(c) && cine(0) <= 0 && poAhora != PO_CAMAROTE && !poAlTimon && vivo() && !abierto; if (!tr.on) z0 = p.z;
-  r = trTic(trRayo_, p, mira, corre && t - agaPalanca < 200, corre, puede, dos != 0, poAhora == PO_COLGADO || dos ? 700 : 450, t, &da); if (r == TR_NADA) return; tSalvo = t + 5000; /* the fall doesn't hurt */
+  r = trTic(trRayo_, p, mira, corre && (t - agaPalanca < 200 || t - trAnda < 200), corre, puede, dos != 0, poAhora == PO_COLGADO || dos ? 700 : 450, t, &da); if (r == TR_NADA) return; tSalvo = t + 5000; /* the fall doesn't hurt */
   if (r == TR_SUBE || r == TR_ARRIBA) pon4(c, da); if (r == TR_SUBE && tr.t == tr.t0) nota("Climb: up a wall with no edges, from %s", poAhora == PO_AGUA ? "the water" : dos ? "an edge" : "the ground"); if (r != TR_SUBE) nota("Climb: %s, %.1f m up", r == TR_ARRIBA ? "on top" : r == TR_JUEGO ? "the game holds him now" : "let go", p.z - z0); }
