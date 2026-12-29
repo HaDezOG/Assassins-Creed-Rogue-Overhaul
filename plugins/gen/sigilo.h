@@ -107,7 +107,7 @@ static volatile DWORD agaSilbo; static int agaBoton(Boton *b, int modo, int baja
   if (!baja) { int corto = b->abajo && !b->usado && !b->fuera, r = 0;
     if (b->abajo && b->usado && b->pasa && !b->paso && agaLugar) { b->eco = 3; b->te = b->pasa + AGA_DEPIE; if ((int)(t - b->te) > 0) b->te = t; } /* only a tap, and there is something to do here: once he is up it is given to the game */
     if (corto && modo == AGA_LT && !b->libre && t - b->t < 250 && ok == 1) agaDa(b->t, t);
-    if (corto && modo < AGA_LT) { if (b->sil) { if (AGA_QUIETO) { InterlockedExchange(&agaSilba, 1); agaSilbo = t ? t : 1; if (!siF) { b->eco = 2; b->te = t; } } else agaDa(b->t, t); }
+    if (corto && modo < AGA_LT) { if (b->sil) { if (AGA_QUIETO) { InterlockedExchange(&agaSilba, 1); if (!agaSilbo || t - agaSilbo >= AGA_OTRA) agaSilbo = t ? t : 1; /* pressing it fast doesn't keep him whistling */ if (!siF) { b->eco = 2; b->te = t; } } else agaDa(b->t, t); }
       else if (toque) { if (t - b->t < AGA_TOQUE && b->ok0 && ok && !AGA_PELEA) agaDa(b->t, t); } else if (!b->libre) { b->eco = 1; b->te = t; } }
     b->abajo = b->usado = b->fuera = b->libre = b->sil = 0; b->pasa = 0; b->paso = 0; if (b->eco == 3 && (int)(t - b->te) >= 0) r = 2; if (b->eco == 1) r = 2; if (b->eco == 2 && t - b->te >= (agaSilbaSi > 1 ? 0 : 140)) r = 3; return r; }
   if (b->fuera) return 0;

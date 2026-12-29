@@ -7,7 +7,7 @@ static void acBaja(const char *porque, ULONGLONG t, int aga_, int po, ULONGLONG 
 static void acSube(int ms) { if (ac.que) { ac.suelta = 1; if (ms >= 300) ac.larga = 1; } }
 /* 0 still waiting or nothing to say, 1 what was expected, 2 something else, 3 nothing. z: in words */
 static int acMira(ULONGLONG t, int aga_, int po, ULONGLONG so, char *z, int m) { int ms = (int)(t - ac.t), r = 0; const char *q = 0; if (!ac.que) return 0;
-  if (so != ac.so) q = "he whistled", r = ac.que == AC_SILBA || ac.que == AC_COLGADO; else if (aga_ && !ac.aga) q = "he crouched", r = ac.que == AC_AGACHA; else if (!aga_ && ac.aga) q = "he got up", r = ac.que == AC_ALZA || (ac.que == AC_SILBA && ac.larga);
+  if (so != ac.so) q = "he whistled", r = ac.que == AC_SILBA || ac.que == AC_COLGADO; else if (aga_ && !ac.aga) q = "he crouched", r = ac.que == AC_AGACHA; else if (!aga_ && ac.aga) q = "he got up", r = ac.que == AC_ALZA || (ac.que == AC_SILBA && (ac.larga || ms >= 290));
   else if (po != ac.po && (po == PO_AIRE || po == PO_TREPA || po == PO_COLGADO || po == PO_AGUA) && ac.po != PO_AIRE && (ac.po != PO_COLGADO || po != PO_TREPA)) q = po == PO_AGUA ? "he went into the water" : ac.po == PO_COLGADO ? "he let go" : "he climbs down or jumps", r = ac.que == AC_PUNTA || ac.larga;
   if (q) { snprintf(z, m, "%s%s: %s, %d ms", AC_N[ac.que], ac.larga ? ", held" : "", q, ms); ac.que = AC_NADA; return r ? 1 : 2; }
   if (ms > 1500) { int l = ac.que == AC_TIMON ? !ac.larga : ac.larga || !ac.suelta; snprintf(z, m, "%s%s: nothing", AC_N[ac.que], ac.larga || !ac.suelta ? ", held" : ""); ac.que = AC_NADA; return l ? 1 : 3; } return 0; }
