@@ -13,16 +13,16 @@ static volatile LONG agaPide, agaTapado, agaDentro, agaSilba; static volatile UL
 #define AGA(h, o) (*(Q **)(h))[(o) / 8]
 /* Places where he can crouch but not walk crouched: the captain's cabin (told by a player and seen in his log, 29 December 2026: 0.1 m/s with the stick pushed). Nothing in the game says so beforehand, so it is seen:
    the stick is pushed for a while and he stays where he is, so he gets up. If then he walks, it was the place and not a wall, and he isn't crouched again until he leaves it */
-static int siHaz(Q c); static B (*siF)(Q, void *, int); static volatile LONG agaAlza, agaVuelve; static volatile ULONGLONG agaPalanca; /* the stick or the keys that move him, when they were last pushed */ static volatile int agaNo; static V4 agaNoP;
+static int siHaz(Q c); static B (*siF)(Q, void *, int); static volatile LONG agaAlza, agaVuelve; static const char *volatile agaPor = "asked"; static volatile ULONGLONG agaPalanca; /* the stick or the keys that move him, when they were last pushed */ static volatile int agaNo; static V4 agaNoP;
 /* raro: he is fighting, killing, whistling, climbing or on an edge; not moving then says nothing about the place. A rail or a wall also stops him once, so a place needs to do it twice, in the same spot and at the same height,
    and then it only counts for a few metres (four false alarms in one game, 29 December 2026: a rail, two kills and a crow's nest) */
 #define AGA_SITIO 8
-static void agaAtasco(V4 p, ULONGLONG t, int raro) { static ULONGLONG t0, t1, tv; static V4 p0, p1, pv; static int veces; float d; int empuja = t - agaPalanca < 200; if (InterlockedExchange(&agaVuelve, 0)) { agaNo = 0; t0 = t1 = 0; veces = 0; if (aga.si) agaAlza = 1; }
+static void agaAtasco(V4 p, ULONGLONG t, int raro) { static ULONGLONG t0, t1, tv; static V4 p0, p1, pv; static int veces; float d; int empuja = t - agaPalanca < 200; if (InterlockedExchange(&agaVuelve, 0)) { agaNo = 0; t0 = t1 = 0; veces = 0; if (aga.si) { agaPor = "a place was loaded"; agaAlza = 1; } }
 #define AGA_D(a, b) sqrtf((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y))
   if (agaNo && AGA_D(p, agaNoP) > AGA_SITIO) { agaNo = 0; nota("Crouch: out of that place"); }
   if (raro) { t0 = t1 = 0; return; }
   if (!empuja) { t0 = 0; if (t1 && t - t1 > 4000) t1 = 0; return; } if (!t0) { t0 = t; p0 = p; return; } d = AGA_D(p, p0);
-  if (aga.si) { if (t - t0 < 2000) return; if (d < .35f) { agaAlza = 1; t1 = t; p1 = p; } t0 = t; p0 = p; return; }
+  if (aga.si) { if (t - t0 < 2000) return; if (d < .35f) { agaPor = "he pushes and doesn't move"; agaAlza = 1; t1 = t; p1 = p; } t0 = t; p0 = p; return; }
   if (!t1) { t0 = t; p0 = p; return; } if (t - t1 > 4000) { t1 = 0; return; } if (t - t0 >= 600) { if (d > .45f && d < 8) { t1 = 0; if (fabsf(p.z - p1.z) > .4f) { t0 = t; p0 = p; return; } if (!veces || t - tv > 60000 || AGA_D(p1, pv) > 4) veces = 0; veces++; tv = t; pv = p1; if (veces < 2) { t0 = t; p0 = p; return; } veces = 0; agaNo = 1; agaNoP = p; nota("Crouch: this place doesn't let him walk crouched (%.0f %.0f %.1f), off until he leaves", p.x, p.y, p.z); } t0 = t; p0 = p; } }
 static int agaCuenta(Q h) { /* where the count is, read from the three pieces of code themselves; 0 if they are not the ones known */
   static Q vt; static int d; Q v = 0, f[3]; B a[3][9]; SIZE_T r; int i, z; if (!leeq(h, &v) || !v) return 0; if (v == vt) return d; vt = v; d = 0;
@@ -51,7 +51,7 @@ static void agaSigue(Q h, Q c, int puede, ULONGLONG t) { int d = h ? agaCuenta(h
   else if (aga.silb && (p || !puede || !aga.si || agaAlza || t - agaCorre < 160 || t - aga.silb > 900 || (t - aga.silb > 420 && t - agaPalanca < 150) /* he wants to walk */)) { ((void (*)(Q, B))AGA(h, 0x5d8))(h, 1); aga.silb = 0; }
   if (!d) { agachado = aga.si = 0; aga.silb = 0; agaVista(0); return; }
   if (agaTapado && !aga.si) { p = 0; tp = 0; } /* up on something the button was the game's: nothing is left asked for later */
-  { LONG al = InterlockedExchange(&agaAlza, 0); if (al && aga.si && !p) { tp = 0; ((void (*)(Q, B))AGA(h, 0x5d8))(h, 0); aga.si = 0; nota("Crouch: up (he can't walk or a place was loaded), %d left", *(volatile int *)(h + d)); } } if (agaNo && !aga.si) { p = 0; tp = 0; }
+  { LONG al = InterlockedExchange(&agaAlza, 0); if (al && aga.si && !p) { tp = 0; ((void (*)(Q, B))AGA(h, 0x5d8))(h, 0); aga.si = 0; nota("Crouch: up (%s), %d left", agaPor, *(volatile int *)(h + d)); } } if (agaNo && !aga.si) { p = 0; tp = 0; }
   if (aga.si && (p || !puede || t - agaCorre < 160)) { tp = 0; ((void (*)(Q, B))AGA(h, 0x5d8))(h, 0); aga.si = 0; nota("Crouch: up (%s), %d left", p ? "asked" : puede ? "running" : "scene or helm", *(volatile int *)(h + d)); }
   else if (!aga.si && p && puede) { tp = 0; ((void (*)(Q, B))AGA(h, 0x5d0))(h, 0); aga.si = 1; aga.h = h; aga.c = c; nota("Crouch: down, %d asking", *(volatile int *)(h + d)); }
   agachado = aga.si; agaDentro = *(volatile int *)(h + d) > (aga.si ? 1 : 0) + (aga.silb ? 1 : 0); agaVista(aga.si); }
@@ -116,6 +116,7 @@ static volatile DWORD agaSilbo; static int agaBoton(Boton *b, int modo, int baja
    Moving the stick or holding it a moment: it is the button of the game, and it lets go */
 static volatile LONG reclama; static volatile ULONGLONG reHay;
 static int agaCuelgaBoton(Boton *b, int baja, int otro, DWORD t) { static Boton *de; static int fase; static DWORD t0; /* 1 pressed, 2 let through until it is let go */
+  if (baja < 0) { if (de == b) fase = 0; return -1; } /* the menu is open: what was half pressed is forgotten */
   if (fase && de != b) return -1;
   if (!fase) { if (!agaCuelga || !baja || b->abajo || agachado || !AGA_COLGADO || otro || !AGA_QUIETO || AGA_PELEA) return -1; de = b; fase = 1; t0 = t; return 1; }
   if (fase == 1) { if (baja) { if (t - t0 < AGA_TOQUE && !otro && AGA_QUIETO && AGA_COLGADO) return 1; fase = 2; return 0; } fase = 0; *b = (Boton){ .modo = AGA_B }; if (AGA_COLGADO) InterlockedExchange(&reclama, 1); return 1; }
