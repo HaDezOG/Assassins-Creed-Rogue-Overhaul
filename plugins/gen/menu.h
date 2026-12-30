@@ -155,7 +155,8 @@ static DWORD WINAPI hGS(DWORD i, XINPUT_STATE *s) { static DWORD t[4], suelta[4]
   if (useStance && agachado && !tapaM && !abierto && s->Gamepad.bRightTrigger > 60) { if (s->Gamepad.wButtons & 0x1000) agaCorre = GetTickCount64(); else if (!(stanceMode == AGA_R3 && (rawButtons & 0x80))) { if (abs(s->Gamepad.sThumbLX) > 9000 || abs(s->Gamepad.sThumbLY) > 9000) agaRapido = tCorre = GetTickCount64(); s->Gamepad.bRightTrigger = 0; } } /* he runs crouched; with the jump button too, he gets up and runs */
   // XInput consumers may ignore timed transitions if the hardware packet is unchanged.
   static DWORD offset[4],prevDelta[4];
-  DWORD delta=(rawButtons ^ s->Gamepad.wButtons) | ((DWORD)(rawRT ^ s->Gamepad.bRightTrigger)<<16);
+  int paso = !abierto && !tapaM && useStance && agaPaso(!rawButtons && rawRT < 40 && s->Gamepad.bLeftTrigger < 40, abs(s->Gamepad.sThumbLX) < 9000 && abs(s->Gamepad.sThumbLY) < 9000); if (paso) { s->Gamepad.sThumbLX = 0; s->Gamepad.sThumbLY = 14000; }
+  DWORD delta=(rawButtons ^ s->Gamepad.wButtons) | ((DWORD)(rawRT ^ s->Gamepad.bRightTrigger)<<16) | (DWORD)paso << 25;
   if(delta!=prevDelta[i]){prevDelta[i]=delta;offset[i]++;}
   s->dwPacketNumber+=offset[i];
   if (s->Gamepad.bRightTrigger > 60 && (abs(s->Gamepad.sThumbLX) > 11000 || abs(s->Gamepad.sThumbLY) > 11000)) tCorre = GetTickCount64(); b = s->Gamepad.wButtons & DOS;
@@ -180,6 +181,7 @@ static int hSce(int h, Sce *s) { int r = oSce(h, s); if (r) { sonyAga=(Boton){0}
   if (useStance) { static const DWORD M[5] = { 0x2000, 0x4000, 0x8000, 0, 4 }, X[5] = { 0x2000, 0x1000, 0x4000, 0x10000, 0x80 }; int k = stanceMode, ok = !tapaM && !(k >= 0 && k < 5 && padAbrir & X[k]) ? stanceCan() : 0; if (!abierto && (abs(s->lx - 128) > 40 || abs(s->ly - 128) > 40)) agaPalanca = GetTickCount64();
     DWORD extra = s->b & 0x300; s->b = agaMando(&sonyAga, s->b & ~0x300u, s->l2, s->r2, M, ok) | extra;
     if (agachado && !tapaM && !abierto && s->r2 > 60) { if (s->b & 0x4000) agaCorre = GetTickCount64(); else if (stanceMode != AGA_R3 || !(uSce.b & 4)) { if (abs(s->lx - 128) > 40 || abs(s->ly - 128) > 40) agaRapido = tCorre = GetTickCount64(); s->r2 = 0; s->b &= ~0x200u; } } }
+  if (!abierto && !tapaM && useStance && agaPaso(!(uSce.b & 0x10ffff) && uSce.r2 < 40 && uSce.l2 < 40, abs(s->lx - 128) < 40 && abs(s->ly - 128) < 40)) { s->lx = 128; s->ly = 73; }
   if (abierto || tapaM) { s->b = 0; s->lx = s->ly = s->rx = s->ry = 128; s->l2 = s->r2 = 0; } return r; }
 /* everything pressed on any controller, in one set of numbers */
 static unsigned deSce(void) { static const unsigned M[][2] = { { 0x10, 1 }, { 0x40, 2 }, { 0x80, 4 }, { 0x20, 8 }, { 8, 0x10 }, { 1, 0x20 }, { 0x100000, 0x20 }, { 2, 0x40 }, { 4, 0x80 }, { 0x400, 0x100 }, { 0x800, 0x200 }, { 0x100, 0x10000 }, { 0x200, 0x20000 }, { 0x4000, 0x1000 }, { 0x2000, 0x2000 }, { 0x8000, 0x4000 }, { 0x1000, 0x8000 } }; unsigned r = 0; int i; for (i = 0; i < 17; i++) if (uSce.b & M[i][0]) r |= M[i][1]; return r; }

@@ -41,6 +41,10 @@ static void agaVista(int si) { Q a, b; float v; int i, n = 0; if (aga.quitaV) { 
   if (!si || !aga.nivel || !agaDonde || !leeq(agaDonde, &a) || !a || !leeq(a + 0x830, &b) || !b) return;
   for (i = 0; i < 5; i++) { SIZE_T r = 0; if (!ReadProcessMemory(GetCurrentProcess(), (void *)(b + AGA_O[i]), &v, 4, &r) || r != 4 || !(v > (i == 4 ? .01f : .05f) && v < (i == 4 ? 80.f : 4.f))) { static int d; if (d++ < 5) nota("Crouch: sight number %x is %g, left alone", AGA_O[i], v); continue; } aga.vista[i] = (float *)(b + AGA_O[i]); aga.v0[i] = v; *aga.vista[i] = v * AGA_F[aga.nivel]; n++; }
   if (n) { static int k; aga.quitaV = aga.nivel + 1; if (k++ < 3) nota("Crouch: guards' sight x%.2f (they have %.2f %.2f %.2f %.2f %.2f)", AGA_F[aga.nivel], aga.v0[0], aga.v0[1], aga.v0[2], aga.v0[3], aga.v0[4]); } }
+/* Getting up without moving: the game lets go of the crouch at once, but his pose only changes with his next step, and until then he looked crouched (seen on 30 December 2026). So he takes a very short one by himself:
+   the stick is pushed for 150 ms, once the button is up, and never if he moves, crouches again or presses something else */
+static volatile ULONGLONG agaEmpuja, agaEmp0;
+static int agaPaso(int suelto, int quieto) { ULONGLONG t = GetTickCount64(); if (!agaEmpuja) return 0; if (!quieto || agachado || t - agaEmpuja > 2500 || (agaEmp0 && !suelto)) { agaEmpuja = agaEmp0 = 0; return 0; } if (!agaEmp0) { if (!suelto || t - agaEmpuja < 100) return 0; agaEmp0 = t; } if (t - agaEmp0 >= 150) { agaEmpuja = agaEmp0 = 0; return 0; } return 1; }
 /* h: his body, c: him. puede: nothing going on that would make it wrong */
 static void agaSigue(Q h, Q c, int puede, ULONGLONG t) { int d = h ? agaCuenta(h) : 0, n = d ? *(volatile int *)(h + d) : 0; LONG p = InterlockedExchange(&agaPide, 0); static ULONGLONG tp; if (p) tp = t; else if (tp && t - tp < 900) p = 1; else tp = 0; /* asked in the middle of a step where he can't: it waits a moment for him */
   if (aga.si && (h != aga.h || c != aga.c || n < 1)) { nota("Crouch: somebody else now, forgotten"); aga.si = 0; } /* the other body went away with its count */
@@ -52,7 +56,7 @@ static void agaSigue(Q h, Q c, int puede, ULONGLONG t) { int d = h ? agaCuenta(h
   if (!d) { agachado = aga.si = 0; aga.silb = 0; agaVista(0); return; }
   if (agaTapado && !aga.si) { p = 0; tp = 0; } /* up on something the button was the game's: nothing is left asked for later */
   { LONG al = InterlockedExchange(&agaAlza, 0); if (al && aga.si && !p) { tp = 0; ((void (*)(Q, B))AGA(h, 0x5d8))(h, 0); aga.si = 0; nota("Crouch: up (%s), %d left", agaPor, *(volatile int *)(h + d)); } } if (agaNo && !aga.si) { p = 0; tp = 0; }
-  if (aga.si && (p || !puede || t - agaCorre < 160)) { tp = 0; ((void (*)(Q, B))AGA(h, 0x5d8))(h, 0); aga.si = 0; nota("Crouch: up (%s), %d left", p ? "asked" : puede ? "running" : "scene or helm", *(volatile int *)(h + d)); }
+  if (aga.si && (p || !puede || t - agaCorre < 160)) { tp = 0; ((void (*)(Q, B))AGA(h, 0x5d8))(h, 0); aga.si = 0; if (p && puede && (LONGLONG)(t - agaPalanca) > 300) { agaEmp0 = 0; agaEmpuja = GetTickCount64(); } nota("Crouch: up (%s), %d left", p ? "asked" : puede ? "running" : "scene or helm", *(volatile int *)(h + d)); }
   else if (!aga.si && p && puede) { tp = 0; ((void (*)(Q, B))AGA(h, 0x5d0))(h, 0); aga.si = 1; aga.h = h; aga.c = c; nota("Crouch: down, %d asking", *(volatile int *)(h + d)); }
   agachado = aga.si; agaDentro = *(volatile int *)(h + d) > (aga.si ? 1 : 0) + (aga.silb ? 1 : 0); agaVista(aga.si); }
 

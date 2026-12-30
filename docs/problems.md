@@ -12,6 +12,7 @@
 | Loading the pistols at x1.5, x2 or x3 went back to normal halfway, or did nothing | Corrected | Game: with the button, by itself after the last shot, crouched and with an enemy in front, until both pistols are loaded. Walking or running, the game itself stops the loading, at any speed. With the keyboard: simulated |
 | The neckerchief went up with every shot | Corrected | Game. The smoke of the pistols counted as gas |
 | The hood and the neckerchief go up when he crouches, runs, fights or is seen | Improved | Game. In smoke or gas, and with "enemies near": simulated |
+| Getting up while standing still, he kept the crouched pose until he moved | Corrected with a controller | Game: twice in a row. He takes a very short step by himself. With the keyboard, he still waits for your next step |
 | Hood or neckerchief in restricted areas | Not possible yet | It has not been found how the game marks them |
 | The neckerchief stayed over his face in scenes | Corrected | Game: a scene played with it on before. The game leaves the order for when he moves again, so now the mod takes it off at once |
 | No ponytail, in scenes and after being somebody else | Corrected | Game: after changing looks and clothes. In a scene, simulated: pending |
@@ -39,6 +40,7 @@
 | La recarga a x1,5, x2 o x3 volvía a la normal a la mitad, o no hacía nada | Corregido | En el juego: con el botón, sola tras el último disparo, agachado y con un enemigo delante, hasta que están las dos pistolas. Andando o corriendo es el propio juego el que corta la recarga, a cualquier velocidad. Con el teclado: simulado |
 | La pañoleta subía con cada disparo | Corregido | En el juego. El humo de las pistolas contaba como gas |
 | La capucha y la pañoleta se ponen al agacharse, correr, pelear o ser visto | Mejorado | En el juego. En humo o gas, y con «enemigos cerca»: simulado |
+| Al levantarse sin moverse, conservaba la postura agachada hasta moverse | Corregido con mando | En el juego: dos veces seguidas. Da él solo un paso muy corto. Con teclado, aún espera a tu siguiente paso |
 | Capucha o pañoleta en zonas restringidas | Aún no es posible | No se ha encontrado cómo las marca el juego |
 | La pañoleta seguía en la cara durante las escenas | Corregido | En el juego: una escena, con la pañoleta puesta antes. El juego deja la orden para cuando vuelva a moverse, así que ahora el mod la quita al instante |
 | Sin coleta, en escenas y tras llevar otro aspecto | Corregido | En el juego: tras cambiar de aspecto y de ropa. En una escena, simulado: por ver |
