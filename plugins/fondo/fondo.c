@@ -12,7 +12,7 @@ static int campaignMode; static int tarde=1, falta_, tardando, tardeN; static un
 #include <stdint.h>
 #include <math.h>
 #ifndef VERSION_RO
-#define VERSION_RO "2.11.6-r32"
+#define VERSION_RO "2.11.6-r33"
 #endif
 #include "sombra.h"
 #include "iconos.h"
@@ -83,7 +83,7 @@ static int prepara(ID3D11Device *d) {
 }
 static void fijos(C *c, float W, float H) { LARGE_INTEGER n; D3D11_MAPPED_SUBRESOURCE mp; QueryPerformanceCounter(&n); if (H < 1) { W = 1920; H = 1080; }
   for (int i = 0; i < 2; i++) if (cu2 && SUCCEEDED(ID3D11DeviceContext_Map(c, (ID3D11Resource *)(i ? cu2 : cu), 0, D3D11_MAP_WRITE_DISCARD, 0, &mp))) { float v[16] = {(float)((double)(n.QuadPart - f0.QuadPart) / fq.QuadPart), pausa || M.menu == 2 ? O[0] * .6f : O[0] * (1 + 1.3f * com), O[1], O[2], H, W / H, Bot, (float)i, O[5]}; memcpy(mp.pData, v, 64); ID3D11DeviceContext_Unmap(c, (ID3D11Resource *)(i ? cu2 : cu), 0); } }
-static int asegura(C *c) { if (!estado) { ID3D11Device *d; ID3D11DeviceContext_GetDevice(c, &d); EnterCriticalSection(&cs); int e = estado; LeaveCriticalSection(&cs); if (!e) { e = prepara(d) ? 1 : -1; estado = e; di(e > 0 ? "picture %dx%d ready" : "could not create the picture", iw, ih); } if (!e || e == 1) { D3D11_VIEWPORT vp[16]; UINT nv = 16; ID3D11DeviceContext_RSGetViewports(c, &nv, vp); fijos(c, nv ? vp[0].Width : 0, nv ? vp[0].Height : 0); } ID3D11Device_Release(d); } return estado > 0; }
+static int asegura(C *c) { if (!estado) { ID3D11Device *d; ID3D11DeviceContext_GetDevice(c, &d); EnterCriticalSection(&cs); int e = estado; LeaveCriticalSection(&cs); if (!e) { e = prepara(d) ? 1 : -1; estado = e; if (e > 0) { FILETIME c_, x_, n_; char z_[16]; if (GetProcessTimes(GetCurrentProcess(), &c_, &x_, &x_, &x_)) { GetSystemTimeAsFileTime(&n_); wsprintfA(z_, "%d", (int)((*(ULONGLONG *)&n_ - *(ULONGLONG *)&c_) / 10000)); SetEnvironmentVariableA("ROGUE_OVERHAUL_VISUAL", z_); } } di(e > 0 ? "picture %dx%d ready" : "could not create the picture", iw, ih); } if (!e || e == 1) { D3D11_VIEWPORT vp[16]; UINT nv = 16; ID3D11DeviceContext_RSGetViewports(c, &nv, vp); fijos(c, nv ? vp[0].Width : 0, nv ? vp[0].Height : 0); } ID3D11Device_Release(d); } return estado > 0; }
 static int pinta(C *c) {
   if (!asegura(c)) return 0;
   if (!mips) { mips = 1; ID3D11DeviceContext_UpdateSubresource(c, (ID3D11Resource *)tx, 0, NULL, fuente, iw * 4, 0); ID3D11DeviceContext_GenerateMips(c, img); if (img2) { ID3D11DeviceContext_UpdateSubresource(c, (ID3D11Resource *)tx2, 0, NULL, fuente2, iw2 * 4, 0); ID3D11DeviceContext_GenerateMips(c, img2); } }

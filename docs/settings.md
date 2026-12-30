@@ -7,7 +7,7 @@
 | Page | What you can change |
 | --- | --- |
 | Shay | Invulnerable, endless ammo, endless breath, enemies ignore you, heal, refill, Templar coat (off) |
-| Gear | Outfit, sword and dagger, pistols, red blades (only Shay's) and character. Each one is remembered |
+| Gear | Outfit, sword and dagger, pistols, red blades (only Shay's), character, and **Clothes of**: somebody else's clothes with Shay's own face and hair. Each one is remembered |
 | Hood | Auto, always up, always down or as the game. Each reason to put it on has its own switch. Hood for more outfits, and the neckerchief |
 | Morrigan | Can't sink, invisible ship, no headwind |
 | People | Bring allies (up to 6) or enemies (up to 8), enemy strength x1, x2 or x4, enemies nearby join you |
@@ -49,6 +49,17 @@ In `plugins\AC-Rogue-Cheats.ini`, section `[Stance]`, or in the menu, in Setting
 - `Crouch`: 0 Circle/B, 1 Cross/A, 2 Square/X, 3 a tap of L2/LT, 4 R2+R3, 5 none. `ScanCode` is the key, 29 is left Ctrl.
 - `Sight`: how hard it is to see you crouched. 0 as the game, 1 35% less, 2 60% less.
 - `Label = 0` takes off the name next to the button. `HoodCrouch` decides whether the hood and the neckerchief go up when you crouch.
+
+## Scenes of the story
+
+In `plugins\AC-Rogue-Cheats.ini`, section `[Cinematics]`. Both are on if they are not written.
+
+- `PreserveOriginalCutscenes`: in a scene Shay looks as the game has him. Somebody else's looks and clothes, the Templar coat, the neckerchief, the red blades and a game speed other than 1x step back, and return when it ends. If you chose "Always on" or "In cutscenes" for the hood, that stays.
+- `PreserveOriginalHair`: his hair and ponytail as the game has them.
+
+## How long it takes to start
+
+`plugins\AC-Rogue-Startup.log` says when each part was ready, in milliseconds.
 
 ## Launcher
 

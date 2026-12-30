@@ -42,7 +42,7 @@ static void cuidaRojas(Q c) { static ULONGLONG tl; static int ya; static const i
   static ULONGLONG checkAt;
   if (t >= checkAt) {
     checkAt = t + 80;
-    if (cine(0) > 0) resumeAt = t + 1200;
+    if (cine(0) > 0) resumeAt = t + 450;
   }
   /* Do not wait for the normal equipment poll when a scene starts. */
   if (t < resumeAt && !ya) return;

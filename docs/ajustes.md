@@ -9,6 +9,7 @@ En `plugins\AC-Rogue-Menu-Background.ini`; los cambios entran con el juego abier
 - Trajes y armas: en el menú, Equipo. 24 trajes, 24 espadas y 12 pares de pistolas, los del DLC incluidos, cada uno con su imagen, que sale de tu propio juego (aquí no se incluye ninguna). El traje lleva la cara de la etapa de la historia en la que estés, y todo se recuerda al volver a abrir el juego.
 - Clima: en el menú, Mundo > Clima. Dinámico (así viene) cambia solo con el reloj del juego: la niebla nace de madrugada y la levanta el sol, la mañana tiende a despejado, las nubes se cargan por la tarde y las tormentas llegan al anochecer, siempre después de nublarse. Si una misión trae su propio clima, se respeta. Auto deja el del juego.
 - Personaje: en el menú, Equipo > Personaje. Shay toma el aspecto de otras 35 personas de su juego, con sus capas en movimiento (Haytham, Hope, Liam, Weeks, Aquiles, soldados...), y conserva sus movimientos, sus armas y su historia. Eligiendo Shay vuelve a ser él.
+- Ropa de: en el menú, Equipo > Ropa de. Shay viste la ropa de cualquiera de esas personas, con su sombrero, y conserva su rostro y su pelo. Eligiendo Shay recupera la suya.
 - Tecla y botones del menú: en Ajustes, elige la fila y pulsa lo que quieras: una tecla sola o con Ctrl, Mayús o Alt, o dos o más botones del mando. Izquierda vuelve a F1 y a Back + Start.
 - Enemigos: en Personajes, su fuerza (cada tipo aguanta distinto, y se puede multiplicar por 2 o por 4) y que los que estén cerca se pasen al lado de Shay.
 - Traje de inicio: el del juego. El abrigo templario (menú, Shay) y los trajes templarios empiezan apagados.
@@ -27,6 +28,17 @@ En `plugins\AC-Rogue-Cheats.ini`, sección `[Stance]`, o en el menú, en Ajustes
 - `Crouch`: 0 Círculo/B, 1 Cruz/A, 2 Cuadrado/X, 3 toque de L2/LT, 4 R2+R3, 5 ninguno. `ScanCode` es la tecla, 29 es Ctrl izquierda.
 - `Sight`: cuánto les cuesta verte agachado. 0 como el juego, 1 un 35 % menos, 2 un 60 % menos.
 - `Label = 0` quita el nombre junto al botón. `HoodCrouch` decide si la capucha y el pañuelo se ponen al agacharse.
+
+## Escenas de la historia
+
+En `plugins\AC-Rogue-Cheats.ini`, sección `[Cinematics]`. Las dos están encendidas si no aparecen.
+
+- `PreserveOriginalCutscenes`: en las escenas, Shay sale como lo tiene el juego. El aspecto y la ropa de otros, el abrigo templario, la pañoleta, las hojas rojas y una velocidad distinta de 1x se apartan, y vuelven al acabar. Si elegiste la capucha «siempre» o «en escenas», eso se respeta.
+- `PreserveOriginalHair`: el pelo y la coleta, como los tiene el juego.
+
+## Cuánto tarda en arrancar
+
+`plugins\AC-Rogue-Startup.log` dice cuándo estuvo lista cada parte, en milisegundos.
 
 ## Launcher
 

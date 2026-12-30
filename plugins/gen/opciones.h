@@ -13,9 +13,11 @@ static const Alguien CARAS[] = { { 0, 0, L"Shay" }, { 1173255425ull, 0, L"Haytha
   { 68431257611ull, 0, L"Benjamin Franklin" }, { 68431257107ull, 0, L"George Washington" }, { 68820335352ull, 0, L"Marquis de Montcalm" }, { 83303473309ull, 0, L"Juhani Otso Berg" }, { 101193811303ull, 0, L"Melanie Lemay" }, { 101193811357ull, 0, L"Violet da Costa" },
   { 32235288178ull, G_ASSASSIN }, { 32235288183ull, G_FASS }, { 15090687919ull, G_BSOL }, { 15090686881ull, G_BCAP }, { 69409639272ull, G_FSOL }, { 69409639233ull, G_FCAP }, { 144305957980ull, G_HUNTER }, { 68491276786ull, G_GANG }, { 28541913211ull, G_PIR }, { 33949588534ull, G_SAIL }, { 184776701016ull, G_SKEL } };
 #define NCARAS ((int)(sizeof CARAS / sizeof *CARAS))
+#define NROPADE (NCARAS - 1) /* the first is his own; the last, a skeleton, has no clothes to lend */
 #define NOMCARA(k) (CARAS[k].n ? CARAS[k].n[mi] : CARAS[k].nombre)
 static const wchar_t *CARGAS[] = { L"1x", L"1.5x", L"2x", L"3x" };
-static Op ROPERO[] = { { N_SUIT, D_SUIT, ROPA_, 0, 0, "viste", 0, sizeof ROPA / sizeof *ROPA, 0 }, { N_SWORD, D_SWORD, ROPA_, SINJUEGO, 1, "acero", 0, sizeof ACEROS / sizeof *ACEROS, 0 }, { N_PIST, D_SWORD, ROPA_, SINJUEGO, 2, "fuego", 0, sizeof FUEGOS / sizeof *FUEGOS, 0 }, { N_REDB, D_REDB, SINO, SINJUEGO, T_ROJA }, { N_LOOK, D_LOOK, CARA_, 0, 0, 0, 0, NCARAS, 0 }, { N_SELF, D_SELF, ACC, SINJUEGO, 0, "@shay" }, { N_LOAD, D_LOAD, CONF, SINJUEGO, 0, 0, CARGAS, 4, 2 } };
+static Op ROPERO[] = { { N_SUIT, D_SUIT, ROPA_, 0, 0, "viste", 0, sizeof ROPA / sizeof *ROPA, 0 }, { N_SWORD, D_SWORD, ROPA_, SINJUEGO, 1, "acero", 0, sizeof ACEROS / sizeof *ACEROS, 0 }, { N_PIST, D_SWORD, ROPA_, SINJUEGO, 2, "fuego", 0, sizeof FUEGOS / sizeof *FUEGOS, 0 }, { N_REDB, D_REDB, SINO, SINJUEGO, T_ROJA }, { N_LOOK, D_LOOK, CARA_, 0, 0, 0, 0, NCARAS, 0 }, { N_SELF, D_SELF, ACC, SINJUEGO, 0, "@shay" }, { N_LOAD, D_LOAD, CONF, SINJUEGO, 0, 0, CARGAS, 4, 2 }, { N_ROPADE, D_ROPADE, CARA_, 0, 1, 0, 0, NROPADE, 0 } };
+#define OPROPADE (&ROPERO[7])
 #define OPCARGA (&ROPERO[6])
 static Op CAPA[] = { { N_HOOD, D_HOOD, CONF, SINJUEGO, 0, 0, CAPU, 4, 1 }, { N_HFIGHT, D_HFIGHT, SINO, SINJUEGO, T_CPEL }, { N_HRUN, D_HRUN, SINO, SINJUEGO, T_CCOR }, { N_HHIDE, D_HHIDE, SINO, SINJUEGO, T_CESC }, { N_HSCENE, D_HSCENE, SINO, SINJUEGO, T_CCIN }, { N_HHELM, D_HHELM, SINO, SINJUEGO, T_CTIM }, { N_HNOW, D_HNOW, ACC, 0, 0, "capucha" }, { N_HALL, D_HALL, SINO, SINJUEGO, T_CTOD }, { N_SCARF, D_SCARF, SINO, SINJUEGO, T_PANU }, { N_HCROU, D_HCROU, SINO, SINJUEGO, T_CAGA } };
 static Op VIAJE[] = { { N_GOAL, D_GOAL, ACC, 0, 0, "meta" }, { N_MARK, D_MARK, ACC, 0, 0, "marca" }, { N_SHIP, D_SHIP, ACC, 0, 0, "alabarco" }, { N_BACK, D_BACK, ACC, 0, 0, "vuelve" } };
@@ -47,7 +49,7 @@ static Cat CATS[] = { C_(C_SHAY, SHAY), C_(C_GEAR, ROPERO), C_(C_HOOD, CAPA), C_
 #define NC ((int)(sizeof CATS / sizeof *CATS))
 /* Editions: [Menu] Edition = 1 Light, 2 Standard, 3 Experimental. Not written: Standard. The options never move from their place in the lists: the ones that aren't in an edition are just not shown, and what they turn on doesn't start */
 static const char *const EDI_N[] = { "?", "Light", "Standard", "Experimental" };
-static int opVe(const Op *o) { if (edicion < 3 && o->tipo == SINO && o->t == T_TREPA) return 0; if (edicion < 2 && (o == OPSIGILO || o == &AJUSTES[5] || o == OPAGATEC || o == OPCARA || o == &ROPERO[5] || (o->tipo == SINO && (o->t == T_ROT || o->t == T_CAGA || o->t == T_ROJA)))) return 0; return 1; }
+static int opVe(const Op *o) { if (edicion < 3 && o->tipo == SINO && o->t == T_TREPA) return 0; if (edicion < 2 && (o == OPSIGILO || o == &AJUSTES[5] || o == OPAGATEC || o == OPCARA || o == &ROPERO[5] || o == OPROPADE || (o->tipo == SINO && (o->t == T_ROT || o->t == T_CAGA || o->t == T_ROJA)))) return 0; return 1; }
 static int catVe(int c) { return edicion > 1 || CATS[c].o != PERSONAS; }
 static int catN(int c) { int i, n = 0; for (i = 0; i < CATS[c].k; i++) n += opVe(CATS[c].o + i); return n; }
 static int filaDe(int c, int i) { int j, n = 0; for (j = 0; j < i; j++) n += opVe(CATS[c].o + j); return n; } /* the row where option i is drawn */

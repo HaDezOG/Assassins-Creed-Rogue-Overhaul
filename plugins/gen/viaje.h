@@ -94,7 +94,7 @@ static int escondido(Q c); static volatile LONG agachado; /* by hand: see sigilo
 static int labAuto;
 #endif
 static volatile ULONGLONG tApunta; /* the button that aims */ static volatile ULONGLONG tCorre; /* the run button, with the stick or the keys pushed: known before he has even started */
-static int hayEnemigo(Q c, float r); static int aguila(Q c) { Q m, g; return leeq(c + 0x70, &m) && m && leeq(m + 0xe88, &g) && g && *(volatile B *)(g + 0x38) & 1; } static int suelo(Q, V4, float, float, V4 *);
+static int escTarda(void); static int hayEnemigo(Q c, float r); static int aguila(Q c) { Q m, g; return leeq(c + 0x70, &m) && m && leeq(m + 0xe88, &g) && g && *(volatile B *)(g + 0x38) & 1; } static int suelo(Q, V4, float, float, V4 *);
 /* Nothing under his feet and not falling: up a wall, on a branch, hanging from a ledge */
 static int trepa(Q c, V4 p, ULONGLONG t) { static ULONGLONG tl, t0; static float z; static int r; V4 g; float vz; if (t - tl < 90) return r; vz = tl && t - tl < 600 ? (p.z - z) * 1000 / (t - tl) : 0; tl = t; z = p.z; if (p.z < .8f || vz < -5 || suelo(c, p, .6f, .9f, &g)) { t0 = 0; return r = 0; } if (!t0) t0 = t; return r = t - t0 > 220; }
 static void cuidaCap(Q c) { static ULONGLONG tl, tq, tp, tc, te, ts, tn, tv, tb, tMal; static V4 u; static float vel_; static int antesQ = -1; static ULONGLONG tGesto, tAga; int trig = 0; ULONGLONG t = GetTickCount64(); int q, esc; Q h; V4 p; if (sinCapucha()) { if (t - tl < 45) return; tl = t; mano = 0; antesQ = -1; gesto.t = 0; if ((h = cap(c)) && puesta(h)) ((B (*)(Q, B, B, B))(*(Q **)h)[0x708 / 8])(h, 1, 1, 0); return; } if ((!capucha && mano != 1) || t - tl < 45) return;
@@ -110,6 +110,7 @@ static void cuidaCap(Q c) { static ULONGLONG tl, tq, tp, tc, te, ts, tn, tv, tb,
   { static int antes; if (trig != antes) nota("hood reasons %d (v%.1f)", trig, vel_); antes = trig; }
 #endif
   /* Always on means always: with the switch for scenes, going aboard took it down and put it back with his hands (reported by BigJubs) */
+  if (esc && !quiero[T_CCIN] && capucha != 2 && escTarda()) return; /* down when it begins; after that the scene decides */
   q = esc ? quiero[T_CCIN] || capucha == 2 : capucha != 1 ? capucha == 2 : ((Q (*)(Q))D(92))(objeto) ? quiero[T_CTIM] : trig; q = q != 0;
   if (mano == 2 && q && !antesQ) mano = 0; antesQ = q; if (mano && !esc) q = mano == 1; /* in a scene only its own switch counts */ if (gesto.t || puesta(h) == q) { tMal = 0; return; }
   /* Seen in the game: he ran, stopped to aim, and in the middle of it his hands went to the hood; and with short runs, up and down every second. While he aims, and a moment after, his hands stay on the weapon;

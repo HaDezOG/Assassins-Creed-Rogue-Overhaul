@@ -36,8 +36,9 @@ typedef int(*Mete)(Q*,int,int,B,B,B); typedef int(*Eq)(Q*,int,int); typedef int(
 #define F_CUENTA ((Cu)D(70))
 #define F_TOPE ((Cu)D(71))
 static volatile int telaAhora,esperaMov;
-#define VERSION_MENU "2.11.6-r32"
+#define VERSION_MENU "2.11.6-r33"
 #include "busca.h"
+#include "perfil.h"
 static volatile ULONGLONG crouchReady, tViva, lastPauseDraw;
 #include "puerta.h"
 static int agaPuede(int entero,int escena,int timon){ return entero&&!escena&&!timon; }
@@ -110,6 +111,8 @@ static const char*clase(Q ob);
 #include "trepa.h"
 #include "extra.h"
 #include "modelos.h"
+static volatile ULONGLONG tRapido;
+#include "escena.h"
 static volatile Q mundoIA; static Q pideCf; static int pideCfN,pideVen,pideFuera,pideCasa; static int leei(Q a);
 #ifdef LAB
 static const char*clase(Q ob){ static char nm[8][64]; static int g; char*n=nm[g++&7]; Q v=0,f=0,t=0,p=0; SIZE_T r; *n=0; if(!leeq(ob,&v)||v<0x142351000ull||v>0x142d00000ull||!leeq(v+0x28,&f)||f<0x140001000ull||f>0x142350000ull) return n; if(*(B*)f==0x48&&((B*)f)[1]==0x8b&&((B*)f)[2]==5){ leeq(lee(f+3),&t); if(t) leeq(t+0x18,&p); if(p&&ReadProcessMemory(GetCurrentProcess(),(void*)p,n,60,&r)) n[60]=0; for(char*q=n;*q;q++) if(*q<32||*q>126){ *q=0; break; } } return n; }
@@ -227,14 +230,14 @@ typedef struct{ unsigned w,h,total,n,ult,rate,div; } Video; static void (WINAPI*
 static int esVideo(Video*v){ return v->w>=640&&v->total>60&&v->rate&&(double)v->total*v->div/v->rate>3&&v->n+15<v->total; }
 /* a recorded video is only noticed, never skipped: jumping to its end wrote where the game had already let go of the picture, and it closed. The game has its own way: hold the button */
 static void WINAPI hNext(Video*v){ if(esVideo(v)){ vVid=v; vT=GetTickCount64(); } oNext(v); }
-static void velocidad(double v); static double velPuesta(void); static volatile ULONGLONG tRapido,tEscena,tPelea; static void normal(const char*w){ tRapido=0; velocidad(velPuesta()); nota("cutscene: %s, normal speed",w); }
+static double velPuesta(void); static volatile ULONGLONG tEscena,tPelea; static void normal(const char*w){ tRapido=0; velocidad(velPuesta()); nota("cutscene: %s, normal speed",w); }
 static int cine(int salta){ /* 0: how many are playing. 1: hurry, by hand. 2: hurry, by itself. A scene of the game is never cut: it starts fights, moves people and hands
    the mission on, and all that was lost with it. It runs at three times the speed instead, and everything in it still happens */
- ULONGLONG t=GetTickCount64(); int vi=vT&&t-vT<400; Q m,l,s; int n,i,c=vi,van=0;
+ ULONGLONG t=GetTickCount64(); int vi=vT&&t-vT<400; Q m,l,s; int n,i,c=vi,van=0; float du=vi?99:0;
  if(salta==1&&tRapido){ normal("stopped by hand"); return 1; }
  if(!leeq(CINE,&m)||!m||!leeq(m+0x10,&l)||!l) return c; n=leei(m+0x18)>>16&0xffff;
- for(i=0;i<n&&i<512;i++) if(leeq(l+i*8,&s)&&s&&esCine(s)){ c++; if(salta&&!vi&&!tRapido&&t-tPelea>5000&&saltable(leef(s+0x234),leef(s+0x16c),salta==2)) van++; }
- if(c) tEscena=t;
+ for(i=0;i<n&&i<512;i++) if(leeq(l+i*8,&s)&&s&&esCine(s)){ float d_=leef(s+0x16c); if(d_>du) du=d_; c++; if(salta&&!vi&&!tRapido&&t-tPelea>5000&&saltable(leef(s+0x234),leef(s+0x16c),salta==2)) van++; }
+ cineDura=du; if(c) tEscena=puEsc=t;
  if(van&&!tRapido){ tRapido=t; velocidad(3); nota("cutscene: three times faster (%d playing)",c); }
  return salta==1&&!van?0:c; }
 /* for the log: what is really moving in the list of scenes, whatever its kind, when that changes. That is how a kind not known yet is found */
@@ -250,17 +253,17 @@ static Q eU,cU,vU,vC; /* the player as last seen while playing */
 /* With the pause screen open the game doesn't hand out the player, but he is still there: only money, materials and equipment are handled */
 static void enPausa(void){ Q v,e; ULONGLONG t=GetTickCount64(); static ULONGLONG tm; if(dentro||!eU||persona()) return; if((ci==cf&&t-tm<600)||!leeq(cU,&v)||v!=vC||!vC||ente(cU)!=eU||!leeq(eU,&v)||v!=vU) return;
  if(__builtin_setjmp(salta)){ if(hiloEs){ *hiloEs=hiloEra; hiloEs=0; } nota("fallo en pausa %llx",dondeF); if(cf<ci)cf++; return; } dentro=1; tm=t; if(fallos<8){ while(cf<ci){ Orden o=cola[cf%32]; if(strncmp(o.q,"obj",3)&&strcmp(o.q,"equipo")) break; cf++; hazlo(&o,cU,eU); } for(int i=0;i<6;i++){ int n=0; e=eU; F_CUENTA(&e,MAT[i],&n); hayMat[i]=n; } tViva=t; } dentro=0; }
-enum{ P_VIAJA=NT,P_CAPUCHA,P_OBJETIVO,P_COSAS,P_TODAS,P_GENTE,P_CIELO,P_CUENTA,P_EMPUJA,P_SOCIO,P_CARA,P_SIGILO,P_RECLAMO,P_CENSO,P_TREPA }; static const char*PARTE[]={"travel","hood","goals on the map","resources","hood for every outfit","people","weather","statistics","friends that push","enemies that join","other looks","crouching","whistle while hanging","the count of people around","climbing anything"};
+enum{ P_VIAJA=NT,P_CAPUCHA,P_OBJETIVO,P_COSAS,P_TODAS,P_GENTE,P_CIELO,P_CUENTA,P_EMPUJA,P_SOCIO,P_CARA,P_SIGILO,P_RECLAMO,P_CENSO,P_TREPA,P_ESCENA }; static const char*PARTE[]={"travel","hood","goals on the map","resources","hood for every outfit","people","weather","statistics","friends that push","enemies that join","other looks","crouching","whistle while hanging","the count of people around","climbing anything","the scenes of the story"};
 static volatile LONG nRegion; /* places loaded so far */
 static void zonaSigue(Q c,ULONGLONG t,int timon); static void censo(Q c,ULONGLONG t); static void ceCuenta(void);
 static void trabaja(void){
  if(dentro) return; ULONGLONG t=GetTickCount64(); static ULONGLONG t0,tc; { static ULONGLONG tr; if(t-tr>=50){ tr=t; cineAcaba(t); } } { static ULONGLONG te; if(t-te>=200&&!waitPause(t)){ te=t; cine(0); { static int k; if(!(++k%3)) apuntaCine(); } } } if(quiero[T_CINE]&&t-tc>250&&!waitPause(t)){ tc=t; cine(2); } if(t-t0<(vj.fase?15:agachado&&t-agaRapido<400?8:cargando?12:cabCorre?12:gesto.t?20:45)&&ci==cf&&!agaPide) return; t0=t;
  static Puerta pt; int pausa=waitPause(t); Q c=pausa?0:persona(), e=c?ente(c):0;
  V4 pos;SIZE_T got=0; int valid=c&&e&&ReadProcessMemory(GetCurrentProcess(),(void*)(c+0x50),&pos,16,&got)&&got==16;
- int r=puerta(&pt,t,pausa,c,e,valid,valid?pos.x:0,valid?pos.y:0,nRegion); esperaMov=pt.g.player!=0;
- if(pt.nuevo){ EnterCriticalSection(&cs); cf=ci; LeaveCriticalSection(&cs); nota(pt.g.player?"Campaign: player detected, waiting for movement; world edits OFF":"Campaign: player gone, world edits OFF"); if(!pt.g.player) agachado=0; }
+ int r=puerta(&pt,t,pausa,c,e,valid,valid?pos.x:0,valid?pos.y:0,nRegion); esperaMov=pt.g.player!=0&&!pt.ready;
+ if(pt.nuevo){ EnterCriticalSection(&cs); cf=ci; LeaveCriticalSection(&cs); nota(pt.g.player?"Campaign: player detected, waiting for movement; world edits OFF":"Campaign: player gone, world edits OFF"); if(!pt.g.player) agachado=0; else perfil(PF_JUGADOR); }
  if(!r){ crouchReady=0;tViva=0;eU=cU=vC=vU=0; return; }
- if(pt.abre){ arrLlega(); nota("Campaign: movement confirmed, world edits ON"); if(!pt.vuelve) agaVuelve=1; /* another place, not back from the map */ }
+ if(pt.abre){ arrLlega(); nota("Campaign: ready, world edits ON"); perfil(PF_TODO); if(!pt.vuelve) agaVuelve=1; /* another place, not back from the map */ }
  ticks++; tViva=t; if(raiz&&t-tRaiz>3000) raiz=0; eU=e; cU=c; vU=vC=0; leeq(e,&vU); leeq(c,&vC);
  if(__builtin_setjmp(salta)){ sigueDib(); if(hiloEs){ *hiloEs=hiloEra; hiloEs=0; } { char z[400]; int l=0,i; for(i=0;i<nPila;i++) l+=snprintf(z+l,400-l," %llx",pilaF[i]-BASE); nota("  from%s | %llx %llx %llx %llx",z,regF[0],regF[1],regF[2],regF[3]); } if(culpa>=0&&culpa<64&&(roto[culpa]+=nIgual?1:3)>=3){ /* in a version of the game that was not tried, the first failure is enough */ nota("Turned off by itself: %s (it failed, last at %llx)",culpa<NT?NOM[culpa]:PARTE[culpa-NT],dondeF-BASE); if(culpa<NT) quiero[culpa]=0; } else nota("Something failed at %llx doing %s, trying again",dondeF-BASE,culpa<0?"?":culpa<NT?NOM[culpa]:PARTE[culpa-NT]); culpa=-1; return; } dentro=1; Q ee=e;
  if(fallos<300){
@@ -272,7 +275,8 @@ static void trabaja(void){
 #ifdef LAB
   { static ULONGLONG tl; if(t-tl>700){ tl=t; int l=snprintf(labo,sizeof labo,"inv=%d aire=%d barco=%llx pos=%.1f %.1f %.1f ",E_INV(e),E_AIRE(e),barco(c),*(float*)(c+0x50),*(float*)(c+0x54),*(float*)(c+0x58)); Q z=((Q(*)(Q))D(93))(objeto); l+=snprintf(labo+l,sizeof labo-l,"invis=%d ",z?*(B*)(z+0x48):-1); { Q a=barco(c); if(a){ Q s=((Q(*)(Q,int))D(55))(a,0); l+=snprintf(labo+l,sizeof labo-l,"bvisible=%d ",s?*(B*)(s+0x7e4):-1); s=((Q(*)(Q,Q))D(8))(a,((Q(*)(void))D(61))()); if(s) l+=snprintf(labo+l,sizeof labo-l,"viento=%d ",(*(B(***)(Q))s)[0x3b0/8](s)); } { Q t2=((Q(*)(Q))D(92))(objeto); l+=snprintf(labo+l,sizeof labo-l,"timon=%llx ",t2); if(t2)a=t2; } if(a){ Q s=((Q(*)(Q,int))D(56))(a,0); if(s) l+=snprintf(labo+l,sizeof labo-l,"binv=%d ",(*(B(***)(Q))s)[0x338/8](s)); } } for(int k=1;k<81;k++){ int n=0,m=0; ee=e; if(F_CUENTA(&ee,k,&n)==3) continue; ee=e; F_TOPE(&ee,k,&m); if(n||m) l+=snprintf(labo+l,sizeof labo-l,"%d=%d/%d ",k,n,m); } } }
 #endif
-  culpa=P_VIAJA; if(roto[culpa]<3) sigue(c); culpa=P_CAPUCHA; if(roto[culpa]<3){ cuidaCap(c); sigueGesto(c); } culpa=P_TODAS; if(roto[culpa]<3&&!lookId) capTodas(c,quiero[T_CTOD]&&(cine(0)<=0||quiero[T_CCIN])); culpa=P_CARA; if(roto[culpa]<3) disSigue(c); culpa=P_GENTE; if(roto[culpa]<3){ llegan(c); if(quiero[T_SINR]) sinMarcas(c); { static ULONGLONG ta; if(t-ta>200){ ta=t; if(peleando(c)){ tPelea=t; if(tRapido) normal("a fight started"); } } } if(!lookId && calma() && entero(c))abrigo(c,quiero[T_ABRI]); { int era=culpa; culpa=P_SIGILO; if(roto[P_SIGILO]<3) { V4 da,g; Q m; Q at=0; if(agaAnda(cap(c),donde(c),t,&da)&&leeq(c+0x18,&at)&&!at/* on a deck that moves he stays with it */&&!agaTapado&&!agaDentro&&!peleando(c)&&leeq(c+0x70,&m)&&m){ V4 p=donde(c),d={da.x-p.x,da.y-p.y,0,0},a=p; float l=sqrtf(d.x*d.x+d.y*d.y); if(l>.001f&&l<.3f){ d.x/=l;d.y/=l; a.z+=.7f; if(!rayo(m,a,d,l+.55f,&g)&&suelo(c,da,.6f,.7f,&g)&&fabsf(g.z-p.z)<.35f){ pon4(c,da); agaPuesto(da); } } } } if(roto[P_SIGILO]<3){ V4 da,g; Q m; culpa=P_SIGILO; if(cabAnda(donde(c),t,&da)&&!peleando(c)&&cine(0)<=0&&leeq(c+0x70,&m)&&m){ V4 p=donde(c),d={da.x-p.x,da.y-p.y,0,0},a=p; float l=sqrtf(d.x*d.x+d.y*d.y); if(l>.001f&&l<.2f){ d.x/=l;d.y/=l; a.z+=.7f; if(!rayo(m,a,d,l+.5f,&g)&&suelo(c,da,.6f,.7f,&g)&&fabsf(g.z-p.z)<.35f){ pon4(c,da); cabPuesto(da); } } } } if(quiero[T_TREPA]&&roto[P_TREPA]<3){ culpa=P_TREPA; trepaJuego(c,t); } culpa=era; } { static int conAga; Q hc=cap(c); /* put on for crouching, it stays with the hood until the hood goes down: never one without the other */ if(agachado&&quiero[T_CAGA]) conAga=1; else if(conAga&&(!hc||!puesta(hc)||!quiero[T_CAGA])) conAga=0; panuelo(c,(quiero[T_PANU]||conAga)&&!lookId); } cuidaRopa(c); cuidaArmas(c); culpa=T_ROJA; if(roto[T_ROJA]<3) cuidaRojas(c); culpa=P_GENTE; { static ULONGLONG last; if(t-last>=100||agaPide||cargando||(tL1&&t-tL1<120)||agaSilba||reclama||prHaz){ last=t; unsigned states[16];int valid=estados(c,states);
+  culpa=P_ESCENA; if(roto[culpa]<3) escSigue(c,t,cine(0)); else esc_.fase=ES_JUEGO;
+  culpa=P_VIAJA; if(roto[culpa]<3) sigue(c); culpa=P_CAPUCHA; if(roto[culpa]<3){ cuidaCap(c); sigueGesto(c); } culpa=P_TODAS; if(roto[culpa]<3&&!lookId) capTodas(c,quiero[T_CTOD]&&(cine(0)<=0||quiero[T_CCIN])); culpa=P_CARA; if(roto[culpa]<3) disSigue(c); culpa=P_GENTE; if(roto[culpa]<3){ llegan(c); if(quiero[T_SINR]) sinMarcas(c); { static ULONGLONG ta; if(t-ta>200){ ta=t; if(peleando(c)){ tPelea=t; if(tRapido) normal("a fight started"); } } } if(enCineLargo()&&abr.puesto) abrigo(c,0); else if(!lookId && calma() && entero(c))abrigo(c,quiero[T_ABRI]); { int era=culpa; culpa=P_SIGILO; if(roto[P_SIGILO]<3) { V4 da,g; Q m; Q at=0; if(agaAnda(cap(c),donde(c),t,&da)&&leeq(c+0x18,&at)&&!at/* on a deck that moves he stays with it */&&!agaTapado&&!agaDentro&&!peleando(c)&&leeq(c+0x70,&m)&&m){ V4 p=donde(c),d={da.x-p.x,da.y-p.y,0,0},a=p; float l=sqrtf(d.x*d.x+d.y*d.y); if(l>.001f&&l<.3f){ d.x/=l;d.y/=l; a.z+=.7f; if(!rayo(m,a,d,l+.55f,&g)&&suelo(c,da,.6f,.7f,&g)&&fabsf(g.z-p.z)<.35f){ pon4(c,da); agaPuesto(da); } } } } if(roto[P_SIGILO]<3){ V4 da,g; Q m; culpa=P_SIGILO; if(cabAnda(donde(c),t,&da)&&!peleando(c)&&cine(0)<=0&&leeq(c+0x70,&m)&&m){ V4 p=donde(c),d={da.x-p.x,da.y-p.y,0,0},a=p; float l=sqrtf(d.x*d.x+d.y*d.y); if(l>.001f&&l<.2f){ d.x/=l;d.y/=l; a.z+=.7f; if(!rayo(m,a,d,l+.5f,&g)&&suelo(c,da,.6f,.7f,&g)&&fabsf(g.z-p.z)<.35f){ pon4(c,da); cabPuesto(da); } } } } if(quiero[T_TREPA]&&roto[P_TREPA]<3){ culpa=P_TREPA; trepaJuego(c,t); } culpa=era; } { static int conAga; Q hc=cap(c); /* put on for crouching, it stays with the hood until the hood goes down: never one without the other */ if(agachado&&quiero[T_CAGA]) conAga=1; else if(conAga&&(!hc||!puesta(hc)||!quiero[T_CAGA])) conAga=0; panuelo(c,(quiero[T_PANU]||conAga)&&!lookId&&!enCine()); } cuidaRopa(c); cuidaArmas(c); culpa=T_ROJA; if(roto[T_ROJA]<3) cuidaRojas(c); culpa=P_GENTE; { static ULONGLONG last; if(t-last>=100||agaPide||cargando||(tL1&&t-tL1<120)||agaSilba||reclama||prHaz){ last=t; unsigned states[16];int valid=estados(c,states);
  int hidden=valid && (states[0]&128); agaArma=valid && states[6]>>23&1;
  static int cover;
  { static int eraAga; if(eraAga!=agachado){ eraAga=agachado; rojaMueve=t; } } if(valid && !!hidden!=cover){cover=!!hidden; rojaMueve=t;nota("Native concealment: %s%s",cover?"enter":"leave",agachado?" (crouched by hand)":"");}
@@ -353,7 +357,8 @@ static DWORD WINAPI teclas(void*z){ (void)z; static const WORD LG[]={LANG_ENGLIS
 #include "zonas.h"
 #include "piezas.h"
 static double sesVel(void){ return vel; }
-static double velPuesta(void){ return VELN[MUNDO[2].val]; }
+static double velMenu(void){ return VELN[MUNDO[2].val]; }
+static double velPuesta(void){ return enCineLargo()?1:velMenu(); }
 /* ---- conversacion con el launcher ---- */
 static int di(char*s,int z,char*o){ char q[24]="",v[24]=""; int n=0; int k=sscanf(o,"%23s %23s %d",q,v,&n);
  if(k>=3&&!strcmp(q,"pon")){ for(int i=0;i<NT;i++) if(!strcmp(v,NOM[i])){ quiero[i]=n; if(i==T_VIDA) quiero[T_BVIDA]=n; } }
@@ -370,8 +375,8 @@ static int di(char*s,int z,char*o){ char q[24]="",v[24]=""; int n=0; int k=sscan
  l+=snprintf(s+l,z-l,"}\n"); return l; }
 static DWORD WINAPI tubo(void*z){ for(;;){ HANDLE p=CreateNamedPipeA(TUBO,PIPE_ACCESS_DUPLEX,PIPE_TYPE_BYTE|PIPE_REJECT_REMOTE_CLIENTS,2,4096,4096,0,0); if(p==INVALID_HANDLE_VALUE){ Sleep(2000); continue; } if(ConnectNamedPipe(p,0)||GetLastError()==ERROR_PIPE_CONNECTED){ char b[256],r[4096]; int u=0; DWORD n; while(u<255&&ReadFile(p,b+u,1,&n,0)&&n){ if(b[u]=='\n'){ b[u]=0; int l=di(r,sizeof r,b); if(!WriteFile(p,r,l,&n,0)) break; u=0; } else u++; } } FlushFileBuffers(p); DisconnectNamedPipe(p); CloseHandle(p); } }
 static DWORD WINAPI hilo(void*z){ (void)z;
- InitializeCriticalSection(&cs); notaVa=sesOye; buscaHueco(); AddVectoredExceptionHandler(1,veh); traeTodo(); deEntrada(); arrEmpieza(); if(arrNivel>1) return 0; ficha(); menuPrepara(); pzEmpieza(); /* before touching anything: if it closes, this is already written */ CreateThread(0,0,tubo,0,0,0); CreateThread(0,0,teclas,0,0,0); CreateThread(0,0,menuHilo,0,0,0); /* the menu opens in any case */
- buscaTodo();
+ perfil(PF_CARGA); InitializeCriticalSection(&cs); notaVa=sesOye; buscaHueco(); AddVectoredExceptionHandler(1,veh); traeTodo(); deEntrada(); arrEmpieza(); if(arrNivel>1) return 0; ficha(); menuPrepara(); pzEmpieza(); /* before touching anything: if it closes, this is already written */ CreateThread(0,0,tubo,0,0,0); CreateThread(0,0,teclas,0,0,0); CreateThread(0,0,menuHilo,0,0,0); /* the menu opens in any case */
+ buscaTodo(); perfil(PF_BUSCA);
   if(!nFalta) agaPrepara();
  if(nFalta){ nota("Incomplete game match: gameplay hooks disabled"); return 0; }
  if(!arrNivel&&edicion>1){ const B*m_=(const B*)GetModuleHandleA(0); const IMAGE_NT_HEADERS*n_=(const void*)(m_+((const IMAGE_DOS_HEADER*)m_)->e_lfanew); const IMAGE_SECTION_HEADER*s_=IMAGE_FIRST_SECTION(n_); siBusca(m_+s_->VirtualAddress,s_->Misc.VirtualSize); }
@@ -379,8 +384,8 @@ static DWORD WINAPI hilo(void*z){ (void)z;
 #ifdef LAB
  oCL=pon(0x142a8b720+8*3,hCL); oNC=pon(0x143153e58+0x30,hNC); oCC=pon(0x142a8b720+8*8,hCC); oRH=pon(0x142ac9280+8*8,hRH); oFi=pon(0x1429c9eb0+8*21,hFi); pon(0x1429c9fd0+8*21,hFi); pon(0x1429ca0f0+8*21,hFi);
 #endif
- rP=pon(D(96),mP); rA=pon(VT+8*15,mA); /* The stock pause pages own their data. Queue edits until live gameplay. */ oIA=pon(VT_IA,hIA); nota("r32: native pause pages; inventory edits deferred until gameplay"); CreateThread(0,0,hiloMapa,0,0,0);
- oNext=pon(D(98),hNext); nota("Ready");
+ rP=pon(D(96),mP); rA=pon(VT+8*15,mA); /* The stock pause pages own their data. Queue edits until live gameplay. */ oIA=pon(VT_IA,hIA); nota("r33: native pause pages; inventory edits deferred until gameplay"); CreateThread(0,0,hiloMapa,0,0,0);
+ oNext=pon(D(98),hNext); nota("Ready"); perfil(PF_LISTO);
  for(;;){ if(!persona()) busca(); Sleep(persona()?2000:4000); } }
 /* the game itself, whatever its file is called: a big 64-bit program with the video library of the game */
 static int esElJuego(void){ B*h=(B*)GetModuleHandleA(0); IMAGE_NT_HEADERS64*n=(void*)(h+((IMAGE_DOS_HEADER*)h)->e_lfanew); char e[MAX_PATH],*b; GetModuleFileNameA(0,e,sizeof e); b=strrchr(e,'\\'); return n->OptionalHeader.SizeOfImage>0x2000000&&(GetModuleHandleA("binkw64.dll")||(b&&!_stricmp(b+1,"ACC.exe"))); }

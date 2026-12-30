@@ -26,12 +26,12 @@ sudo apt install gcc-mingw-w64-x86-64 libz-mingw-w64-dev
 sh compila.sh /tmp/check
 ```
 
-The debug menu and the map are built with `sh plugins/compila.sh`, and the launcher with `sh launcher/compila.sh`. They have to give these (2.11.6, revision 32):
+The debug menu and the map are built with `sh plugins/compila.sh`, and the launcher with `sh launcher/compila.sh`. They have to give these (2.11.6, revision 33):
 
 ```
-a161cc6d91e50f244a550c38cb327ed4d09999134003311e90f77e4ee038bccc  RogueOverhaul-Setup.exe
-5a714015face7c50aeb9a59c1b89da23cbc9f13eec0c87f376488adc068b6d0f  AC-Rogue-Cheats.asi
-871ff02775556536704ada2e56f6f404591a2d4007933f355e633a5f04e365ac  AC-Rogue-Menu-Background.asi
+147894a4acd74dcf57045372e08aeb898289367ff4d287940c0cace3651cb9d6  RogueOverhaul-Setup.exe
+c0e4a30edc049424cd7c1a7eee23e1ab8bac496786fb22b7b9a3598400d6230a  AC-Rogue-Cheats.asi
+1576657facf8a32fbbd6ae5afa2f2a53a6b27060ff69e1a55e83e6e7478ac79a  AC-Rogue-Menu-Background.asi
 4ecd9de7d1098ca99a7fc3ac80597c32bdf0a09660898ce00705a775b746ea8f  AC-Rogue-Menu-Pointer.asi
 0091d635d4bdbf60f0cefe92c1615e61e164008fff78a99d1165d179b05c4a60  AC-Rogue-Sharp-Textures.asi
 ```
