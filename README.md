@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/logo.svg" alt="Rogue Overhaul" width="100%"></p>
 
-<p align="center"><img src="docs/hero.jpg" alt="Rogue Overhaul 2.11.6 R33, release candidate. Promotional art made with AI, not an in-game capture" width="100%"></p>
+<p align="center"><img src="docs/hero.jpg" alt="Rogue Overhaul 2.11.7 R34, release candidate. Promotional art made with AI, not an in-game capture" width="100%"></p>
 
 <p align="center">
 <a href="https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/HaDezOG/Assassins-Creed-Rogue-Overhaul?style=for-the-badge&labelColor=0b1219&color=9c1f22&label=version"></a>
@@ -141,7 +141,8 @@ It opens while you play, with controller, keyboard or mouse, in 12 languages.
 | --- | --- |
 | **Shay** | Invulnerable, endless ammo and breath, enemies ignore you, heal, refill, Templar coat |
 | **Gear** | 24 outfits, 24 swords, 12 pairs of pistols, red blades and 35 characters |
-| **Hood** | Automatic, by hand, always up or always down, and the neckerchief |
+| **Hood** | Automatic, by hand, always up or always down, with a switch for each reason |
+| **Neckerchief** | The same choices, together with the hood or on its own. It still protects him from smoke and gas |
 | **Morrigan** | Can't sink, invisible, no headwind |
 | **People** | Bring allies or enemies, their strength, and enemies nearby who join you |
 | **World** | Weather, time of day, game speed, cutscenes, end the fight |
@@ -274,6 +275,7 @@ The animation of the game goes at 1.4 m/s whatever speed it is told. So he is mo
 | Version | What came |
 | --- | --- |
 | **2.11.5** | The whistle of the game itself, that calls the guards nearby and works while hanging. The crouch button gives way to missions, the helm, chests and points. Red blades that stay red. A start that protects itself. Three packages: Light, Standard and Experimental |
+| **2.11.7** | Pistols that keep loading at the speed you chose until both are ready. The hood and the neckerchief go up together in a fight, on being seen, running or crouching, and each reason has its own switch. [Known problems](docs/problems.md) |
 | **2.11.6** | The game no longer closes on starting with ReShade and the Ubisoft overlay. A debug menu where one press does one thing. Two new menu backgrounds, or your own, from the launcher. Whole health bars. The scenes of the story keep the original Shay. Clothes of Haytham and 29 others with his own face. [Known problems](docs/problems.md) |
 | **2.11.4** | The launcher, mods by other authors with a switch, saves that come back by themselves, crouching, the game language and exit from the menu |
 | **2.11.3** | The debug menu no longer closes the game in versions of it other than the one it was made with |
@@ -329,7 +331,7 @@ For Windows 10 (64-bit) and 11. For Linux and Steam Deck, see [docs/linux.md](do
 | --- | --- | --- |
 | **Light** | Frame rate, widescreen and ultrawide, maps, HUD, menus and the debug menu | [Latest release](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/latest) |
 | **Standard** | Light, plus controller buttons, sharper textures, red blades, characters, crouching and the whistle | [Latest release](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/latest) |
-| **Experimental** | Standard, plus climbing anything and the Templar outfit. Still being tested | [Pre-release](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.6-r33) |
+| **Experimental** | Standard, plus climbing anything and the Templar outfit. Still being tested | [Pre-release](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.7-r34) |
 
 **You already have the mod?** The same button updates it, whatever your version. Your settings, your picture and the parts you had switched off stay as they were, and the old files are kept in `_RogueOverhaul_backup`.
 
@@ -433,7 +435,7 @@ And everybody who downloads it, endorses it and comments on [Nexus Mods](https:/
 
 ## Español
 
-<p align="center"><img src="docs/hero-es.jpg" alt="Rogue Overhaul 2.11.6 R33, versión candidata. Arte promocional hecho con IA, no es una captura del juego" width="100%"></p>
+<p align="center"><img src="docs/hero-es.jpg" alt="Rogue Overhaul 2.11.7 R34, versión candidata. Arte promocional hecho con IA, no es una captura del juego" width="100%"></p>
 
 <p align="center"><b>Juega como Haytham, sal a la tormenta, llama a tus aliados y abre el mapa de un capitán. Todo en el juego que ya tienes.</b></p>
 
@@ -564,7 +566,8 @@ Se abre mientras juegas, con mando, teclado o ratón, en 12 idiomas.
 | --- | --- |
 | **Shay** | Invulnerable, munición y aire sin fin, los enemigos lo ignoran, curar, rellenar, abrigo templario |
 | **Equipo** | 24 trajes, 24 espadas, 12 pares de pistolas, espadas rojas y 35 personajes |
-| **Capucha** | Automática, a mano, siempre puesta o siempre quitada, y el pañuelo |
+| **Capucha** | Automática, a mano, siempre puesta o siempre quitada, con un interruptor para cada motivo |
+| **Pañoleta** | Lo mismo, junto con la capucha o por su cuenta. Sigue protegiéndolo del humo y del gas |
 | **Morrigan** | No se hunde, invisible, sin viento en contra |
 | **Personajes** | Traer aliados o enemigos, su fuerza, y que los enemigos cercanos se unan a ti |
 | **Mundo** | Clima, hora del día, velocidad del juego, escenas, terminar la pelea |
@@ -697,6 +700,7 @@ La animación del juego va a 1,4 m/s, se le diga la velocidad que se le diga. As
 | Versión | Qué llegó |
 | --- | --- |
 | **2.11.5** | El silbido del propio juego, que atrae a los guardias cercanos y funciona colgado. El botón de agacharse cede el paso a misiones, timón, cofres y puntos. Espadas rojas que no vuelven a las normales. Un arranque que se protege solo. Tres paquetes: Light, Standard y Experimental |
+| **2.11.7** | Pistolas que siguen cargando a la velocidad que elegiste hasta que están las dos. La capucha y la pañoleta se ponen juntas en combate, al ser visto, al correr o al agacharse, y cada motivo tiene su interruptor. [Problemas conocidos](docs/problems.md#español) |
 | **2.11.6** | El juego ya no se cierra al arrancar con ReShade y el overlay de Ubisoft. Un menú debug donde una pulsación hace una cosa. Dos fondos nuevos para el menú, o el tuyo, desde el launcher. Barras de salud enteras. Las escenas de la historia conservan al Shay original. Ropa de Haytham y de otros 29 con su propio rostro. [Problemas conocidos](docs/problems.md) |
 | **2.11.4** | El launcher, mods de otros autores con interruptor, partidas que vuelven solas, agacharse, y el idioma del juego y salir desde el menú |
 | **2.11.3** | El menú debug ya no cierra el juego en versiones distintas a la que se usó para hacerlo |
@@ -752,7 +756,7 @@ Para Windows 10 (64 bits) y 11. Para Linux y Steam Deck, mira [docs/linux.md](do
 | --- | --- | --- |
 | **Light** | FPS, pantalla ancha y ultrawide, mapas, HUD, menús y el menú debug | [Última versión](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/latest) |
 | **Standard** | Light, más botones del mando, texturas más nítidas, espadas rojas, personajes, agacharse y silbar | [Última versión](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/latest) |
-| **Experimental** | Standard, más escalar cualquier cosa y el traje templario. Sigue en pruebas | [Pre-release](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.6-r33) |
+| **Experimental** | Standard, más escalar cualquier cosa y el traje templario. Sigue en pruebas | [Pre-release](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.7-r34) |
 
 **¿Ya tienes el mod?** El mismo botón lo pone al día, tengas la versión que tengas. Tus ajustes, tu imagen y las partes que tenías apagadas se quedan igual, y los archivos viejos se guardan en `_RogueOverhaul_backup`.
 

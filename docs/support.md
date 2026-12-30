@@ -25,7 +25,7 @@ I'm HaDezOG. I make overhauls that bring games I love up to date: wide screens, 
 
 | Project | Status |
 | --- | --- |
-| [Rogue Overhaul](../README.md) | Published, 2.11.6 (release candidate) |
+| [Rogue Overhaul](../README.md) | Published, 2.11.7 (release candidate) |
 | Overhauls of other games | Being tried. I will present them here when there is something that works |
 
 These are independent fan projects. They are not made, endorsed or paid by Ubisoft or any other company, and each game belongs to its owners.
@@ -53,7 +53,7 @@ Soy HaDezOG. Hago overhauls que ponen al día juegos que me gustan: pantallas an
 
 | Proyecto | Estado |
 | --- | --- |
-| [Rogue Overhaul](../README.md) | Publicado, 2.11.6 (versión candidata) |
+| [Rogue Overhaul](../README.md) | Publicado, 2.11.7 (versión candidata) |
 | Overhauls de otros juegos | En pruebas. Los presentaré aquí cuando haya algo que funcione |
 
 Son proyectos independientes de un aficionado. Ni Ubisoft ni ninguna otra empresa los hace, los respalda ni los paga, y cada juego pertenece a sus dueños.

@@ -6,8 +6,13 @@
 
 ## English
 
-| What | Status in revision 33 | Evidence |
+| What | Status in revision 34 | Evidence |
 | --- | --- | --- |
+| The game stopped in the middle of the campaign, with no message (one report, revision 33, after 34 minutes) | Cause not confirmed | No error of the game, of the mod or of Windows was left, and the launcher, a separate program, stopped at the same moment. That points to the whole PC. New logs were added: the four last ones are kept, the memory is written every minute, and the launcher says if Windows was started again since |
+| Loading the pistols at x1.5, x2 or x3 went back to normal halfway, or did nothing | Corrected | Game: with the button, by itself after the last shot, crouched and with an enemy in front, until both pistols are loaded. Walking or running, the game itself stops the loading, at any speed. With the keyboard: simulated |
+| The neckerchief went up with every shot | Corrected | Game. The smoke of the pistols counted as gas |
+| The hood and the neckerchief go up when he crouches, runs, fights or is seen | Improved | Game. In smoke or gas, and with "enemies near": simulated |
+| Hood or neckerchief in restricted areas | Not possible yet | It has not been found how the game marks them |
 | The neckerchief stayed over his face in scenes | Corrected | Game: a scene played with it on before. The game leaves the order for when he moves again, so now the mod takes it off at once |
 | No ponytail, in scenes and after being somebody else | Corrected | Game: after changing looks and clothes. In a scene, simulated: pending |
 | Red blades missing after a scene | Corrected, pending | They waited 8 to 18 s, until he walked. Now one second. Simulated with the times of a real session |
@@ -16,6 +21,7 @@
 | The health bars stay white from the seventh piece on (Shay with upgrades, and the Morrigan) | Corrected, pending | The mod only painted six. Not seen with every upgrade yet |
 | The debug menu changed another option, or lost presses | Corrected | Simulated: 292 diagonals, every setting and switch. The menu itself, in the game |
 | Your own menu background | New | Simulated in 16:9, 21:9 and 32:9. The new default one, in the game at 21:9 |
+| Starting on Ubisoft Connect, copying Standard by hand | Works | A player whose game closed with earlier versions confirmed it with revision 33. Installing with the launcher on that PC, and a long campaign: pending |
 | Steam | This build has not been played there yet | It has the same parts. The place where it draws was found in both known `ACC.exe` |
 | "Always on" hood: his hands still go to it when going aboard | Corrected, pending | The mod took it down for a moment in short scenes. If the game itself plays the gesture, it can still be seen |
 | The Templar outfit is not in Equipment | It is how it works | It takes the place of Shay's Assassin outfit, the one he starts the game with: wear that one. Only in Experimental and in its own package, off until `Enabled = 1` in `AC-Rogue-Templar-Outfit.ini` |
@@ -27,8 +33,13 @@
 
 ## Español
 
-| Qué | Estado en la revisión 33 | Prueba |
+| Qué | Estado en la revisión 34 | Prueba |
 | --- | --- | --- |
+| El juego se detuvo en plena campaña, sin mensaje (un informe, revisión 33, a los 34 minutos) | Causa sin confirmar | No quedó ningún error del juego, del mod ni de Windows, y el launcher, que es un programa aparte, se detuvo en el mismo momento. Eso apunta al equipo entero. Hay registros nuevos: se guardan los cuatro últimos, se anota la memoria cada minuto, y el launcher dice si Windows arrancó después |
+| La recarga a x1,5, x2 o x3 volvía a la normal a la mitad, o no hacía nada | Corregido | En el juego: con el botón, sola tras el último disparo, agachado y con un enemigo delante, hasta que están las dos pistolas. Andando o corriendo es el propio juego el que corta la recarga, a cualquier velocidad. Con el teclado: simulado |
+| La pañoleta subía con cada disparo | Corregido | En el juego. El humo de las pistolas contaba como gas |
+| La capucha y la pañoleta se ponen al agacharse, correr, pelear o ser visto | Mejorado | En el juego. En humo o gas, y con «enemigos cerca»: simulado |
+| Capucha o pañoleta en zonas restringidas | Aún no es posible | No se ha encontrado cómo las marca el juego |
 | La pañoleta seguía en la cara durante las escenas | Corregido | En el juego: una escena, con la pañoleta puesta antes. El juego deja la orden para cuando vuelva a moverse, así que ahora el mod la quita al instante |
 | Sin coleta, en escenas y tras llevar otro aspecto | Corregido | En el juego: tras cambiar de aspecto y de ropa. En una escena, simulado: por ver |
 | Espadas rojas que faltan tras una escena | Corregido, por ver | Esperaban de 8 a 18 s, hasta que caminaba. Ahora, un segundo. Simulado con los tiempos de una sesión real |
@@ -37,6 +48,7 @@
 | Las barras de salud quedan blancas desde el séptimo trozo (Shay con mejoras, y el Morrigan) | Corregido, por ver | El mod solo pintaba seis. Aún no visto con todas las mejoras |
 | El menú debug cambiaba otra opción o perdía pulsaciones | Corregido | Simulado: 292 diagonales, cada ajuste y cada interruptor. El menú en sí, en el juego |
 | Tu propio fondo del menú | Nuevo | Simulado en 16:9, 21:9 y 32:9. El nuevo predeterminado, en el juego a 21:9 |
+| Arrancar en Ubisoft Connect, copiando Standard a mano | Funciona | Lo confirmó con la revisión 33 un jugador al que las anteriores se le cerraban. Instalarlo ahí con el launcher, y una campaña larga: por ver |
 | Steam | Esta compilación aún no se ha jugado ahí | Lleva las mismas partes. El sitio donde dibuja se encontró en los dos `ACC.exe` conocidos |
 | Capucha «siempre»: las manos van a ella al abordar | Corregido, por ver | El mod la bajaba un momento en escenas cortas. Si el gesto lo hace el propio juego, aún puede verse |
 | El traje templario no sale en Equipamiento | Funciona así | Ocupa el lugar del traje de Asesino de Shay, el que lleva al empezar: ponte ese. Solo en Experimental y en su propio paquete, apagado hasta `Enabled = 1` en `AC-Rogue-Templar-Outfit.ini` |

@@ -3,7 +3,8 @@ enum { ACC, SINO, VAL, CONF, DAR, TRAE, ROPA_, DATO, TOMA, CARA_ }; enum { SINJU
 typedef struct { const wchar_t *const *n, *const *d; int tipo, marca, t; const char *q; const wchar_t *const *lista; int nl, val; } Op;
 #include "textos_menu.h"
 #include "fotos.h"
-static const wchar_t *VELS[] = { L"0.25x", L"0.5x", L"0.75x", L"1x", L"1.5x", L"2x", L"3x" }, *CANT[] = { L"+100", L"+500", L"+1000", L"+5000", L"+10000", L"+50000", L"+100000" }, *BOT[] = { L"Auto", L"Xbox", L"DualSense", L"*", L"Nintendo" }, *CAPU[] = { L"0", L"Auto", L"2", L"3" };
+static const wchar_t *VELS[] = { L"0.25x", L"0.5x", L"0.75x", L"1x", L"1.5x", L"2x", L"3x" }, *CANT[] = { L"+100", L"+500", L"+1000", L"+5000", L"+10000", L"+50000", L"+100000" }, *BOT[] = { L"Auto", L"Xbox", L"DualSense", L"*", L"Nintendo" }, *CAPU[] = { L"0", L"Auto", L"2", L"3", L"4" }, *RATOS[] = { L"0 s", L"1.5 s", L"3 s", L"5 s" };
+static const int RATON[] = { 0, 1500, 3000, 5000 };
 static const double VELN[] = { .25, .5, .75, 1, 1.5, 2, 3 }; static const int CANTN[] = { 100, 500, 1000, 5000, 10000, 50000, 100000 };
 static Op SHAY[] = { { N_GOD, D_GOD, SINO, 0, T_VIDA }, { N_AMMO, D_AMMO, SINO, 0, T_MUNI }, { N_HIDE, D_HIDE, SINO, 0, T_INVIS }, { N_AIR, D_AIR, SINO, 0, T_AIRE }, { N_NORED, D_NORED, SINO, SINJUEGO, T_SINR }, { N_HEAL, D_HEAL, ACC, 0, 0, "curar" }, { N_FILL, D_FILL, ACC, 0, 0, "equipo" }, { N_COAT, D_COAT, SINO, SINJUEGO, T_ABRI }, { N_SIGILO, D_SIGILO, CONF, SINJUEGO, 0, 0, 0, 3, 1 }, { N_ROT, D_ROT, SINO, SINJUEGO, T_ROT }, { N_TREPA, D_TREPA, SINO, SINJUEGO, T_TREPA } }; /* other parts find theirs by its place: new ones always go last */
 typedef struct { unsigned long long id; const wchar_t *const *n; const wchar_t *nombre; } Alguien;
@@ -19,7 +20,10 @@ static const wchar_t *CARGAS[] = { L"1x", L"1.5x", L"2x", L"3x" };
 static Op ROPERO[] = { { N_SUIT, D_SUIT, ROPA_, 0, 0, "viste", 0, sizeof ROPA / sizeof *ROPA, 0 }, { N_SWORD, D_SWORD, ROPA_, SINJUEGO, 1, "acero", 0, sizeof ACEROS / sizeof *ACEROS, 0 }, { N_PIST, D_SWORD, ROPA_, SINJUEGO, 2, "fuego", 0, sizeof FUEGOS / sizeof *FUEGOS, 0 }, { N_REDB, D_REDB, SINO, SINJUEGO, T_ROJA }, { N_LOOK, D_LOOK, CARA_, 0, 0, 0, 0, NCARAS, 0 }, { N_SELF, D_SELF, ACC, SINJUEGO, 0, "@shay" }, { N_LOAD, D_LOAD, CONF, SINJUEGO, 0, 0, CARGAS, 4, 2 }, { N_ROPADE, D_ROPADE, CARA_, 0, 1, 0, 0, NROPADE, 0 } };
 #define OPROPADE (&ROPERO[7])
 #define OPCARGA (&ROPERO[6])
-static Op CAPA[] = { { N_HOOD, D_HOOD, CONF, SINJUEGO, 0, 0, CAPU, 4, 1 }, { N_HFIGHT, D_HFIGHT, SINO, SINJUEGO, T_CPEL }, { N_HRUN, D_HRUN, SINO, SINJUEGO, T_CCOR }, { N_HHIDE, D_HHIDE, SINO, SINJUEGO, T_CESC }, { N_HSCENE, D_HSCENE, SINO, SINJUEGO, T_CCIN }, { N_HHELM, D_HHELM, SINO, SINJUEGO, T_CTIM }, { N_HNOW, D_HNOW, ACC, 0, 0, "capucha" }, { N_HALL, D_HALL, SINO, SINJUEGO, T_CTOD }, { N_SCARF, D_SCARF, SINO, SINJUEGO, T_PANU }, { N_HCROU, D_HCROU, SINO, SINJUEGO, T_CAGA } };
+static Op CAPA[] = { { N_HOOD, D_HOOD, CONF, SINJUEGO, 0, 0, CAPU, 5, 1 }, { N_HFIGHT, D_HFIGHT, SINO, SINJUEGO, T_CPEL }, { N_HRUN, D_HRUN, SINO, SINJUEGO, T_CCOR }, { N_HHIDE, D_HHIDE, SINO, SINJUEGO, T_CESC }, { N_HSCENE, D_HSCENE, SINO, SINJUEGO, T_CCIN }, { N_HHELM, D_HHELM, SINO, SINJUEGO, T_CTIM }, { N_HNOW, D_HNOW, ACC, 0, 0, "capucha" }, { N_HALL, D_HALL, SINO, SINJUEGO, T_CTOD }, { N_HVIS, D_HVIS, SINO, SINJUEGO, T_CVIS }, { N_HCROU, D_HCROU, SINO, SINJUEGO, T_CAGA }, { N_HCER, D_HCER, SINO, SINJUEGO, T_CCER }, { N_HHUM, D_HHUM, SINO, SINJUEGO, T_CHUM } };
+static Op PANU[] = { { N_SCARF, D_SCARF, CONF, SINJUEGO, 0, 0, CAPU, 5, 1 }, { N_PSIN, D_PSIN, SINO, SINJUEGO, T_PSIN }, { N_HFIGHT, D_HFIGHT, SINO, SINJUEGO, T_PPEL }, { N_HRUN, D_HRUN, SINO, SINJUEGO, T_PCOR }, { N_HHIDE, D_HHIDE, SINO, SINJUEGO, T_PESC }, { N_HCROU, D_HCROU, SINO, SINJUEGO, T_PAGA }, { N_HVIS, D_HVIS, SINO, SINJUEGO, T_PVIS }, { N_HCER, D_HCER, SINO, SINJUEGO, T_PCER }, { N_HNOW, D_HNOW, ACC, 0, 0, "pano" }, { N_RATO, D_RATO, CONF, SINJUEGO, 0, 0, RATOS, 4, 1 } };
+#define OPPANU (&PANU[0])
+#define OPRATO (&PANU[9])
 static Op VIAJE[] = { { N_GOAL, D_GOAL, ACC, 0, 0, "meta" }, { N_MARK, D_MARK, ACC, 0, 0, "marca" }, { N_SHIP, D_SHIP, ACC, 0, 0, "alabarco" }, { N_BACK, D_BACK, ACC, 0, 0, "vuelve" } };
 static Op BARCO[] = { { N_SGOD, D_SGOD, SINO, 0, T_BVIDA }, { N_SHID, D_SHID, SINO, 0, T_BINV }, { N_WIND, D_WIND, SINO, 0, T_VIENTO } };
 static Op MUNDO[] = { { N_SKIP, D_SKIP, ACC, SINJUEGO, 0, "@cine" }, { N_NOCINE, D_NOCINE, SINO, SINJUEGO, T_CINE }, { N_SPEED, D_SPEED, VAL, 0, 0, 0, VELS, 7, 3 }, { N_TIME, D_TIME, VAL, 0, 0, 0, 0, 4, 0 }, { N_WEATH, D_WEATH, VAL, 0, 0, 0, 0, 6, 0 }, { N_CALM, D_CALM, ACC, 0, 0, "calma" }, { N_WANTED, D_WANTED, ACC, 0, 0, "busca" } };
@@ -45,11 +49,11 @@ static const struct { int v; const wchar_t *n; } TECLAS_[20] = { { VK_F1, L"F1" 
 static const wchar_t *const *const CIELOS[6] = { U_AUTO, U_W1, U_W2, U_W3, U_W4, U_W0 }, *const *const FUERZAS[3] = { U_F0, U_F1, U_F2 };
 typedef struct { const wchar_t *const *n; Op *o; int k; } Cat;
 #define C_(a, x) { a, x, sizeof x / sizeof *x }
-static Cat CATS[] = { C_(C_SHAY, SHAY), C_(C_GEAR, ROPERO), C_(C_HOOD, CAPA), C_(C_SHIP, BARCO), C_(C_PEOPLE, PERSONAS), C_(C_WORLD, MUNDO), C_(C_TRAVEL, VIAJE), C_(C_ITEMS, COSAS), C_(C_STATS, DATOS), C_(C_SETTINGS, AJUSTES) };
+static Cat CATS[] = { C_(C_SHAY, SHAY), C_(C_GEAR, ROPERO), C_(C_HOOD, CAPA), C_(N_SCARF, PANU), C_(C_SHIP, BARCO), C_(C_PEOPLE, PERSONAS), C_(C_WORLD, MUNDO), C_(C_TRAVEL, VIAJE), C_(C_ITEMS, COSAS), C_(C_STATS, DATOS), C_(C_SETTINGS, AJUSTES) };
 #define NC ((int)(sizeof CATS / sizeof *CATS))
 /* Editions: [Menu] Edition = 1 Light, 2 Standard, 3 Experimental. Not written: Standard. The options never move from their place in the lists: the ones that aren't in an edition are just not shown, and what they turn on doesn't start */
 static const char *const EDI_N[] = { "?", "Light", "Standard", "Experimental" };
-static int opVe(const Op *o) { if (edicion < 3 && o->tipo == SINO && o->t == T_TREPA) return 0; if (edicion < 2 && (o == OPSIGILO || o == &AJUSTES[5] || o == OPAGATEC || o == OPCARA || o == &ROPERO[5] || o == OPROPADE || (o->tipo == SINO && (o->t == T_ROT || o->t == T_CAGA || o->t == T_ROJA)))) return 0; return 1; }
+static int opVe(const Op *o) { if (edicion < 3 && o->tipo == SINO && o->t == T_TREPA) return 0; if (edicion < 2 && (o == OPSIGILO || o == &AJUSTES[5] || o == OPAGATEC || o == OPCARA || o == &ROPERO[5] || o == OPROPADE || (o->tipo == SINO && (o->t == T_ROT || o->t == T_CAGA || o->t == T_PAGA || o->t == T_ROJA)))) return 0; return 1; }
 static int catVe(int c) { return edicion > 1 || CATS[c].o != PERSONAS; }
 static int catN(int c) { int i, n = 0; for (i = 0; i < CATS[c].k; i++) n += opVe(CATS[c].o + i); return n; }
 static int filaDe(int c, int i) { int j, n = 0; for (j = 0; j < i; j++) n += opVe(CATS[c].o + j); return n; } /* the row where option i is drawn */

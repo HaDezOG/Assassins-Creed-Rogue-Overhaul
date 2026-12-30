@@ -100,6 +100,8 @@ static int hostiles(Q c, float r, Q *v, int m) { Q bu[64], w = 0; Ar a; int i, k
 /* In a fight the crouch button blocks, so a tap is left to the game; but only if there is somebody fighting him close enough to need it. With them far away, however many, a tap crouches */
 #define AGA_ALCANCE 9.f
 static int peleaCerca(Q c) { Q v[32]; V4 y = donde(c); int i, n = hostiles(c, AGA_ALCANCE, v, 32); for (i = 0; i < n; i++) if (fabsf(donde(v[i]).z - y.z) < 4) return 1; return 0; } /* anybody against him counts: in the middle of a fight the game often marks none of them as fighting (four at two metres, 29 December 2026) */
+/* somebody is after him: the state the game gives a soldier from the moment he goes for him */
+static int visto(Q c) { Q v[32]; int i, n = hostiles(c, 40, v, 32); for (i = 0; i < n; i++) if (combate(v[i])) return 1; return 0; }
 static int hayEnemigo(Q c, float r) { Q v[8]; V4 yo_ = donde(c); int i, n = hostiles(c, r, v, 8); for (i = 0; i < n; i++) if (fabsf(donde(v[i]).z - yo_.z) < 9) return 1; return 0; }
 /* The game leaves whoever was looked at in eagle vision painted red for good. This takes the mark off once it's closed */
 static void sinMarcas(Q c) { static ULONGLONG tl; ULONGLONG t = GetTickCount64(); Q bu[64], w = 0; Ar a; int i, k; if (t - tl < 250) return; tl = t; if (aguila(c)) return; memset(&a, 0, sizeof a); a.p = (Q)bu; a.cap = 0x8040; if (!leeq(objeto + 0x10, &w) || !w) return; k = F_ALREDEDOR(w, 90, &a, 60, 1);
@@ -255,7 +257,10 @@ static void miraSombrero(Q cuerpo, Q cara) { Q i, m, u, a, b; int k, d; som.n = 
 static int peleando(Q c); static volatile ULONGLONG tCorre; static Q cap(Q c); static int puesta(Q h); static volatile LONG capucha;
 static int conMasc(Q h) { return ((B (*)(Q))(*(Q **)h)[0x718 / 8])(h); }
 static Q mascSube(Q x) { return x + 0x730; } static Q mascBaja(Q x) { return x + 0x738; }
-static int enHumo(Q y) { Q g = ((Q (*)(Q, int))(*(Q **)y)[0x90 / 8])(y, 0x11); if (!g) return 0; g += 0x60; return ((B (*)(Q))(*(Q **)g)[0x1c8 / 8])(g) || ((B (*)(Q))(*(Q **)g)[0x98 / 8])(g); }
+static int enHumo(Q y) { Q g; static int antes; static ULONGLONG tl; ULONGLONG t = GetTickCount64();
+  /* both signs are also on while he aims, fires and loads a pistol (seen in the game on 29 December 2026: the neckerchief went up with every shot). Meanwhile what was there before counts, and a smoke bomb is seen apart */
+  if (cargaDe || (tTiro && t - tTiro < 4500) || (tCambio && t - tCambio < 3000) || (tHerr && (LONGLONG)(t - tHerr) < 3000) || (tApunta && (LONGLONG)(t - tApunta) < 1500)) { if (t - tl > 12000) antes = 0; return antes; }
+  if (!(g = ((Q (*)(Q, int))(*(Q **)y)[0x90 / 8])(y, 0x11))) return antes = 0; g += 0x60; tl = t; return antes = ((B (*)(Q))(*(Q **)g)[0x1c8 / 8])(g) || ((B (*)(Q))(*(Q **)g)[0x98 / 8])(g); }
 static void ponMasc(Q y, int si) { Q a, e, r = 0, v; if (!leeq(y + 0x1e8, &a) || !a || !leeq(a + 8, &e) || !e) return; ((void (*)(Q *, Q, Q, Q (*)(Q)))D(85))(&r, e, e, si ? mascSube : mascBaja); if (r) InterlockedDecrement((LONG *)(r + 8));
   v = ((Q (*)(void))D(86))(); if (!v) return; *(B *)(v + 0x14) = si; if (si) *(float *)(v + 0x10) = __builtin_inff(); ((void (*)(Q, Q))D(28))(v, e); if (!si) *(B *)(y + 0xb70) = 0; }
 /* The game's mask only counts against gas: a smoke bomb carries its own mark of whether it bothers Shay (0x164) and never looks at his face. Every bomb is a copy of its model, so each copy is noted when it is made,
@@ -267,9 +272,14 @@ static void cuidaHumo(int m) { Q v; int i; DWORD o; if (!oCopiaH) { Q *s = (Q *)
   conM = m; for (i = 0; i < 32; i++) if (HUMOS[i].p) { if (!leeq(HUMOS[i].p, &v) || v != VT_HUMO) HUMOS[i].p = 0; else if (HUMOS[i].era) *(volatile B *)(HUMOS[i].p + 0x164) = !m; } }
 static int bombaCerca(Q c) { Q v, e; int i; for (i = 0; i < 32; i++) if (HUMOS[i].p && HUMOS[i].era && leeq(HUMOS[i].p, &v) && v == VT_HUMO && leeq(HUMOS[i].p + 0x188, &v) && v && (e = datosDe(v)) && lejos(donde(e), donde(c)) < 8) return 1; return 0; }
 static int panPuse; /* it is on his face because the mod put it there */
-static void panuelo(Q c, int quiere) { static ULONGLONG tl, tq, tn, tp, tb, ts, tm; static V4 u; static float vel; static int dicho; ULONGLONG t = GetTickCount64(); Q v[MAXV], h, y; V4 p; int i, n, arriba, hay = 0, humo; if (t - tl < 40 || (!quiere && !panPuse)) { if (!quiere && conM) cuidaHumo(0); return; } tl = t;
-  if (!(h = cap(c))) return; y = h - 0x1f0; p = donde(c); if (t > tq && t - tq < 1500) { float w = lejos(p, u) * 1000 / (t - tq); vel += ((w > 14 ? vel : w) - vel) * .5f; } u = p; tq = t; if (peleando(c)) tp = t; if (t - tn > 350) { tn = t; if (hayEnemigo(c, panPuse ? 20 : 15)) tb = t; } if ((t - tCorre < 160 && vel > .5f) || vel > 3.7f || (vel > 2.7f && t - ts < 300)) ts = t;
-  humo = enHumo(y) || bombaCerca(c); arriba = capucha == 1 || puesta(h) ? puesta(h) : (tp && t - tp < 2500) || (tb && t - tb < 1500) || (ts && t - ts < 600); arriba = quiere && (arriba || humo); n = conMasc(h) != 0; cuidaHumo(n && quiere); if (n == arriba || (!arriba && !panPuse)) { if (n == arriba) { if (panPuse != arriba && dicho != arriba) nota("Neckerchief %s%s", arriba ? "up" : "down", humo ? " (smoke)" : ""); dicho = panPuse = arriba; } return; }
+static int humoCerca(Q c) { Q h = cap(c); return h && (enHumo(h - 0x1f0) || bombaCerca(c)); }
+/* 0 the game's own, 1 by itself, 2 always, 3 never, 4 by hand. By itself and together with the hood it goes up when his hands get to the hood; if the hood can't (an outfit without one, his hands busy), it goes up anyway.
+   In smoke and gas it always goes up, except in 0 and 3: what the switches say is only how he looks, and this is what protects him */
+static int panDebe(Q h, ULONGLONG t, int humo) { static ULONGLONG t0; int trig, juntos = quiero[T_PSIN], timon = !!((Q (*)(Q))D(92))(objeto) && !quiero[T_CTIM]; if (panModo == 3 || !panModo) return 0; if (humo || panModo == 2) return 1; if (panModo == 4) return panMano == 1; if (panMano) { if (panMano == 1) return 1; if (moCuales(t, juntos ? MO_CAP : MO_PAN)) return 0; panMano = 0; }
+  if (!juntos) return !timon && moCuales(t, MO_PAN); if (capucha != 1 || mano) return puesta(h); trig = timon ? 0 : moCuales(t, MO_CAP); if (!trig) t0 = 0; else if (!t0) t0 = t; return puesta(h) || (t0 && t - t0 > 1700); }
+static int panAhora(Q c) { Q h = cap(c); if (!h || !panModo) return 0; panMano = conMasc(h) ? 2 : 1; if (panModo == 3) panModo = 4; return 1; }
+static void panuelo(Q c, int quiere) { static ULONGLONG tl, tm; static int dicho, van; ULONGLONG t = GetTickCount64(); Q v[MAXV], h, y; int i, n, arriba, hay = 0, humo; if (t - tl < 40 || (!quiere && !panPuse)) { if (!quiere && conM) cuidaHumo(0); return; } tl = t;
+  if (!(h = cap(c))) return; y = h - 0x1f0; humo = enHumo(y) || bombaCerca(c); n = conMasc(h) != 0; if (panModo == 3 && n && !humo) panPuse = 1; /* never: also what the game put on, but not in gas */ arriba = quiere && panDebe(h, t, humo); cuidaHumo(n && quiere); if (n == arriba || (!arriba && !panPuse)) { if (n == arriba) { if (panPuse != arriba && dicho != arriba && van++ < 200) nota("Neckerchief %s%s", arriba ? "up" : "down", humo ? " (smoke)" : ""); dicho = panPuse = arriba; } return; }
   if (t - tm < 250) return; tm = t; if (arriba) { n = piezas(c, v, MAXV); for (i = 0; i < n; i++) { Q id = idPieza(v[i]); hay |= id == PAN_NO ? 1 : id == PAN_SI ? 2 : 0; } if (hay != 3) return; } ponMasc(y, arriba); }
 /* ---- The coat Shay wears later in the story, on the young Shay ----
    He is still the young one for the game: his face, his hair, his beard and his hood stay, only the clothes are others. When the story gives him anything else to wear, this does nothing */

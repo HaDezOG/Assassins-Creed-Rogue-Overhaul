@@ -1,4 +1,4 @@
-﻿ROGUE OVERHAUL 2.11.6, Revision 33 (pre-release)
+﻿ROGUE OVERHAUL 2.11.7, Revision 34 (pre-release)
 HaDezOG
 https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul
 https://www.nexusmods.com/assassinscreedrogue/mods/502
@@ -172,19 +172,19 @@ Aby usunąć, skasuj dinput8.dll i pliki w plugins zaczynające się od AC-Rogue
 若要移除，請刪除 dinput8.dll 以及 plugins 中以 AC-Rogue 或 AC.Rogue 開頭的檔案。若開啟過聖殿騎士服裝，請先在它的 .ini 設定 Enabled = 0，並啟動遊戲一次。
 
 ============================================================
-PRE-RELEASE 30
+RELEASE CANDIDATE 34
 ============================================================
 
 EN
-Test build. It goes over Revision 29 or any older version: copy, replace, play. The stable version is still 2.11.4 Revision 29.
+It goes over any older version: copy, replace, play.
 - dinput8.dll and the plugins folder go next to ACC.exe, never inside another folder.
-- Replacing the .ini files puts the settings back to default. To keep yours, skip the .ini files.
+- Replacing the .ini files puts the settings back to default. To keep yours, skip the .ini files: the new options have their own defaults.
 - The game closes when it opens? Just open it again: the mod starts with less each time (safe start). To try everything again, delete plugins\AC-Rogue-Start.txt.
-- To tell me about a problem, send plugins\AC-Rogue-Cheats.log and plugins\AC-Rogue-Session.log.
+- To tell me about a problem, send AC-Rogue-Cheats.log and AC-Rogue-Session.log from plugins. If you opened the game again since, send AC-Rogue-Cheats-1.log too.
 
 ES
-Versión de prueba. Va encima de la Revisión 29 o de cualquier otra anterior: copiar, reemplazar y jugar. La estable sigue siendo la 2.11.4 Revisión 29.
+Va encima de cualquier versión anterior: copiar, reemplazar y jugar.
 - dinput8.dll y la carpeta plugins van junto a ACC.exe, nunca dentro de otra carpeta.
-- Si reemplazas los .ini, los ajustes vuelven a los de fábrica. Para conservar los tuyos, no copies los .ini.
+- Si reemplazas los .ini, los ajustes vuelven a los de fábrica. Para conservar los tuyos, no copies los .ini: las opciones nuevas traen su propio valor.
 - ¿El juego se cierra al abrir? Vuelve a abrirlo: el mod arranca con menos cosas cada vez (inicio seguro). Para probarlo todo otra vez, borra plugins\AC-Rogue-Start.txt.
-- Para contarme un problema, envía plugins\AC-Rogue-Cheats.log y plugins\AC-Rogue-Session.log.
+- Para contarme un problema, envía AC-Rogue-Cheats.log y AC-Rogue-Session.log de plugins. Si ya volviste a abrir el juego, envía también AC-Rogue-Cheats-1.log.

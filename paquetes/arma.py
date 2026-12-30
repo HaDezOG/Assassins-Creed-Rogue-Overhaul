@@ -2,7 +2,7 @@
 """The three packages to copy and replace: Light, Standard and Experimental.
 python3 paquetes/arma.py folder-with-AC-Rogue-Templar-Outfit out-folder"""
 import sys, zipfile, hashlib, pathlib
-R = pathlib.Path(__file__).resolve().parent.parent; P = R/'payload'; leeme = R/'paquetes/LEEME.txt'; traje, sale = map(pathlib.Path, sys.argv[1:3]); NEXUS = 'nexus' in sys.argv[3:]; V = '2.11.6-r33' # Nexus: the sharp textures are a file of their own there
+R = pathlib.Path(__file__).resolve().parent.parent; P = R/'payload'; leeme = R/'paquetes/LEEME.txt'; traje, sale = map(pathlib.Path, sys.argv[1:3]); NEXUS = 'nexus' in sys.argv[3:]; V = '2.11.7-r34' # Nexus: the sharp textures are a file of their own there
 BASE = ['AC-Rogue-Cheats.asi', 'AC-Rogue-Menu-Background.asi', 'AC-Rogue-Menu-Background.ini', 'AC-Rogue-Menu-Background-Story.jpg', 'AC.Rogue.PatchFix.asi', 'AC.Rogue.PatchFix.ini']
 MAS = ['AC-Rogue-Controller.asi', 'AC-Rogue-Menu-Pointer.asi', 'AC-Rogue-Menu-Pointer.ini', 'AC-Rogue-Sharp-Textures.asi', 'AC-Rogue-Sharp-Textures.ini']
 LLEVA = {1: 'FPS-Ultrawide-HUD-Maps-DebugMenu', 2: 'Light-Controller-Textures-RedBlades-Characters-Crouch-Whistle', 3: 'Standard-ClimbAnything-TemplarOutfit'}
@@ -41,10 +41,10 @@ The game stays at 60 FPS. For more, in plugins/AC.Rogue.PatchFix.ini: FPSUnlock=
 El juego queda a 60 FPS. Para subirlos, en plugins/AC.Rogue.PatchFix.ini: FPSUnlock=true y Target=120, 144... o 0 sin límite.
 
 '''
-    t_ = t.replace('ROGUE OVERHAUL 2.11.6, Revision 33 (pre-release)', 'ROGUE OVERHAUL ' + nom.upper() + '   2.11.6, Revision 33'); assert t_ != t; i = t_.index('=' * 20); x['LEEME - README.txt'] = ('\ufeff' + (t_[:i] + c + t_[i:])).replace('\n', '\r\n').encode('utf-8')
+    t_ = t.replace('ROGUE OVERHAUL 2.11.7, Revision 34 (pre-release)', 'ROGUE OVERHAUL ' + nom.upper() + '   2.11.7, Revision 34'); assert t_ != t; i = t_.index('=' * 20); x['LEEME - README.txt'] = ('\ufeff' + (t_[:i] + c + t_[i:])).replace('\n', '\r\n').encode('utf-8')
     assert not any('HDR' in k.upper() for k in x)
     z = sale/f'Rogue-Overhaul-{nom}_{LLEVA[n]}_{V}.zip'
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as q:
-        for k in sorted(x): i_ = zipfile.ZipInfo(k, (2026, 12, 29, 12, 0, 0)); i_.compress_type = zipfile.ZIP_DEFLATED; q.writestr(i_, x[k], compresslevel=9)
+        for k in sorted(x): i_ = zipfile.ZipInfo(k, (2026, 12, 30, 12, 0, 0)); i_.compress_type = zipfile.ZIP_DEFLATED; q.writestr(i_, x[k], compresslevel=9)
     sumas.append(f'{hashlib.sha256(z.read_bytes()).hexdigest()}  {z.name}'); print(len(x), z.stat().st_size, z.name)
 (sale/'SHA256.txt').write_text('\n'.join(sumas) + '\n')

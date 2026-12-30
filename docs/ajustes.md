@@ -13,7 +13,7 @@ En `plugins\AC-Rogue-Menu-Background.ini`; los cambios entran con el juego abier
 - Tecla y botones del menú: en Ajustes, elige la fila y pulsa lo que quieras: una tecla sola o con Ctrl, Mayús o Alt, o dos o más botones del mando. Izquierda vuelve a F1 y a Back + Start.
 - Enemigos: en Personajes, su fuerza (cada tipo aguanta distinto, y se puede multiplicar por 2 o por 4) y que los que estén cerca se pasen al lado de Shay.
 - Traje de inicio: el del juego. El abrigo templario (menú, Shay) y los trajes templarios empiezan apagados.
-- Pañuelo: en el menú, Capucha > Pañuelo. Shay, joven o adulto, se tapa la cara a la vez que se pone la capucha y se lo quita con ella. Es la máscara del propio juego: protege del gas y de las bombas de humo, y se la pone sola si le cae una cerca. Es negro; `BlackNeckerchief = 0` deja la tela del juego.
+- Pañoleta: en el menú, su propia página. Shay, joven o adulto, se tapa la cara a la vez que se pone la capucha y se la quita con ella, o por sus propios motivos si las separas. Es la máscara del propio juego: protege del gas y de las bombas de humo, y se la pone sola si le cae una cerca. Es negra; `BlackNeckerchief = 0` deja la tela del juego.
 - Trajes templarios: en `AC-Rogue-Templar-Outfit.ini`, `Enabled = 1` y abre el juego. Con `Enabled = 0` el archivo del juego vuelve a ser el que era, aunque hayas borrado antes el plugin y lo vuelvas a copiar. `Style` 1 blanco, 2 negro y rojo; `Name` pone tu nombre en la espalda y la banda del negro y rojo.
 - `Colours = 0`: iconos y barras originales.
 - `Buttons`: 0 Xbox, 1 DualSense, 2 PlayStation a color.
@@ -27,7 +27,20 @@ En `plugins\AC-Rogue-Cheats.ini`, sección `[Stance]`, o en el menú, en Ajustes
 - `Hold = 1` vuelve a lo de antes, mantener para agacharse. `Whistle = 0` quita el silbido.
 - `Crouch`: 0 Círculo/B, 1 Cruz/A, 2 Cuadrado/X, 3 toque de L2/LT, 4 R2+R3, 5 ninguno. `ScanCode` es la tecla, 29 es Ctrl izquierda.
 - `Sight`: cuánto les cuesta verte agachado. 0 como el juego, 1 un 35 % menos, 2 un 60 % menos.
-- `Label = 0` quita el nombre junto al botón. `HoodCrouch` decide si la capucha y el pañuelo se ponen al agacharse.
+- `Label = 0` quita el nombre junto al botón. `HoodCrouch` decide si la capucha se pone al agacharse.
+
+## Capucha, pañoleta y recarga
+
+En `plugins\AC-Rogue-Cheats.ini`, sección `[Menu]`. Todo está también en el menú, menos la tecla.
+
+- `Hood` y `Neckerchief`: 0 como el juego, 1 automática, 2 siempre, 3 nunca, 4 a mano.
+- `NeckerchiefWithHood`: 1 va con la capucha, 0 sigue sus propios motivos.
+- `HoodDetected` y `HoodSmoke`: 1 se pone al ser visto, y en el humo o el gas. `HoodEnemyNear`: 0; con 1, también cuando hay enemigos cerca.
+- `RestoreDelay`: 1500, las milésimas que esperan antes de bajarse cuando ya nada las pide.
+- `FastLoading`: 0 la del juego, 1 (x1,5), 2 (x2, así viene) o 3 (x3).
+- `LoadKey`: la tecla de recargar, si la cambiaste en el juego, con su código de Windows: 82 es la R.
+
+Salvo en «como el juego» y «nunca», la pañoleta sigue poniéndose sola en el humo y el gas.
 
 ## Escenas de la historia
 

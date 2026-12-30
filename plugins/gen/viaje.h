@@ -97,25 +97,30 @@ static volatile ULONGLONG tApunta; /* the button that aims */ static volatile UL
 static int escTarda(void); static int hayEnemigo(Q c, float r); static int aguila(Q c) { Q m, g; return leeq(c + 0x70, &m) && m && leeq(m + 0xe88, &g) && g && *(volatile B *)(g + 0x38) & 1; } static int suelo(Q, V4, float, float, V4 *);
 /* Nothing under his feet and not falling: up a wall, on a branch, hanging from a ledge */
 static int trepa(Q c, V4 p, ULONGLONG t) { static ULONGLONG tl, t0; static float z; static int r; V4 g; float vz; if (t - tl < 90) return r; vz = tl && t - tl < 600 ? (p.z - z) * 1000 / (t - tl) : 0; tl = t; z = p.z; if (p.z < .8f || vz < -5 || suelo(c, p, .6f, .9f, &g)) { t0 = 0; return r = 0; } if (!t0) t0 = t; return r = t - t0 > 220; }
-static void cuidaCap(Q c) { static ULONGLONG tl, tq, tp, tc, te, ts, tn, tv, tb, tMal; static V4 u; static float vel_; static int antesQ = -1; static ULONGLONG tGesto, tAga; int trig = 0; ULONGLONG t = GetTickCount64(); int q, esc; Q h; V4 p; if (sinCapucha()) { if (t - tl < 45) return; tl = t; mano = 0; antesQ = -1; gesto.t = 0; if ((h = cap(c)) && puesta(h)) ((B (*)(Q, B, B, B))(*(Q **)h)[0x708 / 8])(h, 1, 1, 0); return; } if ((!capucha && mano != 1) || t - tl < 45) return;
+/* ---- Why he would cover himself ----
+   One place looks at what is going on, and the hood and the neckerchief both ask it, each with its own switches. A reason lasts a moment after it is gone, so what goes up stays up while any other one is left */
+enum { MO_PELEA = 1, MO_CORRE = 2, MO_OCULTO = 4, MO_AGA = 8, MO_VISTO = 16, MO_CERCA = 32, MO_HUMO = 64, MO_N = 7 };
+static volatile LONG panModo = 1, rato = 1500; static int panMano; static ULONGLONG moT[MO_N]; static float moVel; static int visto(Q c), humoCerca(Q c);
+static int moDura(int i, ULONGLONG t) { static const int MIN[MO_N] = { 1500, 600, 900, 300, 1200, 1200, 900 }; int d = rato > MIN[i] ? rato : MIN[i]; return moT[i] && t - moT[i] < (ULONGLONG)d; }
+static void motivos(Q c, ULONGLONG t) { static ULONGLONG tl, tq, tn, barco_; static V4 u; static Q cc; V4 p; int r = !!(quiero[T_CVIS] || (quiero[T_PVIS] && !quiero[T_PSIN])), z = !!(quiero[T_CCER] || (quiero[T_PCER] && !quiero[T_PSIN])); if (t - tl < 40) return; tl = t; if (c != cc) { cc = c; memset(moT, 0, sizeof moT); tq = 0; moVel = 0; }
+  p = donde(c); { Q at = 0; if (leeq(c + 0x18, &at) && at) barco_ = t; } if (t > tq && t - tq < 1500) { float v = lejos(p, u) * 1000 / (t - tq); moVel += ((v > 14 ? moVel : v) - moVel) * .5f; } u = p; tq = t;
+  if (peleando(c)) moT[0] = t; /* on a deck that moves, how fast he goes is mostly how fast the ship goes: there only the button counts */ if ((LONGLONG)(t - tCorre) < 160 ? moVel > .5f : t - barco_ > 1500 && (moVel > 3.7f || (moVel > 2.7f && t - moT[1] < 300))) moT[1] = t; if (escondido(c) || trepa(c, p, t) || aguila(c)) moT[2] = t; if (agachado) moT[3] = t;
+  if (t - tn > 350) { tn = t; if (r && visto(c)) moT[4] = t; if (z && hayEnemigo(c, t - moT[5] < 1200 ? 20 : 15)) moT[5] = t; } if (humoCerca(c)) moT[6] = t; }
+static int moCuales(ULONGLONG t, const int *T) { int i, r = 0; for (i = 0; i < MO_N; i++) if (T[i] >= 0 && quiero[T[i]] && moDura(i, t)) r |= 1 << i; return r; }
+static const int MO_CAP[MO_N] = { T_CPEL, T_CCOR, T_CESC, T_CAGA, T_CVIS, T_CCER, T_CHUM }, MO_PAN[MO_N] = { T_PPEL, T_PCOR, T_PESC, T_PAGA, T_PVIS, T_PCER, -1 };
+static void cuidaCap(Q c) { static ULONGLONG tl, tMal, tGesto; static int antesQ = -1; int trig; ULONGLONG t = GetTickCount64(); int q, esc; Q h; motivos(c, t); if (GetAsyncKeyState(VK_RBUTTON) & 0x8000) tApunta = t; if (sinCapucha()) { if (t - tl < 45) return; tl = t; mano = 0; antesQ = -1; gesto.t = 0; if ((h = cap(c)) && puesta(h)) ((B (*)(Q, B, B, B))(*(Q **)h)[0x708 / 8])(h, 1, 1, 0); return; } if (((!capucha || capucha == 4) && mano != 1 && !(capucha == 4 && mano)) || t - tl < 45) return;
 #ifdef LAB
   if (!labAuto) return; /* the lab moves it by hand */
 #endif
-  p = donde(c); if (t > tq && t - tq < 1500) { float v = lejos(p, u) * 1000 / (t - tq); vel_ += ((v > 14 ? vel_ : v) - vel_) * .5f; } u = p; tq = t; tl = t; if (!(h = cap(c))) return; esc = cine(0) > 0;
-  /* why it would be up, each with the time it lasts after the reason is gone */
-  if (peleando(c)) tp = t; if (t - tn > 350) { tn = t; if (quiero[T_CPEL] && hayEnemigo(c, puesta(h) ? 20 : 15)) tb = t; } if ((t - tCorre < 160 && vel_ > .5f) || vel_ > 3.7f || (vel_ > 2.7f && t - ts < 300)) ts = t; if (escondido(c)) te = t; if (trepa(c, p, t)) tv = t; if (aguila(c)) tc = t;
+  tl = t; if (!(h = cap(c))) return; esc = cine(0) > 0; trig = moCuales(t, MO_CAP);
 #define HACE(x, ms) (x && t - x < ms)
-  if (quiero[T_CPEL]) trig |= HACE(tp, 6000) || HACE(tb, 4000) ? 1 : 0; if (quiero[T_CCOR]) trig |= HACE(ts, 4000) ? 2 : 0; if (quiero[T_CESC]) trig |= (HACE(te, 3000) ? 4 : 0) | (HACE(tv, 2500) ? 8 : 0) | (HACE(tc, 2500) ? 16 : 0); if (agachado) tAga = t; if (quiero[T_CAGA] && (agachado || HACE(tAga, 2500))) trig |= 32; if (GetAsyncKeyState(VK_RBUTTON) & 0x8000) tApunta = t;
-#ifdef LAB
-  { static int antes; if (trig != antes) nota("hood reasons %d (v%.1f)", trig, vel_); antes = trig; }
-#endif
   /* Always on means always: with the switch for scenes, going aboard took it down and put it back with his hands (reported by BigJubs) */
   if (esc && !quiero[T_CCIN] && capucha != 2 && escTarda()) return; /* down when it begins; after that the scene decides */
-  q = esc ? quiero[T_CCIN] || capucha == 2 : capucha != 1 ? capucha == 2 : ((Q (*)(Q))D(92))(objeto) ? quiero[T_CTIM] : trig; q = q != 0;
+  q = esc ? quiero[T_CCIN] || capucha == 2 : capucha == 4 ? mano == 1 : capucha != 1 ? capucha == 2 : ((Q (*)(Q))D(92))(objeto) ? quiero[T_CTIM] : trig; q = q != 0;
   if (mano == 2 && q && !antesQ) mano = 0; antesQ = q; if (mano && !esc) q = mano == 1; /* in a scene only its own switch counts */ if (gesto.t || puesta(h) == q) { tMal = 0; return; }
   /* Seen in the game: he ran, stopped to aim, and in the middle of it his hands went to the hood; and with short runs, up and down every second. While he aims, and a moment after, his hands stay on the weapon;
      and it never goes down right after going up. Crouching always puts it on at once, and so does whatever is done by hand */
-  if (!mano && !esc && !(q && agachado) && (HACE(tApunta, 1500) || (!q && HACE(tGesto, 5000)))) return; tGesto = t;
+  if (!mano && !esc && !(q && agachado) && (HACE(tApunta, 1500) || (!q && HACE(tGesto, 4000)))) return; tGesto = t;
   { static int nn, uq = -1; if (nn < 80 && uq != q * 2 + esc) { uq = q * 2 + esc; nn++; nota("hood %s: reasons %d, scene %d, hand %d", q ? "up" : "down", trig, esc, mano); } } if (ponCap(h, q, esc || (capucha == 2 && !mano))) tMal = 0; else if (!tMal) tMal = t; else if (t - tMal > 250) { ponCap(h, q, 1); tMal = 0; } } /* hanging from a wall he has no free hands */
 
 static int escondido(Q c) { unsigned v[16]; return estados(c, v) && v[0] >> 7 & 1; } /* in a bush, a haystack...: seen in game, on when going in and off when coming out */
