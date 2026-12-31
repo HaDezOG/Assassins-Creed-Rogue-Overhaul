@@ -21,7 +21,7 @@ static wstring markOK(const wstring &d) { if (d.empty() || !there(d) || isOK(d))
 static wstring tstamp(const wstring &d) { return leaf(d).substr(0, 15); }
 static wstring sget(const wchar_t *k) { wchar_t z[600]; GetPrivateProfileStringW(L"Saves", k, L"", z, 600, pf().c_str()); return z; }
 static void sset(const wchar_t *k, const wstring &v) { WritePrivateProfileStringW(L"Saves", k, v.c_str(), pf().c_str()); }
-static bool autoOn() { return sget(L"Auto") != L"0"; }
+static bool autoOn() { return sget(L"Auto") == L"1"; } // desde la r35 ninguna partida vuelve atras sola: solo si el jugador lo pide con Auto=1. Las copias se siguen haciendo
 static bool restore(const wstring &from) { // lo actual se copia primero; si algo falla, vuelve lo que habia
   wstring s = saveDir(); if (s.empty() || !looksSaves(from) || running()) return false; if (low(clean(from)) == low(clean(s))) return false; wstring b = snap(L"-before"); if (b.empty() && !list(s + L"\\*").empty()) return false; wstring n = s + L".ro-new-" + stamp(), o = s + L".ro-old-" + stamp();
   if (!copyTree(from, n) || !sameSet(from, n)) return false; for (auto &x : list(s + L"\\*", true)) copyTree(s + L"\\" + x, n + L"\\" + x); // subcarpetas ajenas: se conservan

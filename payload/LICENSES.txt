@@ -212,7 +212,6 @@ All of them are off until you turn them on, and belong to their authors. None ma
 INCLUDED, as their authors allow with credit
 - No slow motion, by ForkNuke
   https://www.nexusmods.com/assassinscreedrogue/mods/365
-- AC5Tools v1.03 (Assassin's Creed V Rogue Tools), by 45hgv43whgf, not modified
   https://www.nexusmods.com/assassinscreedrogue/mods/437
   It uses Dear ImGui (Omar Cornut and contributors, MIT) and MinHook (Tsuda Kageyu, BSD 2-Clause; HDE by Vyacheslav Patkov).
 
