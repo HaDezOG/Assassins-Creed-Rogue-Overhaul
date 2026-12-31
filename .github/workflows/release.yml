@@ -1,8 +1,8 @@
-# Builds the release from this source, stops unless every file is the one named in ANTIVIRUS.md, and publishes it with those files.
+# Builds the release from this source, stops unless every file is the one named in ANTIVIRUS.md, and leaves it as a draft, to be checked before publishing.
 name: Release
 on:
-  push:
-    tags: ['v*']
+  workflow_dispatch:
+    inputs: { tag: { description: 'v2.11.8-r35', required: true } }
 permissions: { contents: write }
 jobs:
   release:
@@ -16,5 +16,5 @@ jobs:
         run: |
           mkdir c && cp payload/plugins/*.asi payload/dinput8.dll RogueOverhaul-Setup.exe c/
           grep -E '^[0-9a-f]{64}  ' ANTIVIRUS.md > c/s && (cd c && sha256sum -c s) && (cd out && sha256sum -c SHA256SUMS.txt && cat SHA256SUMS.txt)
-      - run: gh release create "$GITHUB_REF_NAME" out/* --verify-tag --draft --title "Rogue Overhaul ${GITHUB_REF_NAME#v} - HaDezOG" --notes-file "docs/releases/${GITHUB_REF_NAME#v}.md"
-        env: { GH_TOKEN: "${{ github.token }}" }
+      - run: gh release create "$TAG" out/* --draft --target "$GITHUB_SHA" --title "Rogue Overhaul ${TAG#v} - HaDezOG" --notes-file "docs/releases/${TAG#v}.md"
+        env: { GH_TOKEN: "${{ github.token }}", TAG: "${{ inputs.tag }}" }
