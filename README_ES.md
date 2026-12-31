@@ -9,6 +9,7 @@
 <a href="https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/commits/main"><img alt="Última actualización" src="https://img.shields.io/github/last-commit/HaDezOG/Assassins-Creed-Rogue-Overhaul?style=for-the-badge&labelColor=0b0b0e&color=7a1016&label=actualizado"></a>
 <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/licencia-MIT-7a1016?style=for-the-badge&labelColor=0b0b0e"></a>
 <a href="https://www.nexusmods.com/assassinscreedrogue/mods/502"><img alt="Nexus Mods" src="https://img.shields.io/badge/Nexus-Mods-c9a35c?style=for-the-badge&labelColor=0b0b0e"></a>
+<a href="https://discord.gg/PrzD8tY5JC"><img src="https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&labelColor=0b0b0e&logo=discord&logoColor=white" alt="Discord"></a>
 <a href="https://github.com/sponsors/HaDezOG"><img alt="GitHub Sponsors" src="https://img.shields.io/badge/Sponsor-HaDezOG-ea4aaa?style=for-the-badge&labelColor=0b0b0e&logo=githubsponsors&logoColor=white"></a>
 </p>
 
@@ -465,6 +466,20 @@ Este mod mejora porque la gente lo prueba, dice qué falla y manda sus registros
 - **Tyugf1999**: la idea de la máscara que protege del humo.
 
 Y todos los que lo descargan, lo recomiendan y comentan en [Nexus Mods](https://www.nexusmods.com/assassinscreedrogue/mods/502).
+
+<p align="center"><img src="docs/separator.svg" alt="" width="100%"></p>
+
+<a name="discord"></a>
+
+## 💬 Únete al Discord oficial
+
+<p align="center"><a href="https://discord.gg/PrzD8tY5JC"><img src="docs/discord-banner.jpg" alt="Join the community. News, help, ideas and good company." width="100%"></a></p>
+
+Forma parte de **HaDezOG | Overhaul Community**: habla directamente con el desarrollador, comparte tu opinión, avisa de los fallos, propone funciones y ayuda a decidir los próximos overhauls. Las novedades también llegan ahí, y es un sitio para conocer a otros jugadores.
+
+**Tu opinión mejora cada proyecto.** Es gratis y está abierto a todos.
+
+<p align="center"><a href="https://discord.gg/PrzD8tY5JC"><img src="https://img.shields.io/badge/Discord-Entrar-5865F2?style=for-the-badge&labelColor=0b0b0e&logo=discord&logoColor=white" alt="Discord"></a></p>
 
 <p align="center"><img src="docs/separator.svg" alt="" width="100%"></p>
 
