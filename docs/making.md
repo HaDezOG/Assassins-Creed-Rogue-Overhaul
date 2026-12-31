@@ -92,7 +92,7 @@ The animation of the game goes at 1.4 m/s whatever speed it is told. So he is mo
 
 ### Why trust it
 
-- **All the code is here.** You can read every line, and build the plugins yourself. Since 2.11.0 most come out identical, byte by byte; the sharp textures one only differs in its date. [How to check each file](../ANTIVIRUS.md).
+- **All the code is here.** You can read every line, and build the plugins yourself. Since 2.11.0 most come out identical, byte by byte. [How to check each file](../ANTIVIRUS.md).
 - **It stays inside the game.** The plugins do not connect to the internet. The launcher asks GitHub whether there is a new version and Nexus Mods for the picture of each mod, and nothing else. Nothing starts with Windows or collects anything about you.
 - **It is free.** No ads, no payments, no accounts.
 - **It tells you what went wrong.** Each plugin writes a log in plain text, and only on your PC.
@@ -128,5 +128,5 @@ All the settings: [docs/settings.md](settings.md).
 
 - **The map, the HUD and the menus did not change.** The mod was made on a PC with ReShade installed, and there everything worked. Without ReShade or a similar overlay, Windows undid those changes while the game was drawing. The debug menu and the outfits did work, so it looked like a bad install. 2.11.2 was tested on a clean game, with nothing else installed.
 - **The game closed when a game loaded.** There is more than one version of `ACC.exe`. The debug menu looks for each thing inside yours, but the weather, the weapons, the characters and the red blades of the menu were left out of that search and used the places of a single version. The weather starts on, so in the other versions it could close the game by itself. Fixed in 2.11.3. If yours still closes, [open an issue](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues) with `AC-Rogue-Cheats.log` and `AC.Rogue.PatchFix.log`.
-- **The antivirus warns, or Nexus doesn't let you download a file.** Some antivirus flag small unsigned plugins with generic names. Since 26 December 2026 Nexus is reviewing the All in one and the Sharp textures files for that reason. [What each file does and how to check it](../ANTIVIRUS.md).
+- **The antivirus warns, or Nexus doesn't let you download a file.** Some antivirus flag small unsigned plugins with generic names. The Sharp textures of R35 are in quarantine on Nexus, waiting for a manual review. [What each file does and how to check it](../ANTIVIRUS.md).
 - **Your saves:** the mod does not delete them, and removing it leaves them where they are. The launcher copies them before each game.

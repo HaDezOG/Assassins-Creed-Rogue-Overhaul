@@ -92,7 +92,7 @@ La animación del juego va a 1,4 m/s, se le diga la velocidad que se le diga. As
 
 ### Por qué fiarte
 
-- **Todo el código está aquí.** Puedes leer cada línea y compilar los complementos tú mismo. Desde la 2.11.0 casi todos salen idénticos, byte a byte; el de texturas nítidas solo cambia en la fecha. [Cómo comprobar cada archivo](../ANTIVIRUS.md#español).
+- **Todo el código está aquí.** Puedes leer cada línea y compilar los complementos tú mismo. Desde la 2.11.0 casi todos salen idénticos, byte a byte. [Cómo comprobar cada archivo](../ANTIVIRUS.md#español).
 - **No sale del juego.** Los complementos no se conectan a internet. El launcher pregunta a GitHub si hay una versión nueva y a Nexus Mods por la imagen de cada mod, y nada más. Nada arranca con Windows ni recoge nada tuyo.
 - **Es gratis.** Sin anuncios, pagos ni cuentas.
 - **Te dice qué falló.** Cada complemento escribe un registro en texto normal, y solo en tu PC.
@@ -128,5 +128,5 @@ Todos los ajustes: [docs/ajustes.md](ajustes.md).
 
 - **No cambiaban el mapa, el HUD ni los menús.** El mod se hizo en un PC con ReShade instalado, y ahí todo funcionaba. Sin ReShade u otra capa parecida, Windows deshacía esos cambios mientras el juego dibujaba. El menú debug y los trajes sí funcionaban, y por eso parecía una mala instalación. La 2.11.2 se probó en un juego limpio, sin nada más instalado.
 - **El juego se cerraba al cargar partida.** Hay más de una versión de `ACC.exe`. El menú debug busca cada cosa dentro de la tuya, pero el clima, las armas, los personajes y las espadas rojas del menú se quedaron fuera de esa búsqueda y usaban los sitios de una sola versión. El clima viene encendido, así que en las otras versiones podía cerrar el juego él solo. Arreglado en la 2.11.3. Si el tuyo sigue, [abre un issue](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues) con `AC-Rogue-Cheats.log` y `AC.Rogue.PatchFix.log`.
-- **El antivirus avisa, o Nexus no deja descargar un archivo.** Algunos antivirus marcan con nombres genéricos los complementos pequeños y sin firmar. Por eso, desde el 26 de diciembre de 2026, Nexus está revisando la All in one y la de texturas nítidas. [Qué hace cada archivo y cómo comprobarlo](../ANTIVIRUS.md#español).
+- **El antivirus avisa, o Nexus no deja descargar un archivo.** Algunos antivirus marcan con nombres genéricos los complementos pequeños y sin firmar. Las texturas nítidas de la R35 están en cuarentena en Nexus, a la espera de una revisión manual. [Qué hace cada archivo y cómo comprobarlo](../ANTIVIRUS.md#español).
 - **Tus partidas:** el mod no las borra, y al quitarlo se quedan donde están. El launcher las copia antes de cada sesión.

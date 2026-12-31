@@ -396,7 +396,7 @@ Después de verificar los archivos, abre otra vez el launcher: verás si hay que
 
 ### Si algo falla
 
-- **Windows Defender, `Wacatac.B!ml`:** es un falso positivo. [Qué es y cómo comprobar cada archivo](ANTIVIRUS.md#español).
+- **Tu antivirus se lleva un archivo:** [qué dicen los motores de cada uno y cómo comprobarlo](ANTIVIRUS.md#español). `AC-Rogue-Sharp-Textures.asi` está en revisión: por ahora, juega sin él.
 - **Otros mods con archivos `.asi`:** basta un `dinput8.dll` para todos. Usa el de esta descarga.
 - **Un menú se ve mal en pantalla ancha:** `WidescreenMenus=false` en `plugins\AC.Rogue.PatchFix.ini`.
 - **Otra cosa:** [abre un issue](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues) con los archivos `.log` de `plugins`.

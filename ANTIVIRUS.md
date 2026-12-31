@@ -1,96 +1,146 @@
-[English](#trojanwin32wacatacbml-what-it-is-and-how-to-check-the-files) | [Español](#español) | [Rogue Overhaul](README.md)
+[English](#security) | [Español](#español) | [Rogue Overhaul](README.md)
 
-# "Trojan:Win32/Wacatac.B!ml": what it is and how to check the files
+# Security
 
-Windows Defender can flag some plugins of Rogue Overhaul, most often `AC-Rogue-Red-Blades.asi` and `AC-Rogue-Menu-Background.asi`. The `!ml` at the end means that no known virus was matched: it is the guess of an automatic model. These files look unusual to it because they are small, not signed, new, and they do what every mod of this kind does: load inside the game and change what it draws.
+What each download carries, what the antivirus engines say about it today, and how to check it yourself. Read on **31 December 2026**, for **2.11.8 R35**.
 
-What the plugins do **not** do: connect to the internet, run commands, start with Windows, or touch anything outside the game. The two above only use `KERNEL32`, `USER32` and `msvcrt`; none of the plugins loads a network library. The debug menu listens on a pipe of your own PC, closed to other computers, so that the Rogue Overhaul app can switch the cheats. You don't have to take our word for it.
+**In short**
+- Nexus Mods is for copying by hand: no installer, no program to run. The launcher is only here, on GitHub.
+- **`AC-Rogue-Sharp-Textures.asi` is being reviewed.** 16 of 65 engines flag it on VirusTotal, and Nexus Mods has put its file in quarantine. We have asked them for a manual review. Until there is an answer, we suggest playing without it: it only makes the textures sharper, and everything else works the same.
+- Don't turn your antivirus off, and don't add exclusions for whole folders.
 
-## Check it yourself
+## What each download carries
 
-**1. Read the source.** Each plugin is one or a few files of C:
+| Download | Launcher | Sharp textures | Where |
+| --- | --- | --- | --- |
+| Standard, Light, Update, Debug menu, Visual only, Ultrawide and FPS, Red swords, Custom backgrounds | No | No | Nexus Mods |
+| Sharp textures only | No | Yes | Nexus Mods, in quarantine: it can't be downloaded |
+| `Rogue-Overhaul-R35-Manual.zip`, `Rogue-Overhaul-R35-Update.zip` | No | **Yes** | GitHub |
+| `Rogue-Overhaul-R35-Universal.zip`, `RogueOverhaul-Setup.exe` | Yes | **Yes** | GitHub |
 
-| File | Source |
-| --- | --- |
-| `RogueOverhaul-Setup.exe` | [`launcher/`](launcher) |
-| `AC-Rogue-Menu-Background.asi` | [`plugins/fondo/`](plugins/fondo) |
-| `AC-Rogue-Menu-Pointer.asi` | [`puntero.c`](puntero.c) |
-| `AC-Rogue-Templar-Outfit.asi` | [`traje/`](traje) |
-| `AC-Rogue-Sharp-Textures.asi` | [`nitidez.c`](nitidez.c) |
-| `AC-Rogue-Cheats.asi` | [`plugins/gen/`](plugins/gen) |
-| `AC-Rogue-Compatibility.asi` | [`compat.c`](compat.c) |
+The packages of GitHub were published before the engines changed their mind, and we don't replace files that are already out. To play without that part, delete `AC-Rogue-Sharp-Textures.asi` and its `.ini` from `plugins`, or use the packages of Nexus Mods. **Repair**, in the launcher, puts it back.
 
-**2. Build it and compare.** Since 2.11.0 the same source gives the same file, byte by byte. On Ubuntu 24.04:
+## What VirusTotal says about each file
 
-```
-sudo apt install gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 libz-mingw-w64-dev
-sh compila.sh /tmp/check
-```
+| File | Engines that flag it | Which |
+| --- | --- | --- |
+| `dinput8.dll` | [0 of 68](https://www.virustotal.com/gui/file/c4248c3cf49f2647d15a32d546cd30bfb5f572e5c95c80e62b0389baf8920d68) | |
+| `AC-Rogue-Compatibility.asi` | [0 of 70](https://www.virustotal.com/gui/file/b9dd849bd5a1ac01a70f9ab6009c9ae14667101ad462af7b68d45f5ef1c010e2) | |
+| `AC-Rogue-Controller.asi` | [0 of 70](https://www.virustotal.com/gui/file/dcf4b91d2d53ddc9e21ffb6eb854966c5e36dc4a99b367c9d211d990e2362463) | |
+| `AC.Rogue.PatchFix.asi` | [0 of 69](https://www.virustotal.com/gui/file/805b30615d38486461cc2f7ecee873df91bafa099d2e1b6da4dcb200b226d87f) | |
+| `AC-Rogue-Red-Blades.asi` | [0 of 57](https://www.virustotal.com/gui/file/47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826) | |
+| `AC-Rogue-Templar-Outfit.asi` | [0 of 69](https://www.virustotal.com/gui/file/acfba77b43b5f366f67aa8d8d775a8e7d0a971602d47590dbfd24c7937dcbd9f) | |
+| `AC-Rogue-Cheats.asi` | [1 of 70](https://www.virustotal.com/gui/file/d3374fef9589559701688dfee1b8a22a46dc6f86fd918687a3d4f0986e9038f5) | DeepInstinct |
+| `AC-Rogue-Menu-Background.asi` | [1 of 69](https://www.virustotal.com/gui/file/08e7b21666b385b9559e4d386d07a720e289241534afd6af82848e7762cee81d) | Microsoft, `Wacatac.C!ml` |
+| `AC-Rogue-Menu-Pointer.asi` | [1 of 70](https://www.virustotal.com/gui/file/4ecd9de7d1098ca99a7fc3ac80597c32bdf0a09660898ce00705a775b746ea8f) | Bkav Pro |
+| **`AC-Rogue-Sharp-Textures.asi`** | **[16 of 65](https://www.virustotal.com/gui/file/0091d635d4bdbf60f0cefe92c1615e61e164008fff78a99d1165d179b05c4a60)** | BitDefender, ESET, Microsoft, Sophos, Symantec and others |
+| `RogueOverhaul-Setup.exe`, R35 | Not analysed there yet | It carries the sharp textures inside |
 
-The debug menu and the map are built with `sh plugins/compila.sh`, and the launcher with `sh launcher/compila.sh`. They have to give these (2.11.8, revision 35):
+These numbers change: the same Sharp textures file had 3 of 69 on 29 December. The links show the ones of today. The `!ml` at the end of a Microsoft name means that an automatic model made the decision.
+
+We don't say that these warnings are wrong. That is for each company to answer. What we can give is the source and a way to prove that the files come from it.
+
+## The one being reviewed
+
+`AC-Rogue-Sharp-Textures.asi` comes from one short file, [`nitidez.c`](nitidez.c). When the game starts it waits for Direct3D, changes one entry in its table of functions, and from then on asks for 16x filtering in the textures of the world. It reads its `.ini`, writes its `.log`, and uses only `KERNEL32` and `msvcrt`. It has nothing to connect to the internet with.
+
+Changing a function while a game runs is also what some harmful programs do, and that may be why it is flagged. We don't know it for certain, and we won't disguise the file to make the warnings go away. If the review asks for a change, it will be made in the source, where you can read it.
+
+It has not changed since revision 29. The file built from today's source is the same, byte by byte.
+
+## Check the files yourself
+
+**1. That you have ours.** In PowerShell, `Get-FileHash .\plugins\AC-Rogue-Cheats.asi`. The packages of Nexus Mods bring a `SHA256SUMS.txt`, and so does each release of GitHub. Those of R35:
 
 ```
 a43389ed84898792878f94a4a926d09fb5fb37abfb4ee5ce0fd28c721eaa3c77  RogueOverhaul-Setup.exe
+c4248c3cf49f2647d15a32d546cd30bfb5f572e5c95c80e62b0389baf8920d68  dinput8.dll
 d3374fef9589559701688dfee1b8a22a46dc6f86fd918687a3d4f0986e9038f5  AC-Rogue-Cheats.asi
 08e7b21666b385b9559e4d386d07a720e289241534afd6af82848e7762cee81d  AC-Rogue-Menu-Background.asi
 4ecd9de7d1098ca99a7fc3ac80597c32bdf0a09660898ce00705a775b746ea8f  AC-Rogue-Menu-Pointer.asi
 b9dd849bd5a1ac01a70f9ab6009c9ae14667101ad462af7b68d45f5ef1c010e2  AC-Rogue-Compatibility.asi
 0091d635d4bdbf60f0cefe92c1615e61e164008fff78a99d1165d179b05c4a60  AC-Rogue-Sharp-Textures.asi
+dcf4b91d2d53ddc9e21ffb6eb854966c5e36dc4a99b367c9d211d990e2362463  AC-Rogue-Controller.asi
+805b30615d38486461cc2f7ecee873df91bafa099d2e1b6da4dcb200b226d87f  AC.Rogue.PatchFix.asi
 ```
 
-The launcher connects to GitHub, to ask whether there is a new version, and checks the SHA-256 that GitHub gives before opening it. It also asks Nexus Mods for the main picture of the mods in the list, and sends only their numbers.
+The same fingerprint means that it is the file we published. It doesn't mean, by itself, that a file is safe.
 
-The last three come out of `sh compila.sh /tmp/check`.
+**2. That ours comes from the source.** On Ubuntu 24.04, or WSL:
 
-**What VirusTotal said on 29 December 2026.** Revision 28 of the installer was flagged by [6 of 70 engines](https://www.virustotal.com/gui/file/c30d39756b05e41d563cf5cb7c2354b2888e2d8c043fd7361f53295a9db5eff7). Looking at each part on its own, the warnings came from two small old plugins. Revision 29 builds them again, cleaner, from the source you can read here:
+```sh
+sudo apt install gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 libz-mingw-w64-dev
+sh plugins/compila.sh      # debug menu, map and HUD
+sh compila.sh /tmp/check   # compatibility, pointer, sharp textures and Templar outfit
+sh launcher/compila.sh     # the launcher
+```
 
-| Plugin | Before | Now | What changed |
-| --- | --- | --- | --- |
-| Sharp textures | [10 of 70](https://www.virustotal.com/gui/file/90a927772f5ae39edfd7c0929dd32700fca86d88e7d8cd4888075aa0f1641549) | [3 of 69](https://www.virustotal.com/gui/file/0091d635d4bdbf60f0cefe92c1615e61e164008fff78a99d1165d179b05c4a60) | It exported 20 KB of Direct3D names by mistake, and did not say who made it or its version |
-| Menu pointer | [5 of 70](https://www.virustotal.com/gui/file/bac634fdea348df1fb1550575321b1a2c8f5f0d6121684a7b5612593171edc1f) | [1 of 70](https://www.virustotal.com/gui/file/4ecd9de7d1098ca99a7fc3ac80597c32bdf0a09660898ce00705a775b746ea8f) | Test code of ours taken out, and its memory is no longer writable once it runs |
-| Controller, PatchFix, `dinput8.dll` | 0 | 0 | The same files |
-| Debug menu (`AC-Rogue-Cheats.asi`) | - | [1 of 70](https://www.virustotal.com/gui/file/8e86c6feaf409740527fac17a2cefb80d99c376aee94c3038f9179d45d2b56ac) | New in this revision; only DeepInstinct, an automatic model |
-| Templar outfit | - | [0 of 69](https://www.virustotal.com/gui/file/acfba77b43b5f366f67aa8d8d775a8e7d0a971602d47590dbfd24c7937dcbd9f) | The same file |
-
-Some warnings are left, from ESET, Microsoft and Symantec among others, with generic names. Nothing is hidden or packed to avoid them: the way to clear them is to send the file to each of them for review.
-
-**The download to copy by hand.** `Rogue-Overhaul-All-in-One` carries the same plugins without the installer or the sharp textures, which have their own file. Nexus Mods scanned it on 29 December 2026 and lets it be downloaded. The installer is still waiting for its review.
-
-**3. The 2.9.0 and 2.10.0 files.** They carry the date they were built, so they can't come out identical. Built again from [the source of `v2.10.0`](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/tree/v2.10.0), only 9 bytes change in each: the date (twice) and the checksum that depends on it. All the code is the same.
-
-| File | SHA-256 | VirusTotal, 25 December 2026 |
+| File | Source | Gives the same bytes |
 | --- | --- | --- |
-| `AC-Rogue-Red-Blades.asi` | `ffea97dc…20fb374` | [1 of 70](https://www.virustotal.com/gui/file/ffea97dcec2466283d76d4944f36a4d567345484938ec165d9d90699720fb374), only Microsoft |
-| `AC-Rogue-Menu-Background.asi` | `c484d688…7f610ee` | [1 of 66](https://www.virustotal.com/gui/file/c484d68895a53e7be71007387aeae75ab32d7bd281d65e72778256eaf7f610ee), only Microsoft |
+| `RogueOverhaul-Setup.exe` | [`launcher/`](launcher) | Yes, checked by the [Release](.github/workflows/release.yml) action |
+| `AC-Rogue-Cheats.asi` | [`plugins/gen/`](plugins/gen) | Yes |
+| `AC-Rogue-Menu-Background.asi` | [`plugins/fondo/`](plugins/fondo) | Yes |
+| `AC-Rogue-Compatibility.asi` | [`compat.c`](compat.c) | Yes |
+| `AC-Rogue-Menu-Pointer.asi` | [`puntero.c`](puntero.c) | Yes |
+| `AC-Rogue-Sharp-Textures.asi` | [`nitidez.c`](nitidez.c) | Yes |
+| `AC-Rogue-Templar-Outfit.asi` | [`traje/`](traje) | Yes |
+| `AC-Rogue-Controller.asi` | [`mando.c`](mando.c) | Not compared |
+| `AC-Rogue-Red-Blades.asi`, only in its own file | [`hojas/hojas.c`](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/blob/v2.11.2/hojas/hojas.c), of 2.11 | Not compared |
+| `AC.Rogue.PatchFix.asi` | [PatchFix](https://github.com/playday3008/PatchFix), by PlayDay, with [our change](menus-panoramicos.patch) | Not compared |
+| `dinput8.dll` | [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader), by ThirteenAG | It is his file, unchanged |
 
-**4. The files of 2.11.0 and 2.11.1.** On VirusTotal, 25 December 2026, no engine flags the [Menu background](https://www.virustotal.com/gui/file/b0775785cd6b35f14ddaa263bea7aeba61e74b4c590483d9af93ade074587947), and only Microsoft flags the [Red blades](https://www.virustotal.com/gui/file/47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826), with the same guess. In 2.11.2 the Menu background and the debug menu are new builds; Microsoft Defender found nothing in them on 26 December 2026.
+**3. What they do.** None of our plugins connects to the internet, runs commands or starts with Windows. The debug menu listens on a pipe of your own PC, closed to other computers, so that the Rogue Overhaul app can switch its options. The launcher does connect: to GitHub, for new versions, whose SHA-256 it checks before opening them, and to Nexus Mods, for the main picture of the mods in its list.
 
-![VirusTotal: only Microsoft flags the red blades](docs/virustotal.jpg)
+## If your antivirus takes a file away
 
-The files were sent to Microsoft for review on 25 December 2026, as a wrong detection.
+1. Leave it there while you look. The game and the other parts work without it.
+2. See which file it was, in the history of your antivirus. If it is `AC-Rogue-Sharp-Textures.asi`, wait for the review.
+3. If it is another one, compare its fingerprint with the list. If it is different, delete it and download it again from Nexus Mods or from here.
+4. If it is the same and you want the maker of your antivirus to look at it, send it to them: [Microsoft](https://www.microsoft.com/wdsi/filesubmission) and the others have a page for it. Then [tell us](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues) which antivirus and which name it gave.
 
-## If Windows Defender takes a file away
-
-1. Open **Windows Security > Virus & threat protection > Protection history**. The launcher offers to open it when it sees that a file is gone.
-2. Compare the SHA-256 with the list above. If it is the same, choose **Actions > Restore**. If it is not, delete it and download it again from here.
-3. [Send the file to Microsoft](https://www.microsoft.com/wdsi/filesubmission) as a wrong detection: it is what clears it for everybody.
-
-The launcher never adds exclusions or changes your antivirus. That is your decision.
-
-If you are not comfortable with a file, don't run it: every part works without the others.
+Whether to use a file is always your decision. The launcher never adds exclusions or changes your antivirus.
 
 ---
 
 ## Español
 
-Windows Defender puede marcar algunos complementos de Rogue Overhaul, sobre todo `AC-Rogue-Red-Blades.asi` y `AC-Rogue-Menu-Background.asi`. El `!ml` del final significa que no coinciden con ningún virus conocido: es la suposición de un modelo automático. Le parecen raros porque son pequeños, nuevos, no están firmados y se cargan dentro de un juego, como todos los mods de este tipo.
+Qué lleva cada descarga, qué dicen hoy los antivirus y cómo comprobarlo por tu cuenta. Consultado el **31 de diciembre de 2026**, para la **2.11.8 R35**.
 
-Los complementos **no** se conectan a internet, no ejecutan comandos, no arrancan con Windows y no tocan nada fuera del juego. No hace falta que te fíes de mi palabra:
+**En corto**
+- Nexus Mods es para copiar a mano: sin instalador ni programas que abrir. El launcher está solo aquí, en GitHub.
+- **`AC-Rogue-Sharp-Textures.asi` está en revisión.** En VirusTotal lo marcan 16 de 65 motores, y Nexus Mods tiene su archivo en cuarentena. Les hemos pedido una revisión manual. Hasta que respondan, te sugerimos jugar sin él: solo hace más nítidas las texturas, y lo demás funciona igual.
+- No apagues tu antivirus ni añadas exclusiones de carpetas enteras.
 
-1. **Lee el código.** La tabla de arriba dice qué carpeta corresponde a cada archivo.
-2. **Compílalo y compara.** `sh plugins/compila.sh` y `sh launcher/compila.sh` dan los mismos archivos, byte a byte. Los SHA-256 están arriba. Los de texturas nítidas y puntero salen de `sh compila.sh`. El de texturas nítidas de versiones anteriores se compilaba aparte, con la orden de arriba: solo cambian la fecha y su suma, 8 bytes. El 26 de diciembre de 2026 lo marcan 5 de 66 antivirus con nombres genéricos, y Nexus retiene las dos descargas que lo llevan hasta revisarlas.
-3. **Míralo en VirusTotal.** El 29 de diciembre de 2026, 6 de 70 motores marcaban el instalador de la revisión 28. Los avisos venían de dos plugins pequeños y antiguos; la 29 los compila de nuevo, más limpios: texturas nítidas baja de 10 a 3 y el puntero de 5 a 1 (tabla de arriba). Los que quedan son nombres genéricos, y no se oculta nada para evitarlos. El 25 de diciembre de 2026, el [mapa y menús](https://www.virustotal.com/gui/file/b0775785cd6b35f14ddaa263bea7aeba61e74b4c590483d9af93ade074587947) de la 2.11.1 no lo marcaba ningún antivirus, y las [espadas rojas](https://www.virustotal.com/gui/file/47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826) solo Microsoft. En la 2.11.2 el mapa y el menú de trucos son nuevos: Microsoft Defender no encontró nada en ellos el 26 de diciembre de 2026. Los archivos están enviados a Microsoft para que los revise.
+### Qué lleva cada descarga
 
-**Si Defender se lleva un archivo:** abre **Seguridad de Windows > Protección contra virus y amenazas > Historial de protección**; el launcher se ofrece a abrirlo cuando ve que falta. Compara su SHA-256 con la lista de arriba: si es el mismo, **Acciones > Restaurar**; si no, bórralo y descárgalo otra vez de aquí. Y [envíalo a Microsoft](https://www.microsoft.com/wdsi/filesubmission) como detección equivocada. El launcher no añade exclusiones ni cambia tu antivirus: eso lo decides tú.
+| Descarga | Launcher | Texturas nítidas | Dónde |
+| --- | --- | --- | --- |
+| Standard, Light, Update, Debug menu, Visual only, Ultrawide and FPS, Red swords, Custom backgrounds | No | No | Nexus Mods |
+| Sharp textures only | No | Sí | Nexus Mods, en cuarentena: no se puede descargar |
+| `Rogue-Overhaul-R35-Manual.zip`, `Rogue-Overhaul-R35-Update.zip` | No | **Sí** | GitHub |
+| `Rogue-Overhaul-R35-Universal.zip`, `RogueOverhaul-Setup.exe` | Sí | **Sí** | GitHub |
 
-Si no te quedas tranquilo con un archivo, no lo uses: las demás partes funcionan sin él.
+Los paquetes de GitHub salieron antes de que los motores cambiaran de opinión, y no sustituimos archivos ya publicados. Para jugar sin esa parte, borra `AC-Rogue-Sharp-Textures.asi` y su `.ini` de `plugins`, o usa los paquetes de Nexus Mods. **Reparar**, en el launcher, la vuelve a poner.
+
+Lo que dice VirusTotal de cada archivo está en [la tabla de arriba](#what-virustotal-says-about-each-file). Los números cambian: las texturas nítidas tenían 3 de 69 el 29 de diciembre. No decimos que esos avisos sean un error: eso le toca responderlo a cada empresa. Lo que damos es el código y la forma de comprobar que los archivos salen de él.
+
+### El que está en revisión
+
+`AC-Rogue-Sharp-Textures.asi` sale de un solo archivo corto, [`nitidez.c`](nitidez.c). Al abrir el juego espera a Direct3D, cambia una entrada de su tabla de funciones y desde entonces pide filtrado 16x en las texturas del mundo. Lee su `.ini`, escribe su `.log` y solo usa `KERNEL32` y `msvcrt`. No tiene con qué conectarse a internet.
+
+Cambiar una función con el juego abierto también lo hacen algunos programas dañinos, y puede que lo marquen por eso. No lo sabemos con certeza, y no vamos a disfrazar el archivo para que se callen los avisos. Si la revisión pide un cambio, se hará en el código, donde puedes leerlo. No ha cambiado desde la revisión 29, y lo que se compila hoy es igual byte a byte.
+
+### Compruébalo tú
+
+1. **Que tienes el nuestro.** En PowerShell, `Get-FileHash .\plugins\AC-Rogue-Cheats.asi`, y compara con [la lista](#check-the-files-yourself) o con el `SHA256SUMS.txt` de tu descarga. Que coincida significa que es el archivo que publicamos. Por sí solo no significa que sea seguro.
+2. **Que el nuestro sale del código.** Las órdenes y la tabla de arriba dicen de dónde sale cada archivo y cuáles se han comparado.
+3. **Qué hacen.** Ninguno de nuestros complementos se conecta a internet, ejecuta comandos ni arranca con Windows. El launcher sí se conecta: a GitHub, para las versiones nuevas, y a Nexus Mods, para la imagen de los mods de su lista.
+
+### Si tu antivirus se lleva un archivo
+
+1. Déjalo donde está mientras miras. El juego y las demás partes funcionan sin él.
+2. Mira cuál fue, en el historial de tu antivirus. Si es `AC-Rogue-Sharp-Textures.asi`, espera a la revisión.
+3. Si es otro, compara su huella con la lista. Si es distinta, bórralo y descárgalo otra vez de Nexus Mods o de aquí.
+4. Si es la misma y quieres que lo mire la empresa de tu antivirus, envíaselo: [Microsoft](https://www.microsoft.com/wdsi/filesubmission) y las demás tienen una página para eso. Y [cuéntanos](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues) qué antivirus fue y qué nombre le dio.
+
+Usar o no un archivo lo decides siempre tú. El launcher nunca añade exclusiones ni cambia tu antivirus.

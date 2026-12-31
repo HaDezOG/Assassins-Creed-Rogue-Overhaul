@@ -40,7 +40,7 @@
 
 **Your antivirus warns you**
 
-- The plugins load inside the game and are not signed, so some antivirus programs guess wrong. Compare the SHA-256 with the one on GitHub. If it is different, delete the file.
+- The plugins load inside the game and are not signed, so some antivirus programs flag them. Compare the SHA-256 with the one on GitHub. If it is different, delete the file.
 
 **Uninstall**
 
@@ -88,7 +88,7 @@ Free, made by and for the community. Unofficial: not related to Ubisoft. For Win
 
 **Tu antivirus avisa**
 
-- Los plugins se cargan dentro del juego y no están firmados, así que algún antivirus se equivoca. Compara el SHA-256 con el de GitHub. Si es distinto, borra el archivo.
+- Los plugins se cargan dentro del juego y no están firmados, así que algún antivirus los marca. Compara el SHA-256 con el de GitHub. Si es distinto, borra el archivo.
 
 **Desinstalar**
 
@@ -136,7 +136,7 @@ Gratis, hecho por y para la comunidad. No oficial: sin relación con Ubisoft. Pa
 
 **Dein Virenschutz warnt**
 
-- Die Plugins laden im Spiel und sind nicht signiert, deshalb irren sich manche Programme. Vergleiche den SHA-256 mit dem auf GitHub. Ist er anders, lösche die Datei.
+- Die Plugins laden im Spiel und sind nicht signiert, deshalb schlagen manche Virenscanner an. Vergleiche den SHA-256 mit dem auf GitHub. Ist er anders, lösche die Datei.
 
 **Deinstallieren**
 
@@ -184,7 +184,7 @@ Kostenlos, von und für die Community. Inoffiziell: keine Verbindung zu Ubisoft.
 
 **Votre antivirus vous alerte**
 
-- Les plugins se chargent dans le jeu et ne sont pas signés : certains antivirus se trompent. Comparez le SHA-256 avec celui de GitHub. S'il est différent, supprimez le fichier.
+- Les plugins se chargent dans le jeu et ne sont pas signés : certains antivirus les signalent. Comparez le SHA-256 avec celui de GitHub. S'il est différent, supprimez le fichier.
 
 **Désinstaller**
 
@@ -232,7 +232,7 @@ Gratuit, fait par et pour la communauté. Non officiel : sans lien avec Ubisoft.
 
 **Il tuo antivirus ti avvisa**
 
-- I plugin si caricano nel gioco e non sono firmati, quindi qualche antivirus sbaglia. Confronta lo SHA-256 con quello su GitHub. Se è diverso, elimina il file.
+- I plugin si caricano nel gioco e non sono firmati, quindi qualche antivirus li segnala. Confronta lo SHA-256 con quello su GitHub. Se è diverso, elimina il file.
 
 **Disinstallare**
 
@@ -280,7 +280,7 @@ Gratis, fatta dalla community per la community. Non ufficiale: nessun legame con
 
 **Seu antivírus avisa**
 
-- Os plugins carregam dentro do jogo e não são assinados, então alguns antivírus erram. Compare o SHA-256 com o do GitHub. Se for diferente, apague o arquivo.
+- Os plugins carregam dentro do jogo e não são assinados, então alguns antivírus os acusam. Compare o SHA-256 com o do GitHub. Se for diferente, apague o arquivo.
 
 **Desinstalar**
 
@@ -328,7 +328,7 @@ Grátis, feito pela e para a comunidade. Não oficial: sem relação com a Ubiso
 
 **Je virusscanner waarschuwt**
 
-- De plug-ins laden in het spel en zijn niet ondertekend, dus sommige scanners vergissen zich. Vergelijk de SHA-256 met die op GitHub. Is die anders, verwijder het bestand.
+- De plug-ins laden in het spel en zijn niet ondertekend, dus sommige virusscanners melden ze. Vergelijk de SHA-256 met die op GitHub. Is die anders, verwijder het bestand.
 
 **Verwijderen**
 
@@ -376,7 +376,7 @@ Gratis, door en voor de community. Onofficieel: geen band met Ubisoft. Voor Wind
 
 **Antywirus ostrzega**
 
-- Wtyczki ładują się w grze i nie są podpisane, więc niektóre antywirusy się mylą. Porównaj SHA-256 z tym na GitHubie. Jeśli jest inny, usuń plik.
+- Wtyczki ładują się w grze i nie są podpisane, więc niektóre antywirusy je oznaczają. Porównaj SHA-256 z tym na GitHubie. Jeśli jest inny, usuń plik.
 
 **Odinstalowanie**
 
@@ -424,7 +424,7 @@ Za darmo, stworzony przez społeczność dla społeczności. Nieoficjalny: bez z
 
 **Антивирус предупреждает**
 
-- Плагины загружаются в игру и не подписаны, поэтому некоторые антивирусы ошибаются. Сравните SHA-256 с указанным на GitHub. Если он другой, удалите файл.
+- Плагины загружаются в игру и не подписаны, поэтому некоторые антивирусы на них реагируют. Сравните SHA-256 с указанным на GitHub. Если он другой, удалите файл.
 
 **Удаление**
 
@@ -472,7 +472,7 @@ Za darmo, stworzony przez społeczność dla społeczności. Nieoficjalny: bez z
 
 **ウイルス対策ソフトの警告**
 
-- プラグインはゲーム内に読み込まれ、署名もないため、誤検出されることがあります。SHA-256 を GitHub の値と比べ、違う場合はファイルを削除してください。
+- プラグインはゲーム内に読み込まれ、署名もないため、一部のウイルス対策ソフトに検出されることがあります。SHA-256 を GitHub の値と比べ、違う場合はファイルを削除してください。
 
 **アンインストール**
 
@@ -520,7 +520,7 @@ Za darmo, stworzony przez społeczność dla społeczności. Nieoficjalny: bez z
 
 **백신이 경고한다면**
 
-- 플러그인은 게임 안에서 실행되고 서명이 없어 일부 백신이 잘못 판단합니다. SHA-256을 GitHub의 값과 비교하고, 다르면 파일을 지우세요.
+- 플러그인은 게임 안에서 실행되고 서명이 없어 일부 백신이 탐지할 수 있습니다. SHA-256을 GitHub의 값과 비교하고, 다르면 파일을 지우세요.
 
 **제거**
 
@@ -568,7 +568,7 @@ Za darmo, stworzony przez społeczność dla społeczności. Nieoficjalny: bez z
 
 **防毒軟體發出警告**
 
-- 外掛會在遊戲內載入且沒有簽章，因此部分防毒軟體會誤判。請將 SHA-256 與 GitHub 上的比較，若不同，請刪除檔案。
+- 外掛會在遊戲內載入且沒有簽章，因此部分防毒軟體會發出警告。請將 SHA-256 與 GitHub 上的比較，若不同，請刪除檔案。
 
 **解除安裝**
 
