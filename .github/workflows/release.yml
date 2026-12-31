@@ -19,12 +19,11 @@ jobs:
       - name: Include the bilingual GitHub Sponsors link once
         run: |
           notes="$RUNNER_TEMP/release-notes.md"
-          cp "docs/releases/${TAG#v}.md" "$notes"
-          if ! grep -Fqi 'github.com/sponsors/HaDezOG' "$notes"; then
-            printf '%s\n' '' '' '---' '' \
-              '💗 **[Sponsor HaDezOG on GitHub · Apoya a HaDezOG en GitHub](https://github.com/sponsors/HaDezOG)**' '' \
-              'Sponsorship is optional. All public releases stay free.' '' \
-              'El apoyo es voluntario. Todas las versiones públicas seguirán siendo gratuitas.' >> "$notes"
+          source="docs/releases/${TAG#v}.md"
+          if head -n 4 "$source" | grep -Fqi 'github.com/sponsors/HaDezOG'; then
+            cp "$source" "$notes"
+          else
+            cat .github/sponsors.md "$source" > "$notes"
           fi
           gh release create "$TAG" out/* --draft --target "$GITHUB_SHA" --title "Rogue Overhaul ${TAG#v} - HaDezOG" --notes-file "$notes"
         env: { GH_TOKEN: "${{ github.token }}", TAG: "${{ inputs.tag }}" }
