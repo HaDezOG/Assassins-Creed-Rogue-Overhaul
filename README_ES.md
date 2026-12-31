@@ -499,9 +499,9 @@ Gracias por ser parte de este camino.
 — HaDezOG
 
 <p align="center">
-  <a href="https://github.com/sponsors/HaDezOG">
-    <img src="https://img.shields.io/badge/Sponsor-HaDezOG-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor HaDezOG">
-  </a>
+  <a href="https://github.com/sponsors/HaDezOG"><img src="https://img.shields.io/badge/Sponsor-HaDezOG-EA4AAA?style=for-the-badge&labelColor=0b0b0e&logo=githubsponsors&logoColor=white" alt="Sponsor HaDezOG"></a>
+  <a href="mailto:hadezogx@gmail.com"><img src="https://img.shields.io/badge/Correo-hadezogx%40gmail.com-c01a22?style=for-the-badge&labelColor=0b0b0e" alt="E-mail"></a>
+  <a href="https://www.nexusmods.com/assassinscreedrogue/mods/502"><img src="https://img.shields.io/badge/Nexus-Mods-c9a35c?style=for-the-badge&labelColor=0b0b0e" alt="Nexus Mods"></a>
 </p>
 
 <p align="center"><img src="docs/separator.svg" alt="" width="100%"></p>
