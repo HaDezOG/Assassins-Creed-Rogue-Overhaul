@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://github.com/sponsors/HaDezOG"><img src="https://raw.githubusercontent.com/HaDezOG/HaDezOG/93ff2a6a6644ded81f5117e6af20440df17f07dd/img/sponsor-banner.jpg" width="620" alt="Support HaDezOG Studios on GitHub · Apoya a HaDezOG Studios en GitHub"></a><br>
+  <strong><a href="https://github.com/sponsors/HaDezOG">💗 Sponsor HaDezOG on GitHub · Apoya a HaDezOG en GitHub</a></strong><br>
+  <sub>Sponsorship is optional. All public releases stay free. · El apoyo es voluntario. Todas las versiones públicas seguirán siendo gratuitas.</sub>
+</p>
+
 <p align="center"><img src="docs/banner-r35.jpg" alt="Rogue Overhaul" width="100%"></p>
 
 <h1 align="center">Assassin's Creed Rogue Overhaul</h1>
@@ -10,7 +16,6 @@
 <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-7a1016?style=for-the-badge&labelColor=0b0b0e"></a>
 <a href="https://www.nexusmods.com/assassinscreedrogue/mods/502"><img alt="Nexus Mods" src="https://img.shields.io/badge/Nexus-Mods-c9a35c?style=for-the-badge&labelColor=0b0b0e"></a>
 <a href="https://discord.gg/PrzD8tY5JC"><img src="https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&labelColor=0b0b0e&logo=discord&logoColor=white" alt="Discord"></a>
-<a href="https://github.com/sponsors/HaDezOG"><img alt="GitHub Sponsors" src="https://img.shields.io/badge/Sponsor-HaDezOG-ea4aaa?style=for-the-badge&labelColor=0b0b0e&logo=githubsponsors&logoColor=white"></a>
 </p>
 
 <h3 align="center"><b>English</b> &nbsp;|&nbsp; <a href="README_ES.md">Español</a></h3>
@@ -491,8 +496,6 @@ Become part of the **HaDezOG | Overhaul Community**: talk directly with the deve
 <a name="sponsors"></a>
 
 ## ❤️ GitHub Sponsors
-
-<p align="center"><a href="https://github.com/sponsors/HaDezOG"><img src="docs/sponsor-banner.jpg" alt="Support the development. Help bring new life to the games we love. HaDezOG" width="100%"></a></p>
 
 Developing Rogue Overhaul is a passion project built through countless hours of development, testing, troubleshooting, optimization and community feedback.
 
