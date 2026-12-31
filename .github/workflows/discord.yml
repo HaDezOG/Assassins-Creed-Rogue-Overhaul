@@ -1,0 +1,24 @@
+# Tells the Discord server about each stable release of this public repository, once. Never runs in a private repository, nor for drafts, prereleases or development tags.
+name: Discord
+on:
+  release: { types: [released] }
+  workflow_dispatch:
+    inputs:
+      tag: { description: 'v2.11.8-r35', required: true }
+      send: { description: 'Send it to Discord. Off: it is only printed here', type: boolean, default: false }
+permissions: { contents: read }
+concurrency: { group: "discord-${{ github.event.release.tag_name || inputs.tag }}" }
+jobs:
+  announce:
+    if: github.repository == 'HaDezOG/Assassins-Creed-Rogue-Overhaul' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" > release.json && python3 .github/discord_release.py release.json $MODE
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          MODE: ${{ (github.event_name == 'release' || inputs.send) && ' ' || '--print' }}
+          DISCORD_RELEASE_WEBHOOK: ${{ secrets.DISCORD_RELEASE_WEBHOOK }}
