@@ -16,5 +16,21 @@ jobs:
         run: |
           mkdir c && cp payload/plugins/*.asi payload/dinput8.dll RogueOverhaul-Setup.exe c/
           grep -E '^[0-9a-f]{64}  ' ANTIVIRUS.md > c/s && (cd c && sha256sum -c s) && (cd out && sha256sum -c SHA256SUMS.txt && cat SHA256SUMS.txt)
-      - run: gh release create "$TAG" out/* --draft --target "$GITHUB_SHA" --title "Rogue Overhaul ${TAG#v} - HaDezOG" --notes-file "docs/releases/${TAG#v}.md"
+      - name: Include the bilingual GitHub Sponsors link once
+        run: |
+          notes="$RUNNER_TEMP/release-notes.md"
+          cp "docs/releases/${TAG#v}.md" "$notes"
+          if ! grep -Fqi 'github.com/sponsors/HaDezOG' "$notes"; then
+            cat >> "$notes" <<'SPONSORS'
+
+            ---
+            
+            💗 **[Sponsor HaDezOG on GitHub · Apoya a HaDezOG en GitHub](https://github.com/sponsors/HaDezOG)**
+            
+            Sponsorship is optional. All public releases stay free.
+            El apoyo es voluntario. Todas las versiones públicas seguirán siendo gratuitas.
+
+            SPONSORS
+          fi
+          gh release create "$TAG" out/* --draft --target "$GITHUB_SHA" --title "Rogue Overhaul ${TAG#v} - HaDezOG" --notes-file "$notes"
         env: { GH_TOKEN: "${{ github.token }}", TAG: "${{ inputs.tag }}" }
