@@ -72,7 +72,8 @@ static bool readAll(const wstring &p, string &o, size_t max = 256u << 20) {
   LARGE_INTEGER z; bool ok = GetFileSizeEx(h, &z); size_t n = ok ? (size_t)std::min<unsigned long long>(z.QuadPart, max) : 0, k = 0; o.resize(n); DWORD g;
   while (ok && k < n) { if (!ReadFile(h, &o[k], (DWORD)std::min<size_t>(n - k, 1 << 20), &g, 0)) ok = false; else if (!g) break; else k += g; } o.resize(k); CloseHandle(h); return ok; }
 static bool writeAll(const wstring &p, const char *d, size_t n) { HANDLE h = CreateFileW(p.c_str(), GENERIC_WRITE, 0, 0, CREATE_ALWAYS, 0, 0); if (h == INVALID_HANDLE_VALUE) return false; DWORD g = 0; bool ok = WriteFile(h, d, (DWORD)n, &g, 0) && g == n && FlushFileBuffers(h); CloseHandle(h); return ok; }
-static string res(int id) { HRSRC r = FindResourceW(0, MAKEINTRESOURCEW(id), RT_RCDATA); return string((const char *)LockResource(LoadResource(0, r)), SizeofResource(0, r)); }
+#define PONE
+static string res(int id) { PONE HRSRC r = FindResourceW(0, MAKEINTRESOURCEW(id), RT_RCDATA); return string((const char *)LockResource(LoadResource(0, r)), SizeofResource(0, r)); }
 static vector<wstring> list(const wstring &pat, bool dirs = false) { vector<wstring> o; WIN32_FIND_DATAW f; HANDLE h = FindFirstFileW(pat.c_str(), &f); if (h == INVALID_HANDLE_VALUE) return o; do if (!!(f.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) == dirs && f.cFileName[0] != L'.') o.push_back(f.cFileName); while (FindNextFileW(h, &f)); FindClose(h); std::sort(o.begin(), o.end()); return o; }
 // el fondo viene en tres formatos, para no recortar la imagen: 16:9, 21:9 y 32:9
 static int resOf(const struct File &f);
@@ -389,7 +390,7 @@ static LRESULT CALLBACK proc(HWND h, UINT m, WPARAM a, LPARAM b) {
     case WM_DRAWITEM: drawItem((DRAWITEMSTRUCT *)b); return TRUE; case WM_COMMAND: if (HIWORD(a) == BN_CLICKED && LOWORD(a) >= B_MAIN) command(LOWORD(a)); return 0; case WM_ERASEBKGND: return 1;
     case WM_PAINT: { PAINTSTRUCT p; paint(BeginPaint(h, &p)); EndPaint(h, &p); return 0; } case WM_SIZE: if (W && a != SIZE_MINIMIZED) layout(); return 0; case WM_GETMINMAXINFO: ((MINMAXINFO *)b)->ptMinTrackSize = { 760, 560 }; return 0;
     case WM_SETCURSOR: if (padOn) { SetCursor(0); return TRUE; } break;
-    case WM_TIMER: if (a == 3) padTick(); else if (a == 2) second(); else if (IsWindowVisible(h) && !IsIconic(h) && !se.on && !calm) { an.frame(false); RectF l = logoAt(); HDC dc = GetDC(h); BitBlt(dc, (int)l.X, (int)l.Y, an.n, an.n, an.dc, 0, 0, SRCCOPY); if (!calm) { if (GW > 0 && !viewB && !viewC) stepCards(dc); stepBrand(dc); } ReleaseDC(h, dc); } return 0;
+    case WM_TIMER: if (a == 3) padTick(); else if (a == 2) second(); else if (IsWindowVisible(h) && !IsIconic(h) && !se.on && !calm && GetForegroundWindow() == h) { an.frame(false); RectF l = logoAt(); HDC dc = GetDC(h); BitBlt(dc, (int)l.X, (int)l.Y, an.n, an.n, an.dc, 0, 0, SRCCOPY); if (!calm) { if (GW > 0 && !viewB && !viewC) stepCards(dc); stepBrand(dc); } ReleaseDC(h, dc); } return 0;
     case WM_APP + 1: up = *(Up *)b; delete (Up *)b; note("Available: " + u8(up.tag)); layout(); return 0;
     case WM_APP + 2: upBusy = 0; note(a ? "Update verified" : "Update failed"); if (a && !se.on) { wstring f = home() + L"\\update.exe"; DestroyWindow(h); ShellExecuteW(0, L"open", f.c_str(), 0, 0, SW_SHOW); return 0; } good = a; msg = a ? L"" : T(M_UPFAIL); layout(); return 0;
     case WM_APP + 3: { auto *v = (vector<NxRes> *)b; for (auto &x : *v) { if (!x.name.empty()) mset(x.slug, L"Name", x.name); mset(x.slug, L"Author", x.author); mset(x.slug, L"Summary", x.sum); } delete v; dropPics(); if (!se.on) { loadMods(); makeRows(); } layout(); return 0; }

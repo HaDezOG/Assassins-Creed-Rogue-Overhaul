@@ -14,10 +14,11 @@
 - The two pictures of the menu adapt to your screen by themselves: PNG, JPG, WEBP, BMP, TIFF, TGA, GIF, DDS, and AVIF or HEIC if Windows can open them. Drag, zoom, turn, five ways to fit it, and a full preview with the menu of the game drawn on top. If the resolution of the game changes, they are made again from your original.
 - The launcher works with Xbox, PlayStation and Switch controllers, in a window or full screen.
 - `AC-Rogue-Compatibility.asi`, the protection of the start.
-- Packages: Universal Complete, Manual and Update, with a manifest.
+- Packages: Universal, Manual and Update, with a manifest.
 
 **Improved**
 - The launcher uses its space better, and in a narrow window it leaves out the captures instead of making the text smaller. The animations can be turned off.
+- The launcher does less while it is behind another window, and its own log no longer grows without end.
 - The debug menu is ready sooner: 5.2 to 5.7 s at 4K, against about 6.5 s, on one PC.
 - The log no longer lists the icons near you.
 
@@ -29,10 +30,10 @@
 
 | Version | What came |
 | --- | --- |
-| **2.11.5** | The whistle of the game itself, that calls the guards nearby and works while hanging. The crouch button gives way to missions, the helm, chests and points. Red blades that stay red. A start that protects itself. Three packages: Light, Standard and Experimental |
 | **2.11.8** | The start with Windows Auto HDR, a launcher for the controller, and a debug menu that is ready sooner |
 | **2.11.7** | Pistols that keep loading at the speed you chose until both are ready. The hood and the neckerchief go up together in a fight, on being seen, running or crouching, and each reason has its own switch. [Known problems](docs/problems.md) |
 | **2.11.6** | The game no longer closes on starting with ReShade and the Ubisoft overlay. A debug menu where one press does one thing. Two new menu backgrounds, or your own, from the launcher. Whole health bars. The scenes of the story keep the original Shay. Clothes of Haytham and 29 others with his own face. [Known problems](docs/problems.md) |
+| **2.11.5** | The whistle of the game itself, that calls the guards nearby and works while hanging. The crouch button gives way to missions, the helm, chests and points. Red blades that stay red. A start that protects itself. Three packages: Light, Standard and Experimental |
 | **2.11.4** | The launcher, mods by other authors with a switch, saves that come back by themselves, crouching, the game language and exit from the menu |
 | **2.11.3** | The debug menu no longer closes the game in versions of it other than the one it was made with |
 | **2.11.2** | The map, the HUD and the menus work again on a clean game |

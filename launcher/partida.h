@@ -3,7 +3,7 @@ static wstring baseDir() { static wstring d; if (!d.empty()) return d; PWSTR p =
 static wstring logs() { return baseDir() + L"\\Logs"; }
 static string when(const SYSTEMTIME &t) { char z[32]; sprintf(z, "%04d-%02d-%02d %02d:%02d:%02d", t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond); return z; }
 static string nowS() { SYSTEMTIME t; GetLocalTime(&t); return when(t); }
-static void append(const wstring &f, const string &s) { HANDLE h = CreateFileW((logs() + L"\\" + f).c_str(), FILE_APPEND_DATA, FILE_SHARE_READ, 0, OPEN_ALWAYS, 0, 0); if (h == INVALID_HANDLE_VALUE) return; DWORD g; WriteFile(h, s.data(), (DWORD)s.size(), &g, 0); CloseHandle(h); }
+static void append(const wstring &f, const string &s) { if (f == L"Setup.log") { WIN32_FILE_ATTRIBUTE_DATA a; wstring p = logs() + L"\\" + f; if (GetFileAttributesExW(p.c_str(), GetFileExInfoStandard, &a) && a.nFileSizeLow > 1u << 20) MoveFileExW(p.c_str(), (logs() + L"\\Setup-1.log").c_str(), MOVEFILE_REPLACE_EXISTING); } /* no crece sin fin */ HANDLE h = CreateFileW((logs() + L"\\" + f).c_str(), FILE_APPEND_DATA, FILE_SHARE_READ, 0, OPEN_ALWAYS, 0, 0); if (h == INVALID_HANDLE_VALUE) return; DWORD g; WriteFile(h, s.data(), (DWORD)s.size(), &g, 0); CloseHandle(h); }
 static void note(const string &s) { append(L"Setup.log", nowS() + "  " + s + "\r\n"); }
 static wstring hms(ULONGLONG s) { wchar_t z[32]; swprintf(z, 32, L"%02llu:%02llu:%02llu", s / 3600, s / 60 % 60, s % 60); return z; }
 

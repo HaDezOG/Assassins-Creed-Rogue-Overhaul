@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The packages of a release: Universal-Complete, Manual and Update, out of payload/ and the launcher. python3 paquetes/oficiales.py out-folder
+"""The packages of a release: Universal, Manual and Update, out of payload/ and the launcher. python3 paquetes/oficiales.py out-folder
 Stops if any part is missing or of another version, and opens each zip again to check it."""
 import sys, zipfile, hashlib, pathlib, json, re
 R = pathlib.Path(__file__).resolve().parent.parent; P = R/'payload'; G = P/'plugins'; sale = pathlib.Path(sys.argv[1]); sale.mkdir(parents=True, exist_ok=True)
@@ -33,7 +33,7 @@ def cierra(n, x):
         for k in sorted(x): i = zipfile.ZipInfo(k, (2026, 12, 31, 12, 0, 0)); i.compress_type = zipfile.ZIP_DEFLATED; q.writestr(i, x[k], compresslevel=9)
     with zipfile.ZipFile(z) as q: assert q.testzip() is None and {k: q.read(k) for k in q.namelist()} == x
     print(f'{z.stat().st_size:>9} {len(x):>3}  {z.name}')
-cierra(N + '-Universal-Complete', universal); cierra(N + '-Manual', manual); cierra(N + '-Update', update); (sale/'RogueOverhaul-Setup.exe').write_bytes(exe)
+cierra(N + '-Universal', universal); cierra(N + '-Manual', manual); cierra(N + '-Update', update); (sale/'RogueOverhaul-Setup.exe').write_bytes(exe)
 todo = sorted(p for p in sale.iterdir() if p.name.startswith(N) or p.name == 'RogueOverhaul-Setup.exe')
 (sale/'MANIFEST.json').write_text(json.dumps(dict(product='Rogue Overhaul', version=base, revision=rev, files=[dict(file=p.name, size=p.stat().st_size, sha256=sha(p.read_bytes())) for p in todo], components=[dict(file=k, size=len(partes[k]), sha256=sha(partes[k]), name=QUE[k.split('/')[-1]][0], version=QUE[k.split('/')[-1]][1]) for k in sorted(partes) if k.split('/')[-1] in QUE]), indent=1))
 (sale/'SHA256SUMS.txt').write_text(''.join(f'{sha(p.read_bytes())}  {p.name}\n' for p in todo + [sale/'MANIFEST.json']))
