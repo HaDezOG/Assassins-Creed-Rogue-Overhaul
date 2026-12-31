@@ -24,9 +24,9 @@ jobs:
             cat >> "$notes" <<'SPONSORS'
 
             ---
-            
+
             💗 **[Sponsor HaDezOG on GitHub · Apoya a HaDezOG en GitHub](https://github.com/sponsors/HaDezOG)**
-            
+
             Sponsorship is optional. All public releases stay free.
             El apoyo es voluntario. Todas las versiones públicas seguirán siendo gratuitas.
 
