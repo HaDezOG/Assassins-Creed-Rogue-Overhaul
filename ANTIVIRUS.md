@@ -18,27 +18,29 @@ What the plugins do **not** do: connect to the internet, run commands, start wit
 | `AC-Rogue-Templar-Outfit.asi` | [`traje/`](traje) |
 | `AC-Rogue-Sharp-Textures.asi` | [`nitidez.c`](nitidez.c) |
 | `AC-Rogue-Cheats.asi` | [`plugins/gen/`](plugins/gen) |
+| `AC-Rogue-Compatibility.asi` | [`compat.c`](compat.c) |
 
 **2. Build it and compare.** Since 2.11.0 the same source gives the same file, byte by byte. On Ubuntu 24.04:
 
 ```
-sudo apt install gcc-mingw-w64-x86-64 libz-mingw-w64-dev
+sudo apt install gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 libz-mingw-w64-dev
 sh compila.sh /tmp/check
 ```
 
-The debug menu and the map are built with `sh plugins/compila.sh`, and the launcher with `sh launcher/compila.sh`. They have to give these (2.11.7, revision 34):
+The debug menu and the map are built with `sh plugins/compila.sh`, and the launcher with `sh launcher/compila.sh`. They have to give these (2.11.8, revision 35):
 
 ```
-bc2f723d784be796f90dded1682fff3e03feac211bc285107d2aa9053a94a1fd  RogueOverhaul-Setup.exe
-ca17928b832c90ed1a9565d113872982a90f05550d5a84be6a31107cda70f89e  AC-Rogue-Cheats.asi
-3e975557f91e427efbc683eb6a00584d167249b40d6b29bb0fb369ed0a8bf6fc  AC-Rogue-Menu-Background.asi
+a43389ed84898792878f94a4a926d09fb5fb37abfb4ee5ce0fd28c721eaa3c77  RogueOverhaul-Setup.exe
+d3374fef9589559701688dfee1b8a22a46dc6f86fd918687a3d4f0986e9038f5  AC-Rogue-Cheats.asi
+08e7b21666b385b9559e4d386d07a720e289241534afd6af82848e7762cee81d  AC-Rogue-Menu-Background.asi
 4ecd9de7d1098ca99a7fc3ac80597c32bdf0a09660898ce00705a775b746ea8f  AC-Rogue-Menu-Pointer.asi
+b9dd849bd5a1ac01a70f9ab6009c9ae14667101ad462af7b68d45f5ef1c010e2  AC-Rogue-Compatibility.asi
 0091d635d4bdbf60f0cefe92c1615e61e164008fff78a99d1165d179b05c4a60  AC-Rogue-Sharp-Textures.asi
 ```
 
-The launcher connects to GitHub, to ask whether there is a new version, and checks the SHA-256 that GitHub gives before opening it. It also asks Nexus Mods for the main picture of the mods in the list, and sends only their numbers. It also carries AC5Tools, by 45hgv43whgf, as its author published it: `3e75be8eda15252a6dd2328faa2c5b5637cc811b87b1ff3c18f391c66d9e943b`. It is off until you switch it on.
+The launcher connects to GitHub, to ask whether there is a new version, and checks the SHA-256 that GitHub gives before opening it. It also asks Nexus Mods for the main picture of the mods in the list, and sends only their numbers.
 
-The last two come out of `sh compila.sh /tmp/check`.
+The last three come out of `sh compila.sh /tmp/check`.
 
 **What VirusTotal said on 29 December 2026.** Revision 28 of the installer was flagged by [6 of 70 engines](https://www.virustotal.com/gui/file/c30d39756b05e41d563cf5cb7c2354b2888e2d8c043fd7361f53295a9db5eff7). Looking at each part on its own, the warnings came from two small old plugins. Revision 29 builds them again, cleaner, from the source you can read here:
 
@@ -50,9 +52,9 @@ The last two come out of `sh compila.sh /tmp/check`.
 | Debug menu (`AC-Rogue-Cheats.asi`) | - | [1 of 70](https://www.virustotal.com/gui/file/8e86c6feaf409740527fac17a2cefb80d99c376aee94c3038f9179d45d2b56ac) | New in this revision; only DeepInstinct, an automatic model |
 | Templar outfit | - | [0 of 69](https://www.virustotal.com/gui/file/acfba77b43b5f366f67aa8d8d775a8e7d0a971602d47590dbfd24c7937dcbd9f) | The same file |
 
-AC5Tools, by its own author, has [3 of 65](https://www.virustotal.com/gui/file/3e75be8eda15252a6dd2328faa2c5b5637cc811b87b1ff3c18f391c66d9e943b). Some warnings are left, from ESET, Microsoft and Symantec among others, with generic names. Nothing is hidden or packed to avoid them: the way to clear them is to send the file to each of them for review.
+Some warnings are left, from ESET, Microsoft and Symantec among others, with generic names. Nothing is hidden or packed to avoid them: the way to clear them is to send the file to each of them for review.
 
-**The download to copy by hand.** `Rogue-Overhaul-All-in-One` carries the same plugins without the installer, AC5Tools or the sharp textures, which have their own file. Nexus Mods scanned it on 29 December 2026 and lets it be downloaded. The installer is still waiting for its review.
+**The download to copy by hand.** `Rogue-Overhaul-All-in-One` carries the same plugins without the installer or the sharp textures, which have their own file. Nexus Mods scanned it on 29 December 2026 and lets it be downloaded. The installer is still waiting for its review.
 
 **3. The 2.9.0 and 2.10.0 files.** They carry the date they were built, so they can't come out identical. Built again from [the source of `v2.10.0`](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/tree/v2.10.0), only 9 bytes change in each: the date (twice) and the checksum that depends on it. All the code is the same.
 

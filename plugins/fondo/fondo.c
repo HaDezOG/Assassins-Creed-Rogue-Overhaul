@@ -12,7 +12,7 @@ static int campaignMode; static int tarde=1, falta_, tardando, tardeN; static un
 #include <stdint.h>
 #include <math.h>
 #ifndef VERSION_RO
-#define VERSION_RO "2.11.7-r34"
+#define VERSION_RO "2.11.8-r35"
 #endif
 #include "sombra.h"
 #include "iconos.h"
@@ -67,7 +67,7 @@ static u32 *abre(const wchar_t *suf, int *w, int *h) {
   { wchar_t q[200], *e; GetPrivateProfileStringW(L"Background", *suf ? L"Story" : L"Picture", L"", q, 200, ini); /* the one chosen in the launcher, always inside this folder */
     if (*q) { swprintf(p, MAX_PATH, L"%ls", base); e = wcsrchr(p, L'\\'); if (e && !wcsstr(q, L"..") && !wcschr(q, L':') && wcslen(q) + (e - p) + 2 < MAX_PATH) { wcscpy(e + 1, q); if (GdipCreateBitmapFromFile(p, &b)) b = NULL; } if (b) { UINT X = 0, Y = 0; GdipGetImageWidth(b, &X); GdipGetImageHeight(b, &Y); if (!X || !Y || X > 8192 || Y > 8192) { GdipDisposeImage(b); b = NULL; } } if (!b) di("the chosen picture could not be opened, the usual one instead: %ls", q); } }
   for (int i = 0; i < 4 && !b; i++) { swprintf(p, MAX_PATH, L"%ls%ls.%ls", base, suf, E[i]); if (GetFileAttributesW(p) != INVALID_FILE_ATTRIBUTES && GdipCreateBitmapFromFile(p, &b)) b = NULL; } if (!b) return NULL;
-  UINT W, H; GdipGetImageWidth(b, &W); GdipGetImageHeight(b, &H); BD d; INT r[4] = {0, 0, (INT)W, (INT)H}; u32 *o = NULL; if (W <= 8192 && H <= 8192 && !GdipBitmapLockBits(b, r, 1, 0x26200A, &d)) { o = malloc((size_t)W * H * 4); for (UINT y = 0; o && y < H; y++) memcpy(o + (size_t)y * W, (u8 *)d.p + (ptrdiff_t)y * d.s, W * 4); GdipBitmapUnlockBits(b, &d); } GdipDisposeImage(b); *w = W; *h = H; return o;
+  UINT W, H; GdipGetImageWidth(b, &W); GdipGetImageHeight(b, &H); BD d; INT r[4] = {0, 0, (INT)W, (INT)H}; u32 *o = NULL; if (W <= 8192 && H <= 8192 && !GdipBitmapLockBits(b, r, 1, 0x26200A, &d)) { o = malloc((size_t)W * H * 4); for (UINT y = 0; o && y < H; y++) memcpy(o + (size_t)y * W, (u8 *)d.p + (ptrdiff_t)y * d.s, W * 4); GdipBitmapUnlockBits(b, &d); } GdipDisposeImage(b); *w = W; *h = H; if (o) { wchar_t *e_ = wcsstr(p, L"\\plugins\\"); di("%s file: %ls, %ux%u", *suf ? "story" : "menu", e_ ? e_ + 9 : p, W, H); } return o;
 }
 static ID3D10Blob *compila(const char *z, SIZE_T zn, const char *e, const char *t) { static Comp c; if (!c) { HMODULE m = LoadLibraryW(L"d3dcompiler_47.dll"); if (!m) m = LoadLibraryW(L"D3DCOMPILER_43.dll"); /* the game itself needs this one */ c = m ? (Comp)(void *)GetProcAddress(m, "D3DCompile") : NULL; } if (!c) { porque = "d3dcompiler_47.dll is missing"; di("d3dcompiler_47.dll missing"); return NULL; } ID3D10Blob *b = NULL, *x = NULL; if (FAILED(c(z, zn, "f", NULL, NULL, e, t, 1 << 15, 0, &b, &x))) { di("shader %s: %s", e, x ? (char *)ID3D10Blob_GetBufferPointer(x) : "?"); return NULL; } return b; }
 static u8 *fuente, *fuente2; static int iw, ih, iw2, ih2; static ID3D10Blob *bv, *bp, *bu[21];

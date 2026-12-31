@@ -6,8 +6,13 @@
 
 ## English
 
-| What | Status in revision 34 | Evidence |
+| What | Status in revision 35 | Evidence |
 | --- | --- | --- |
+| The game closed two seconds after opening, at `ACC.exe+6E077C`, with the HDR of Windows and Auto HDR on | Corrected | Game: three closes in a row before, and none in four sessions at 4K after it, one of 1 h 26 min. The log says that Direct3D refused the picture twice in each one, and that the game went on. If the colours look odd to you with HDR, tell us |
+| On Steam, the dark Templar map doesn't show, and the colours of the resources in the menu don't match the rest (one report) | Open | The map works on our PC and it hasn't been repeated. We need the `AC-Rogue-Menu-Background.log` of a game where it happens |
+| Your own keys and buttons for the hood and the neckerchief | New | Game, on 31 December: H and J worked, new keys were chosen in the menu and answered at once. The menu also took a button of the controller. Simulated: holding the D-pad, the wheel and the buttons of the mouse, and two or three buttons together |
+| Your own pictures for the menu, fitted to the screen | New | Simulated: more than 20 pictures of every kind and shape, in the launcher. Seen in the menu of the game: pending |
+| The launcher with a controller | New | Simulated: 11 checks, with Xbox, PlayStation and Switch buttons. A real one: pending |
 | The game stopped in the middle of the campaign, with no message (one report, revision 33, after 34 minutes) | Cause not confirmed | No error of the game, of the mod or of Windows was left, and the launcher, a separate program, stopped at the same moment. That points to the whole PC. New logs were added: the four last ones are kept, the memory is written every minute, and the launcher says if Windows was started again since |
 | Loading the pistols at x1.5, x2 or x3 went back to normal halfway, or did nothing | Corrected | Game: with the button, by itself after the last shot, crouched and with an enemy in front, until both pistols are loaded. Walking or running, the game itself stops the loading, at any speed. With the keyboard: simulated |
 | The neckerchief went up with every shot | Corrected | Game. The smoke of the pistols counted as gas |
@@ -34,8 +39,13 @@
 
 ## Español
 
-| Qué | Estado en la revisión 34 | Prueba |
+| Qué | Estado en la revisión 35 | Prueba |
 | --- | --- | --- |
+| El juego se cerraba a los dos segundos de abrirlo, en `ACC.exe+6E077C`, con el HDR y el HDR automático de Windows | Corregido | En el juego: tres cierres seguidos antes, y ninguno en cuatro sesiones a 4K después, una de 1 h 26 min. El registro dice que Direct3D negó la imagen dos veces en cada una y que el juego siguió. Si con HDR ves raros los colores, cuéntalo |
+| En Steam no sale el mapa templario oscuro, y los colores de los recursos del menú no casan (un informe) | Abierto | En nuestro PC el mapa funciona y no se ha podido repetir. Hace falta el `AC-Rogue-Menu-Background.log` de una partida donde pase |
+| Tus teclas y botones para la capucha y la pañoleta | Nuevo | Juego, el 31 de diciembre: H y J funcionaron, y las teclas nuevas elegidas en el menú respondieron al momento. El menú también tomó un botón del mando. Simulado: mantener la cruceta, la rueda y los botones del ratón, y dos o tres botones a la vez |
+| Tus imágenes del menú, ajustadas a la pantalla | Nuevo | Simulado: más de 20 imágenes de todo tipo y forma, en el launcher. Visto en el menú del juego: pendiente |
+| El launcher con mando | Nuevo | Simulado: 11 comprobaciones, con botones de Xbox, PlayStation y Switch. Uno real: por ver |
 | El juego se detuvo en plena campaña, sin mensaje (un informe, revisión 33, a los 34 minutos) | Causa sin confirmar | No quedó ningún error del juego, del mod ni de Windows, y el launcher, que es un programa aparte, se detuvo en el mismo momento. Eso apunta al equipo entero. Hay registros nuevos: se guardan los cuatro últimos, se anota la memoria cada minuto, y el launcher dice si Windows arrancó después |
 | La recarga a x1,5, x2 o x3 volvía a la normal a la mitad, o no hacía nada | Corregido | En el juego: con el botón, sola tras el último disparo, agachado y con un enemigo delante, hasta que están las dos pistolas. Andando o corriendo es el propio juego el que corta la recarga, a cualquier velocidad. Con el teclado: simulado |
 | La pañoleta subía con cada disparo | Corregido | En el juego. El humo de las pistolas contaba como gas |

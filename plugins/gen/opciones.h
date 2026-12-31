@@ -1,3 +1,4 @@
+#include "botones_n.h"
 /* What the menu offers. Everything runs on functions the game itself has: see trucos.c. */
 enum { ACC, SINO, VAL, CONF, DAR, TRAE, ROPA_, DATO, TOMA, CARA_ }; enum { SINJUEGO = 1 };
 typedef struct { const wchar_t *const *n, *const *d; int tipo, marca, t; const char *q; const wchar_t *const *lista; int nl, val; } Op;
@@ -20,8 +21,14 @@ static const wchar_t *CARGAS[] = { L"1x", L"1.5x", L"2x", L"3x" };
 static Op ROPERO[] = { { N_SUIT, D_SUIT, ROPA_, 0, 0, "viste", 0, sizeof ROPA / sizeof *ROPA, 0 }, { N_SWORD, D_SWORD, ROPA_, SINJUEGO, 1, "acero", 0, sizeof ACEROS / sizeof *ACEROS, 0 }, { N_PIST, D_SWORD, ROPA_, SINJUEGO, 2, "fuego", 0, sizeof FUEGOS / sizeof *FUEGOS, 0 }, { N_REDB, D_REDB, SINO, SINJUEGO, T_ROJA }, { N_LOOK, D_LOOK, CARA_, 0, 0, 0, 0, NCARAS, 0 }, { N_SELF, D_SELF, ACC, SINJUEGO, 0, "@shay" }, { N_LOAD, D_LOAD, CONF, SINJUEGO, 0, 0, CARGAS, 4, 2 }, { N_ROPADE, D_ROPADE, CARA_, 0, 1, 0, 0, NROPADE, 0 } };
 #define OPROPADE (&ROPERO[7])
 #define OPCARGA (&ROPERO[6])
-static Op CAPA[] = { { N_HOOD, D_HOOD, CONF, SINJUEGO, 0, 0, CAPU, 5, 1 }, { N_HFIGHT, D_HFIGHT, SINO, SINJUEGO, T_CPEL }, { N_HRUN, D_HRUN, SINO, SINJUEGO, T_CCOR }, { N_HHIDE, D_HHIDE, SINO, SINJUEGO, T_CESC }, { N_HSCENE, D_HSCENE, SINO, SINJUEGO, T_CCIN }, { N_HHELM, D_HHELM, SINO, SINJUEGO, T_CTIM }, { N_HNOW, D_HNOW, ACC, 0, 0, "capucha" }, { N_HALL, D_HALL, SINO, SINJUEGO, T_CTOD }, { N_HVIS, D_HVIS, SINO, SINJUEGO, T_CVIS }, { N_HCROU, D_HCROU, SINO, SINJUEGO, T_CAGA }, { N_HCER, D_HCER, SINO, SINJUEGO, T_CCER }, { N_HHUM, D_HHUM, SINO, SINJUEGO, T_CHUM } };
-static Op PANU[] = { { N_SCARF, D_SCARF, CONF, SINJUEGO, 0, 0, CAPU, 5, 1 }, { N_PSIN, D_PSIN, SINO, SINJUEGO, T_PSIN }, { N_HFIGHT, D_HFIGHT, SINO, SINJUEGO, T_PPEL }, { N_HRUN, D_HRUN, SINO, SINJUEGO, T_PCOR }, { N_HHIDE, D_HHIDE, SINO, SINJUEGO, T_PESC }, { N_HCROU, D_HCROU, SINO, SINJUEGO, T_PAGA }, { N_HVIS, D_HVIS, SINO, SINJUEGO, T_PVIS }, { N_HCER, D_HCER, SINO, SINJUEGO, T_PCER }, { N_HNOW, D_HNOW, ACC, 0, 0, "pano" }, { N_RATO, D_RATO, CONF, SINJUEGO, 0, 0, RATOS, 4, 1 } };
+static Op CAPA[] = { { N_HOOD, D_HOOD, CONF, SINJUEGO, 0, 0, CAPU, 5, 1 }, { N_HFIGHT, D_HFIGHT, SINO, SINJUEGO, T_CPEL }, { N_HRUN, D_HRUN, SINO, SINJUEGO, T_CCOR }, { N_HHIDE, D_HHIDE, SINO, SINJUEGO, T_CESC }, { N_HSCENE, D_HSCENE, SINO, SINJUEGO, T_CCIN }, { N_HHELM, D_HHELM, SINO, SINJUEGO, T_CTIM }, { N_HNOW, D_HNOW, ACC, 0, 0, "capucha" }, { N_HALL, D_HALL, SINO, SINJUEGO, T_CTOD }, { N_HVIS, D_HVIS, SINO, SINJUEGO, T_CVIS }, { N_HCROU, D_HCROU, SINO, SINJUEGO, T_CAGA }, { N_HCER, D_HCER, SINO, SINJUEGO, T_CCER }, { N_HHUM, D_HHUM, SINO, SINJUEGO, T_CHUM }, { N_QK, D_QKB, TOMA, SINJUEGO, 3 }, { N_QX, D_QXB, TOMA, SINJUEGO, 6 } };
+static Op PANU[] = { { N_SCARF, D_SCARF, CONF, SINJUEGO, 0, 0, CAPU, 5, 1 }, { N_PSIN, D_PSIN, SINO, SINJUEGO, T_PSIN }, { N_HFIGHT, D_HFIGHT, SINO, SINJUEGO, T_PPEL }, { N_HRUN, D_HRUN, SINO, SINJUEGO, T_PCOR }, { N_HHIDE, D_HHIDE, SINO, SINJUEGO, T_PESC }, { N_HCROU, D_HCROU, SINO, SINJUEGO, T_PAGA }, { N_HVIS, D_HVIS, SINO, SINJUEGO, T_PVIS }, { N_HCER, D_HCER, SINO, SINJUEGO, T_PCER }, { N_HNOW, D_HNOW, ACC, 0, 0, "pano" }, { N_RATO, D_RATO, CONF, SINJUEGO, 0, 0, RATOS, 4, 1 }, { N_QK, D_QKB, TOMA, SINJUEGO, 4 }, { N_QX, D_QXB, TOMA, SINJUEGO, 7 } };
+static const wchar_t *QMS[] = { L"0", L"1" };
+/* the quick buttons together: three rows for the hood, for the neckerchief and for both, how they work, and back to the usual ones */
+#define BO3(k) { N_QK, D_QKB, TOMA, SINJUEGO, 3 + k }, { N_QX, D_QXB, TOMA, SINJUEGO, 6 + k }, { N_PRESS, D_PRESS, CONF, SINJUEGO, 0, 0, BO_MSN, BO_NMS, 1 }
+static Op BOTO[] = { BO3(0), BO3(1), BO3(2), { N_QM, D_QM, CONF, SINJUEGO, 0, 0, QMS, 2, 0 }, { N_BORES, D_BORES, ACC, SINJUEGO, 0, "@botones" } };
+#define OPQM (&BOTO[9])
+static int opMs(const Op *o) { return o == &BOTO[2] ? 0 : o == &BOTO[5] ? 1 : o == &BOTO[8] ? 2 : -1; }
 #define OPPANU (&PANU[0])
 #define OPRATO (&PANU[9])
 static Op VIAJE[] = { { N_GOAL, D_GOAL, ACC, 0, 0, "meta" }, { N_MARK, D_MARK, ACC, 0, 0, "marca" }, { N_SHIP, D_SHIP, ACC, 0, 0, "alabarco" }, { N_BACK, D_BACK, ACC, 0, 0, "vuelve" } };
@@ -35,7 +42,7 @@ static Op PERSONAS[] = { { N_ALLY, D_ALLY, TRAE, 0, 1, "tr1", 0, sizeof ALI / si
 static Op COSAS[] = { { N_MONEY, D_GIVE, DAR, 0, 0, "obj1", CANT, 7, 2 }, { N_WOOD, D_GIVE, DAR, 0, 1, "obj50", CANT, 7, 1 }, { N_METAL, D_GIVE, DAR, 0, 2, "obj51", CANT, 7, 1 }, { N_CLOTH, D_GIVE, DAR, 0, 3, "obj52", CANT, 7, 1 }, { N_STONE, D_GIVE, DAR, 0, 4, "obj53", CANT, 7, 1 }, { N_TOBACCO, D_GIVE, DAR, 0, 5, "obj54", CANT, 7, 1 } };
 /* the crouch button, with the name of each controller; the last one is off */
 static const wchar_t *STANCE_NAMES[]={L"B",L"A",L"X",L"LT",L"RT + R3",L"-"}, *AGA_TECLA[]={L"Ctrl",L"C"};
-static Op AJUSTES[] = { { N_LANG, D_LANG, CONF, SINJUEGO, 0, 0, NULL, NI + 1, 0 }, { N_BUT, D_BUT, CONF, SINJUEGO, 0, 0, BOT, 5, 0 }, { N_MAP, D_MAP, CONF, SINJUEGO, 0, 0, BOT, 4, 2 }, { N_KEY, D_KEY, TOMA, SINJUEGO, 1 }, { N_PAD, D_PAD, TOMA, SINJUEGO, 2 }, { N_CROUCH,D_CROUCH,CONF,SINJUEGO,0,0,STANCE_NAMES,6,0 },{PAUSE18,TIP18,CONF,SINJUEGO,0,0,0,2,1},{COLOR18,TIP18,CONF,SINJUEGO,0,0,0,2,1}, { N_GLANG, D_GLANG, CONF, SINJUEGO, 0, 0, NULL, NI, 0 }, { N_EXIT, D_EXIT, ACC, SINJUEGO, 0, "@salir" }, { N_CROUCHK, D_CROUCHK, CONF, SINJUEGO, 0, 0, AGA_TECLA, 2, 0 } };
+static Op AJUSTES[] = { { N_LANG, D_LANG, CONF, SINJUEGO, 0, 0, NULL, NI + 1, 0 }, { N_BUT, D_BUT, CONF, SINJUEGO, 0, 0, BOT, 5, 0 }, { N_MAP, D_MAP, CONF, SINJUEGO, 0, 0, BOT, 4, 2 }, { N_KEY, D_KEY, TOMA, SINJUEGO, 1 }, { N_PAD, D_PAD, TOMA, SINJUEGO, 2 }, { N_CROUCH,D_CROUCH,CONF,SINJUEGO,0,0,STANCE_NAMES,6,0 },{PAUSE18,TIP18,CONF,SINJUEGO,0,0,0,2,1},{COLOR18,TIP18,CONF,SINJUEGO,0,0,0,2,1}, { N_GLANG, D_GLANG, CONF, SINJUEGO, 0, 0, NULL, NI, 0 }, { N_EXIT, D_EXIT, ACC, SINJUEGO, 0, "@salir" }, { N_CROUCHK, D_CROUCHK, CONF, SINJUEGO, 0, 0, AGA_TECLA, 2, 0 }};
 #define OPAGATEC (&AJUSTES[10])
 #define OPSIGILO (&SHAY[8])
 #define OPIDIOMA (&AJUSTES[8])
@@ -49,7 +56,9 @@ static const struct { int v; const wchar_t *n; } TECLAS_[20] = { { VK_F1, L"F1" 
 static const wchar_t *const *const CIELOS[6] = { U_AUTO, U_W1, U_W2, U_W3, U_W4, U_W0 }, *const *const FUERZAS[3] = { U_F0, U_F1, U_F2 };
 typedef struct { const wchar_t *const *n; Op *o; int k; } Cat;
 #define C_(a, x) { a, x, sizeof x / sizeof *x }
-static Cat CATS[] = { C_(C_SHAY, SHAY), C_(C_GEAR, ROPERO), C_(C_HOOD, CAPA), C_(N_SCARF, PANU), C_(C_SHIP, BARCO), C_(C_PEOPLE, PERSONAS), C_(C_WORLD, MUNDO), C_(C_TRAVEL, VIAJE), C_(C_ITEMS, COSAS), C_(C_STATS, DATOS), C_(C_SETTINGS, AJUSTES) };
+
+static Cat CATS[] = { C_(C_SHAY, SHAY), C_(C_GEAR, ROPERO), C_(C_HOOD, CAPA), C_(N_SCARF, PANU), C_(C_BOTO, BOTO), C_(C_SHIP, BARCO), C_(C_PEOPLE, PERSONAS), C_(C_WORLD, MUNDO), C_(C_TRAVEL, VIAJE), C_(C_ITEMS, COSAS), C_(C_STATS, DATOS),
+ C_(C_SETTINGS, AJUSTES) };
 #define NC ((int)(sizeof CATS / sizeof *CATS))
 /* Editions: [Menu] Edition = 1 Light, 2 Standard, 3 Experimental. Not written: Standard. The options never move from their place in the lists: the ones that aren't in an edition are just not shown, and what they turn on doesn't start */
 static const char *const EDI_N[] = { "?", "Light", "Standard", "Experimental" };

@@ -22,6 +22,7 @@
 118 RCDATA "../payload/plugins/Backgrounds/Templar-Arctic-Storm.jpg"
 119 RCDATA "../payload/plugins/Backgrounds/Arctic-Templar-Expedition.jpg"
 120 RCDATA "../payload/plugins/Backgrounds/Templar-Crimson.jpg"
+121 RCDATA "../payload/plugins/AC-Rogue-Compatibility.asi"
 200 RCDATA "simbolo.png"
 201 RCDATA "github.png"
 202 RCDATA "nexusmods.png"
@@ -45,8 +46,6 @@
 230 RCDATA "../payload/mods/no-slow-motion/18290_-_AA Slow Motion FX.ICameraRule"
 231 RCDATA "../payload/mods/no-slow-motion/20620_-_FX_Combat_Slowmo_Counter.FX"
 232 RCDATA "../payload/mods/no-slow-motion/2562_-_GamePlaySettings_FightSettings_0Xe4e9a528.FightSettings"
-233 RCDATA "../payload/mods/ac5tools/AC5Tools.asi"
-234 RCDATA "../payload/mods/ac5tools/AC5Tools.ini"
 1 VERSIONINFO
 FILEVERSION VER_NUM
 PRODUCTVERSION VER_NUM

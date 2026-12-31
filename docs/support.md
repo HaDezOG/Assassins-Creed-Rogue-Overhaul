@@ -1,5 +1,13 @@
 # Support HaDezOG
 
+<p align="center"><a href="https://github.com/sponsors/HaDezOG"><img src="sponsor-banner.jpg" alt="Support the development" width="100%"></a></p>
+
+<p align="center">
+  <a href="https://github.com/sponsors/HaDezOG"><img src="https://img.shields.io/badge/Sponsor-HaDezOG-EA4AAA?style=for-the-badge&labelColor=0b0b0e&logo=githubsponsors&logoColor=white" alt="Sponsor HaDezOG"></a>
+  <a href="mailto:hadezogx@gmail.com"><img src="https://img.shields.io/badge/E--mail-hadezogx%40gmail.com-c01a22?style=for-the-badge&labelColor=0b0b0e" alt="E-mail"></a>
+  <a href="https://www.nexusmods.com/assassinscreedrogue/mods/502"><img src="https://img.shields.io/badge/Nexus-Mods-c9a35c?style=for-the-badge&labelColor=0b0b0e" alt="Nexus Mods"></a>
+</p>
+
 [English](#english) | [Español](#español)
 
 ## English
@@ -17,7 +25,7 @@ I'm HaDezOG. I make overhauls that bring games I love up to date: wide screens, 
 | **Admiral** | $50 | The same, with your name first and a link of your choice |
 | **One time** | From $3 | My thanks. Any amount helps |
 
-**Custom requests** start at $15, depending on the work. Write to me before paying, so we agree on what it is, the price and the time.
+**Custom requests** start at $15, depending on the work. Write to me at [hadezogx@gmail.com](mailto:hadezogx@gmail.com) before paying, so we agree on what it is, the price and the time.
 
 **It costs nothing to help, too:** try a new version, tell me what fails, correct a translation or leave a star.
 
@@ -25,7 +33,7 @@ I'm HaDezOG. I make overhauls that bring games I love up to date: wide screens, 
 
 | Project | Status |
 | --- | --- |
-| [Rogue Overhaul](../README.md) | Published, 2.11.7 (release candidate) |
+| [Rogue Overhaul](../README.md) | Published, 2.11.8 |
 | Overhauls of other games | Being tried. I will present them here when there is something that works |
 
 These are independent fan projects. They are not made, endorsed or paid by Ubisoft or any other company, and each game belongs to its owners.
@@ -45,7 +53,7 @@ Soy HaDezOG. Hago overhauls que ponen al día juegos que me gustan: pantallas an
 | **Almirante** | 50 USD | Lo mismo, con tu nombre el primero y un enlace a tu elección |
 | **Una sola vez** | Desde 3 USD | Mis gracias. Cualquier cantidad ayuda |
 
-**Peticiones personalizadas** desde 15 USD, según el trabajo. Escríbeme antes de pagar para acordar qué es, el precio y el plazo.
+**Peticiones personalizadas** desde 15 USD, según el trabajo. Escríbeme a [hadezogx@gmail.com](mailto:hadezogx@gmail.com) antes de pagar para acordar qué es, el precio y el plazo.
 
 **También se ayuda sin pagar:** prueba una versión nueva, cuéntame qué falla, corrige una traducción o deja una estrella.
 
@@ -53,7 +61,7 @@ Soy HaDezOG. Hago overhauls que ponen al día juegos que me gustan: pantallas an
 
 | Proyecto | Estado |
 | --- | --- |
-| [Rogue Overhaul](../README.md) | Publicado, 2.11.7 (versión candidata) |
+| [Rogue Overhaul](../README.md) | Publicado, 2.11.8 |
 | Overhauls de otros juegos | En pruebas. Los presentaré aquí cuando haya algo que funcione |
 
 Son proyectos independientes de un aficionado. Ni Ubisoft ni ninguna otra empresa los hace, los respalda ni los paga, y cada juego pertenece a sus dueños.
