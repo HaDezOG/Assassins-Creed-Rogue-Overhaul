@@ -30,7 +30,7 @@ def cierra(nombre, x, perfil, suma=True):
     print(f'{z.stat().st_size:>9} {len(x):>3}  {z.name}'); return z
 def leido(n): z = next(armados.glob(f'Rogue-Overhaul-{n}_*_{V}.zip')); q = zipfile.ZipFile(z); return {k: q.read(k) for k in q.namelist()}
 std = leido('Standard'); leido('Light'); leido('Experimental'); lic = {'plugins/RogueOverhaul-LICENSES.txt': (P/'LICENSES.txt').read_bytes(), 'dinput8.dll': (P/'dinput8.dll').read_bytes()}
-nota = lambda en, es: ('\ufeff' + f'ROGUE OVERHAUL {base}, Revision {rev} (pre-release)\nHaDezOG\nhttps://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul\n\nENGLISH\n{en}\n\nESPAÑOL\n{es}\n').replace('\n', '\r\n').encode('utf-8')
+nota = lambda en, es: ('\ufeff' + f'ROGUE OVERHAUL {base}, Revision {rev}\nHaDezOG\nhttps://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul\n\nENGLISH\n{en}\n\nESPAÑOL\n{es}\n').replace('\n', '\r\n').encode('utf-8')
 copia = ('Close the game, copy dinput8.dll and the whole plugins folder next to ACC.exe, and play.', 'Cierra el juego, copia dinput8.dll y la carpeta plugins entera junto a ACC.exe, y juega.')
 sharp = {**lic, **{'plugins/' + f: Pl(f) for f in ('AC-Rogue-Sharp-Textures.asi', 'AC-Rogue-Sharp-Textures.ini')}}; tr = {**lic, **{'plugins/' + f: (traje/f).read_bytes() for f in ('AC-Rogue-Templar-Outfit.asi', 'AC-Rogue-Templar-Outfit.ini')}}
 menu = {**lic, 'plugins/AC-Rogue-Cheats.asi': Pl('AC-Rogue-Cheats.asi'), 'plugins/AC-Rogue-Cheats.ini': std['plugins/AC-Rogue-Cheats.ini']}

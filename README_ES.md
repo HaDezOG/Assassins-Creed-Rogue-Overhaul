@@ -45,6 +45,7 @@ Capturas reales del juego con el mod, a 2560x1080.
 <tr><td width="50%"><img src="docs/captures/allies-dock.jpg" alt="Tus hombres en el puerto"></td><td width="50%"><img src="docs/captures/skeleton.jpg" alt="Juega como el esqueleto"></td></tr>
 <tr><td width="50%"><img src="docs/captures/crouch-pier.jpg" alt="Agachado en el muelle"></td><td width="50%"><img src="docs/captures/whistle-deck.jpg" alt="Silbar en la cubierta"></td></tr>
 <tr><td width="50%"><img src="docs/captures/menu-gear.jpg" alt="Trajes, espadas y personajes"></td><td width="50%"><img src="docs/captures/menu-world.jpg" alt="Clima y hora del día"></td></tr>
+<tr><td width="50%"><img src="docs/captures/menu-hood.jpg" alt="La capucha, a tu manera"></td><td width="50%"><img src="docs/captures/menu-neckerchief.jpg" alt="La pañoleta, a tu manera"></td></tr>
 </table>
 
 ### Antes y después
@@ -125,6 +126,8 @@ Se abre mientras juegas, con mando, teclado o ratón, en 12 idiomas.
 
 ### Agacharse
 
+<p align="center"><img src="docs/crouch-real-es.gif" alt="De pie y agachado" width="640"></p>
+
 <p align="center"><img src="docs/crouch-es.jpg" alt="Agachado en un tejado y silbando: se ven las ondas del silbido" width="1000"></p>
 
 <p align="center"><img src="docs/crouch-es.svg" alt="Agacharse con un botón, los guardias lo ven de más cerca y correr agachado" width="1000"></p>
@@ -201,6 +204,8 @@ Tu archivo no se toca: se guarda una copia en `Documentos\RogueOverhaul\CustomIm
 <a name="hood"></a>
 
 ## Capucha y pañoleta
+
+<p align="center"><img src="docs/hood-es.gif" alt="La capucha al subir" width="640"></p>
 
 <table><tr><td width="50%" valign="top"><img src="docs/hood.jpg" alt="La capucha al correr, trepar, con la vista de águila y peleando"></td><td width="50%" valign="top"><img src="docs/neckerchief.jpg" alt="La pañoleta"></td></tr></table>
 

@@ -45,6 +45,7 @@ Real captures of the game with the mod, at 2560x1080.
 <tr><td width="50%"><img src="docs/captures/allies-dock.jpg" alt="Your men at the dock"></td><td width="50%"><img src="docs/captures/skeleton.jpg" alt="Play as the skeleton"></td></tr>
 <tr><td width="50%"><img src="docs/captures/crouch-pier.jpg" alt="Crouched on the pier"></td><td width="50%"><img src="docs/captures/whistle-deck.jpg" alt="Whistle on the deck"></td></tr>
 <tr><td width="50%"><img src="docs/captures/menu-gear.jpg" alt="Outfits, blades and characters"></td><td width="50%"><img src="docs/captures/menu-world.jpg" alt="Weather and time of day"></td></tr>
+<tr><td width="50%"><img src="docs/captures/menu-hood.jpg" alt="The hood, your way"></td><td width="50%"><img src="docs/captures/menu-neckerchief.jpg" alt="The neckerchief, your way"></td></tr>
 </table>
 
 ### Before and after
@@ -125,6 +126,8 @@ It opens while you play, with controller, keyboard or mouse, in 12 languages.
 
 ### Crouching
 
+<p align="center"><img src="docs/crouch-real-en.gif" alt="Standing and crouched" width="640"></p>
+
 <p align="center"><img src="docs/crouch-en.jpg" alt="Crouched on a roof, whistling: the waves of the whistle are on the screen" width="1000"></p>
 
 <p align="center"><img src="docs/crouch-en.svg" alt="Crouch with one button, guards see him from nearer, and run crouched" width="1000"></p>
@@ -201,6 +204,8 @@ Your file is never changed: a copy is kept in `Documents\RogueOverhaul\CustomIma
 <a name="hood"></a>
 
 ## Hood & Face Mask System
+
+<p align="center"><img src="docs/hood-en.gif" alt="The hood going up" width="640"></p>
 
 <table><tr><td width="50%" valign="top"><img src="docs/hood.jpg" alt="The hood while running, climbing, with eagle vision and fighting"></td><td width="50%" valign="top"><img src="docs/neckerchief.jpg" alt="The neckerchief"></td></tr></table>
 

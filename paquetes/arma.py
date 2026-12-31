@@ -41,7 +41,7 @@ The game stays at 60 FPS. For more, in plugins/AC.Rogue.PatchFix.ini: FPSUnlock=
 El juego queda a 60 FPS. Para subirlos, en plugins/AC.Rogue.PatchFix.ini: FPSUnlock=true y Target=120, 144... o 0 sin límite.
 
 '''
-    t_ = t.replace('ROGUE OVERHAUL 2.11.8, Revision 35 (pre-release)', 'ROGUE OVERHAUL ' + nom.upper() + '   2.11.8, Revision 35'); assert t_ != t; i = t_.index('=' * 20); x['LEEME - README.txt'] = ('\ufeff' + (t_[:i] + c + t_[i:])).replace('\n', '\r\n').encode('utf-8')
+    t_ = t.replace('ROGUE OVERHAUL 2.11.8, Revision 35', 'ROGUE OVERHAUL ' + nom.upper() + '   2.11.8, Revision 35'); assert t_ != t; i = t_.index('=' * 20); x['LEEME - README.txt'] = ('\ufeff' + (t_[:i] + c + t_[i:])).replace('\n', '\r\n').encode('utf-8')
     assert not any('HDR' in k.upper() for k in x)
     z = sale/f'Rogue-Overhaul-{nom}_{LLEVA[n]}_{V}.zip'
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as q:
