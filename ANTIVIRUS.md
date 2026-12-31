@@ -23,16 +23,16 @@ What the plugins do **not** do: connect to the internet, run commands, start wit
 **2. Build it and compare.** Since 2.11.0 the same source gives the same file, byte by byte. On Ubuntu 24.04:
 
 ```
-sudo apt install gcc-mingw-w64-x86-64 libz-mingw-w64-dev
+sudo apt install gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 libz-mingw-w64-dev
 sh compila.sh /tmp/check
 ```
 
 The debug menu and the map are built with `sh plugins/compila.sh`, and the launcher with `sh launcher/compila.sh`. They have to give these (2.11.8, revision 35):
 
 ```
-4d4821b1a2bf745c01135c33ab1e082c81d6f3c004162d5bc31a52d02057a924  RogueOverhaul-Setup.exe
-629cd171808fec59c88d20dcb7f8ffc93d032706797b7e7c85fd4795062809e0  AC-Rogue-Cheats.asi
-7710dd699c7c3f028caf9fee05ee810e95ad5664ea882de1e3c34a8199c10c3c  AC-Rogue-Menu-Background.asi
+8bdd6ad1fba23737ec14354363f76f7281d30ca53a91fd62df9dc7912bbee69f  RogueOverhaul-Setup.exe
+d3374fef9589559701688dfee1b8a22a46dc6f86fd918687a3d4f0986e9038f5  AC-Rogue-Cheats.asi
+08e7b21666b385b9559e4d386d07a720e289241534afd6af82848e7762cee81d  AC-Rogue-Menu-Background.asi
 4ecd9de7d1098ca99a7fc3ac80597c32bdf0a09660898ce00705a775b746ea8f  AC-Rogue-Menu-Pointer.asi
 b9dd849bd5a1ac01a70f9ab6009c9ae14667101ad462af7b68d45f5ef1c010e2  AC-Rogue-Compatibility.asi
 0091d635d4bdbf60f0cefe92c1615e61e164008fff78a99d1165d179b05c4a60  AC-Rogue-Sharp-Textures.asi

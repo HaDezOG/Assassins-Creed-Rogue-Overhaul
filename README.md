@@ -68,7 +68,9 @@ One file, [`RogueOverhaul-Setup.exe`](https://github.com/HaDezOG/Assassins-Creed
 
 <p align="center"><img src="docs/background-en.png" alt="The Menu background page of the launcher" width="860"></p>
 
-Two new ones come with 2.11.6: a Templar frigate by an iceberg, and an expedition at dawn for the Story tile. In the launcher, **Menu background** lets you choose them, go back to the one of the game, or add your own PNG, JPG or BMP (you can also drop it on the window). See it first, and set the fit, the brightness, the movement and the snow. It is never stretched, and updating or repairing keeps yours. By hand, it is in `plugins/AC-Rogue-Menu-Background.ini`. *Both pictures were made with AI for this mod, under the direction of HaDezOG.*
+Any picture will do. In the launcher, open **Menu pictures** and drop yours on the main menu or on the Story tile: it is fitted to the resolution of your game without stretching it, and what you see is what the game will show. Move it, zoom it, turn it, or let it fill the sides with a blurred copy. It takes PNG, JPG, WEBP, BMP, TIFF, TGA, GIF and DDS.
+
+Your file is never changed: a copy is kept in `Documents\RogueOverhaul\CustomImages`, and if you change the resolution both are made again from it. **Restore original** puts back the one of the mod. Brightness, movement and snow are set apart. *The pictures that come with the mod were made with AI, under the direction of HaDezOG.*
 
 #### Somebody else's clothes, your own Shay
 

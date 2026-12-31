@@ -24,6 +24,8 @@ Build the plugins first: the launcher carries them inside. The SHA-256 of each f
 | `AC-Rogue-Controller.asi` | A controller that reconnects | `mando.c` |
 | `AC.Rogue.PatchFix.asi` | Widescreen and frame rate. [PatchFix](https://github.com/playday3008/PatchFix), by PlayDay | `menus-panoramicos.patch` |
 
-**Tests.** `launcher/prueba.py`, `prueba_partida.py` and `prueba_mando.py` run the launcher on Wine with a stand-in game. The `*_prueba.c` files of `plugins` test the logic without the game. They don't replace playing.
+The launcher carries the part of [libwebp](https://github.com/webmproject/libwebp) that opens pictures, in `launcher/webp`.
+
+**Tests.** `launcher/prueba.py`, `prueba_partida.py`, `prueba_mando.py` and `prueba_imagen.py` run the launcher on Wine with a stand-in game. The `*_prueba.c` files of `plugins` test the logic without the game. They don't replace playing.
 
 **Packages.** `python3 paquetes/oficiales.py out-folder`.

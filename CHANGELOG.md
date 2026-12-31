@@ -10,11 +10,14 @@
 - The launcher could put an older save back by itself after two crashes. It is off now, unless you ask for it.
 
 **Added**
+- Your own keys and buttons for the hood and the neckerchief. In the debug menu, **Buttons**: choose one and press the key, the button of the mouse or up to three buttons of the controller together. If it already had an owner it asks what to do, and one option puts everything back.
+- The two pictures of the menu adapt to your screen by themselves: PNG, JPG, WEBP, BMP, TIFF, TGA, GIF, DDS, and AVIF or HEIC if Windows can open them. Drag, zoom, turn, five ways to fit it, and a full preview with the menu of the game drawn on top. If the resolution of the game changes, they are made again from your original.
 - The launcher works with Xbox, PlayStation and Switch controllers, in a window or full screen.
 - `AC-Rogue-Compatibility.asi`, the protection of the start.
 - Packages: Universal Complete, Manual and Update, with a manifest.
 
 **Improved**
+- The launcher uses its space better, and in a narrow window it leaves out the captures instead of making the text smaller. The animations can be turned off.
 - The debug menu is ready sooner: 5.2 to 5.7 s at 4K, against about 6.5 s, on one PC.
 - The log no longer lists the icons near you.
 

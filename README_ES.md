@@ -62,7 +62,9 @@ Un solo archivo, [`RogueOverhaul-Setup.exe`](https://github.com/HaDezOG/Assassin
 
 <p align="center"><img src="docs/background-es.png" alt="La página Fondo del menú del launcher" width="860"></p>
 
-La 2.11.6 trae dos nuevos: una fragata templaria junto a un iceberg, y una expedición al amanecer para la tarjeta de Historia. En el launcher, **Fondo del menú** te deja elegirlos, volver al del juego o añadir tu PNG, JPG o BMP (también puedes soltarlo en la ventana). Míralo antes y ajusta el encaje, el brillo, el movimiento y la nieve. Nunca se deforma, y actualizar o reparar conserva el tuyo. A mano, está en `plugins/AC-Rogue-Menu-Background.ini`. *Las dos imágenes se hicieron con IA para este mod, bajo la dirección de HaDezOG.*
+Sirve cualquier imagen. En el launcher, abre **Imágenes del menú** y suelta la tuya sobre el menú principal o sobre la tarjeta de Historia: se ajusta a la resolución de tu juego sin estirarla, y lo que ves es lo que saldrá. Puedes moverla, acercarla, girarla o dejar que rellene los lados con una copia difuminada. Admite PNG, JPG, WEBP, BMP, TIFF, TGA, GIF y DDS.
+
+Tu archivo no se toca: se guarda una copia en `Documentos\RogueOverhaul\CustomImages`, y si cambias de resolución las dos se rehacen desde ella. **Restaurar original** vuelve a la del mod. El brillo, el movimiento y la nieve van aparte. *Las imágenes que trae el mod se hicieron con IA, bajo la dirección de HaDezOG.*
 
 #### La ropa de otros, tu mismo Shay
 

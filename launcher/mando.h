@@ -24,7 +24,7 @@ static void padMove(int d) { // el boton que queda mas cerca hacia ese lado: lo 
   if (g) padFocus(g); }
 static void padKey(HWND h, WPARAM k) { PostMessageW(h, WM_KEYDOWN, k, 1); PostMessageW(h, WM_KEYUP, k, 0xc0000001); }
 static int padView() { return viewM ? 1 : viewB ? 2 : viewO ? 3 : viewD ? 4 : 0; }
-static void padTurn(int d) { static const int ID[] = { 0, B_MODS, B_BGV, B_OPTS, B_DIAG }; int v = padView(); if (game.empty()) return; int n = (v + d + 5) % 5; command(n ? ID[n] : ID[v]); padFocus(0); HWND b = GetDlgItem(W, n == 1 ? B_MOD : n == 2 ? B_BG : n == 3 ? B_OPT : n == 4 ? B_DIAG : B_PLAY); if (b && IsWindowVisible(b) && IsWindowEnabled(b)) padFocus(b); else padFocus(padHome()); }
+static void padTurn(int d) { static const int ID[] = { 0, B_MODS, B_BGV, B_OPTS, B_DIAG }; int v = padView(); if (game.empty()) return; int n = (v + d + 5) % 5; command(n ? ID[n] : ID[v]); padFocus(0); HWND b = GetDlgItem(W, n == 1 ? B_MOD : n == 2 ? (int)B_IM : n == 3 ? B_OPT : n == 4 ? B_DIAG : B_PLAY); if (b && IsWindowVisible(b) && IsWindowEnabled(b)) padFocus(b); else padFocus(padHome()); }
 static void padShow(bool on) { if (padOn == on) return; padOn = on; GetCursorPos(&padMouse); if (on) { HWND f = GetFocus(); if (!f || GetParent(f) != W) padFocus(padHome()); } layout(); POINT p = padMouse; SetCursorPos(p.x, p.y); }
 static void padPress(int b) { // b: lo recien pulsado
   if (padInverted()) b = (b & ~(P_A | P_B)) | (b & P_A ? P_B : 0) | (b & P_B ? P_A : 0);
