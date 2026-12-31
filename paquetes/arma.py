@@ -2,13 +2,13 @@
 """The three packages to copy and replace: Light, Standard and Experimental.
 python3 paquetes/arma.py folder-with-AC-Rogue-Templar-Outfit out-folder"""
 import sys, zipfile, hashlib, pathlib
-R = pathlib.Path(__file__).resolve().parent.parent; P = R/'payload'; leeme = R/'paquetes/LEEME.txt'; traje, sale = map(pathlib.Path, sys.argv[1:3]); NEXUS = 'nexus' in sys.argv[3:]; V = '2.11.8-r35' # Nexus: the sharp textures are a file of their own there
+R = pathlib.Path(__file__).resolve().parent.parent; P = R/'payload'; leeme = R/'paquetes/LEEME.txt'; traje, sale = map(pathlib.Path, sys.argv[1:3]); V = '2.11.8-r35'
 BASE = ['AC-Rogue-Compatibility.asi', 'AC-Rogue-Cheats.asi', 'AC-Rogue-Menu-Background.asi', 'AC-Rogue-Menu-Background.ini', 'AC-Rogue-Menu-Background-Story.jpg', 'AC.Rogue.PatchFix.asi', 'AC.Rogue.PatchFix.ini']
-MAS = ['AC-Rogue-Controller.asi', 'AC-Rogue-Menu-Pointer.asi', 'AC-Rogue-Menu-Pointer.ini', 'AC-Rogue-Sharp-Textures.asi', 'AC-Rogue-Sharp-Textures.ini']
-LLEVA = {1: 'FPS-Ultrawide-HUD-Maps-DebugMenu', 2: 'Light-Controller-Textures-RedBlades-Characters-Crouch-Whistle', 3: 'Standard-ClimbAnything-TemplarOutfit'}
+MAS = ['AC-Rogue-Controller.asi', 'AC-Rogue-Menu-Pointer.asi', 'AC-Rogue-Menu-Pointer.ini']
+LLEVA = {1: 'FPS-Ultrawide-HUD-Maps-DebugMenu', 2: 'Light-Controller-RedBlades-Characters-Crouch-Whistle', 3: 'Standard-ClimbAnything-TemplarOutfit'}
 ED = {
  1: ('Light', BASE, dict(Enabled=0, Whistle=0, Label=0, RedBlades=0, HoodCrouch=0), 0, 'LIGHT: frame rate, widescreen and ultrawide, map, HUD, menus and the debug menu. No crouching, no whistle, no characters.', 'LIGHT: FPS, pantalla ancha y ultrawide, mapa, HUD, menús y el menú debug. Sin agacharse, sin silbido y sin personajes.'),
- 2: ('Standard', BASE + MAS, {}, 0, 'STANDARD: everything in Light, plus controller buttons, Templar pointer, sharper textures, red blades, characters, crouching and the whistle.', 'STANDARD: todo lo de Light, más botones del mando, puntero templario, texturas más nítidas, espadas rojas, personajes, agacharse y silbar.'),
+ 2: ('Standard', BASE + MAS, {}, 0, 'STANDARD: everything in Light, plus controller buttons, Templar pointer, red blades, characters, crouching and the whistle.', 'STANDARD: todo lo de Light, más botones del mando, puntero templario, espadas rojas, personajes, agacharse y silbar.'),
  3: ('Experimental', BASE + MAS, {}, 1, 'EXPERIMENTAL: everything in Standard, plus climbing anything and the Templar outfit (off until you turn it on). It is still being tested: use it if you want the newest things and can put up with a fault.', 'EXPERIMENTAL: todo lo de Standard, más escalar cualquier cosa y el traje templario (apagado hasta que lo enciendas). Sigue en pruebas: úsala si quieres lo más nuevo y no te importa encontrar algún fallo.')}
 def ini(n, cambia, trepa):
     out = []
@@ -16,9 +16,6 @@ def ini(n, cambia, trepa):
         k = l.split('=')[0].strip(); out.append(f'{k}={cambia[k]}' if '=' in l and k in cambia else l)
         if k == 'Edition': out[-1] = f'Edition={n}'; out += ['ClimbAnything=1'] if trepa else []
     assert f'Edition={n}' in out; return '\r\n'.join(x.rstrip('\r') for x in out).encode()
-if NEXUS:
-    LLEVA[2] = LLEVA[2].replace('-Textures', '')
-    ED = {n: (nom, [f for f in fs if 'Sharp' not in f], c, tr, en.replace('sharper textures, ', ''), es.replace('texturas más nítidas, ', '')) for n, (nom, fs, c, tr, en, es) in ED.items()}
 t = leeme.read_text(encoding='utf-8-sig').replace('\r\n', '\n'); sale.mkdir(parents=True, exist_ok=True); sumas = []
 for n, (nom, fs, cambia, trepa, en, es) in ED.items():
     x = {'dinput8.dll': (P/'dinput8.dll').read_bytes(), 'plugins/RogueOverhaul-LICENSES.txt': (P/'LICENSES.txt').read_bytes(), 'plugins/AC-Rogue-Menu-Background.jpg': (P/'fondo-16x9.jpg').read_bytes()}

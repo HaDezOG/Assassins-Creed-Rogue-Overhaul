@@ -67,6 +67,11 @@ Left, the game with only the ultrawide part, so that both fill the same screen. 
 
 ## What's New
 
+**2.11.9, Revision 36**
+
+- **Sharp Textures, temporarily withdrawn** while it goes through an additional security review. No package carries it, and the launcher no longer puts it back when you update or repair. If you had it, it is moved to the backup and the launcher tells you. [Details](ANTIVIRUS.md)
+- The other plugins are the same files as in R35.
+
 **2.11.8, Revision 35**
 
 - **Your own keys and buttons for the hood and the neckerchief.** Any key, any button of the mouse, or up to three of the controller together. If it already had an owner, it asks what to do.
@@ -76,7 +81,7 @@ Left, the game with only the ultrawide part, so that both fill the same screen. 
 - **The debug menu is ready sooner:** 5.2 to 5.7 s at 4K on the PC it is made on, against about 6.5 s.
 - **Your saves are yours.** The launcher copies them before you play and never puts an old one back by itself.
 
-[Everything in R35](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.8-r35) &nbsp;·&nbsp; [What is still open](docs/problems.md)
+[R36](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.9-r36) &nbsp;·&nbsp; [Everything in R35](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.8-r35) &nbsp;·&nbsp; [What is still open](docs/problems.md)
 
 <p align="center"><img src="docs/separator.svg" alt="" width="100%"></p>
 
@@ -296,11 +301,11 @@ For Windows 10 (64-bit) and 11. For Linux and Steam Deck, see [docs/linux.md](do
 | File | For whom |
 | --- | --- |
 | **RogueOverhaul-Setup.exe** | The launcher on its own. It installs, updates, repairs and removes |
-| **Rogue-Overhaul-R35-Universal.zip** | The launcher, the files to copy by hand and the guides, all in one |
-| **Rogue-Overhaul-R35-Manual.zip** | No installer: extract it and copy what is inside next to `ACC.exe` |
-| **Rogue-Overhaul-R35-Update.zip** | You already have R30 or later installed by hand. It has no settings files, so yours stay |
+| **Rogue-Overhaul-R36-Universal.zip** | The launcher, the files to copy by hand and the guides, all in one |
+| **Rogue-Overhaul-R36-Manual.zip** | No installer: extract it and copy what is inside next to `ACC.exe` |
+| **Rogue-Overhaul-R36-Update.zip** | You already have R30 or later installed by hand. It has no settings files, so yours stay |
 
-Climbing anything and the Templar outfit are still being tested. They stay in the [experimental package of R34](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.7-r34) and are not part of R35.
+Climbing anything and the Templar outfit are still being tested. They stay in the [experimental package of R34](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.7-r34) and are not part of R36.
 
 **You already have the mod?** The same button updates it, whatever your version. Your settings, your picture and the parts you had switched off stay as they were, and the old files are kept in `_RogueOverhaul_backup`.
 
@@ -396,7 +401,7 @@ After verifying the files, open the launcher again: it shows whether anything ha
 
 ### If something fails
 
-- **Your antivirus takes a file away:** [what the engines say about each file, and how to check it](ANTIVIRUS.md). `AC-Rogue-Sharp-Textures.asi` is being reviewed: play without it for now.
+- **Your antivirus takes a file away:** [what the engines say about each file, and how to check it](ANTIVIRUS.md). `AC-Rogue-Sharp-Textures.asi` is withdrawn for now.
 - **Other mods with `.asi` files:** one `dinput8.dll` is enough for all. Use the one of this download.
 - **A menu looks wrong in ultrawide:** `WidescreenMenus=false` in `plugins\AC.Rogue.PatchFix.ini`.
 - **Anything else:** [open an issue](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues) with the `.log` files of `plugins`.

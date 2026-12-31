@@ -2,6 +2,17 @@
 
 # Changelog
 
+## 2.11.9 R36 (31 December 2026)
+
+Only the launcher and the packages change. The plugins are the same files as in R35.
+
+**Withdrawn for now**
+- Sharp Textures (`AC-Rogue-Sharp-Textures.asi`), while it goes through an additional security review. No package carries it, and its source stays in [`nitidez.c`](nitidez.c). [Why, and what each download carries](ANTIVIRUS.md)
+
+**Fixed**
+- **Update**, **Repair** and the check before you play no longer put Sharp Textures back.
+- If you have it installed, the launcher moves it to `_RogueOverhaul_backup`, tells you so, and **Undo last change** brings it back.
+
 ## 2.11.8 R35 (31 December 2026)
 
 **Fixed**

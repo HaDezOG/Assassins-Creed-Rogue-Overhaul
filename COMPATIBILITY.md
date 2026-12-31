@@ -4,7 +4,7 @@
 
 What has been seen working, and what hasn't been tried. "In the game" means played; "simulated" means tested on Wine with a stand-in game.
 
-| | R35 |
+| | R35 and R36 |
 | --- | --- |
 | Windows 11, Ubisoft Connect | In the game |
 | Windows 10 | Not tried by us |
@@ -30,7 +30,7 @@ What has been seen working, and what hasn't been tried. "In the game" means play
 
 ## Español
 
-| | R35 |
+| | R35 y R36 |
 | --- | --- |
 | Windows 11, Ubisoft Connect | En el juego |
 | Windows 10 | No lo hemos probado |

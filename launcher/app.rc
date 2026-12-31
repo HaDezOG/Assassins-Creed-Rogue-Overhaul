@@ -11,8 +11,6 @@
 107 RCDATA "../payload/plugins/AC-Rogue-Menu-Background-Story.jpg"
 108 RCDATA "../payload/plugins/AC-Rogue-Menu-Pointer.asi"
 109 RCDATA "../payload/plugins/AC-Rogue-Menu-Pointer.ini"
-110 RCDATA "../payload/plugins/AC-Rogue-Sharp-Textures.asi"
-111 RCDATA "../payload/plugins/AC-Rogue-Sharp-Textures.ini"
 112 RCDATA "../payload/plugins/AC-Rogue-Controller.asi"
 113 RCDATA "../payload/plugins/AC.Rogue.PatchFix.asi"
 114 RCDATA "../payload/plugins/AC.Rogue.PatchFix.ini"

@@ -107,7 +107,7 @@ The animation of the game goes at 1.4 m/s whatever speed it is told. So he is mo
 | Map, HUD and menus | `AC-Rogue-Menu-Background.asi`<br>`AC-Rogue-Menu-Pointer.asi` | [`plugins/fondo/`](../plugins/fondo), [`puntero.c`](../puntero.c) |
 | Templar outfits | `AC-Rogue-Templar-Outfit.asi` | [`traje/`](../traje) |
 | Ultrawide and FPS | `AC.Rogue.PatchFix.asi` | [PatchFix](https://github.com/playday3008/PatchFix) + [our change](../menus-panoramicos.patch) |
-| Sharp textures | `AC-Rogue-Sharp-Textures.asi` | [`nitidez.c`](../nitidez.c) |
+| Sharp textures, withdrawn for now | `AC-Rogue-Sharp-Textures.asi` | [`nitidez.c`](../nitidez.c) |
 | Controller that reconnects | `AC-Rogue-Controller.asi` | [`mando.c`](../mando.c) |
 | Protection of the start (HDR) | `AC-Rogue-Compatibility.asi` | [`compat.c`](../compat.c) |
 
@@ -128,5 +128,5 @@ All the settings: [docs/settings.md](settings.md).
 
 - **The map, the HUD and the menus did not change.** The mod was made on a PC with ReShade installed, and there everything worked. Without ReShade or a similar overlay, Windows undid those changes while the game was drawing. The debug menu and the outfits did work, so it looked like a bad install. 2.11.2 was tested on a clean game, with nothing else installed.
 - **The game closed when a game loaded.** There is more than one version of `ACC.exe`. The debug menu looks for each thing inside yours, but the weather, the weapons, the characters and the red blades of the menu were left out of that search and used the places of a single version. The weather starts on, so in the other versions it could close the game by itself. Fixed in 2.11.3. If yours still closes, [open an issue](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues) with `AC-Rogue-Cheats.log` and `AC.Rogue.PatchFix.log`.
-- **The antivirus warns, or Nexus doesn't let you download a file.** Some antivirus flag small unsigned plugins with generic names. The Sharp textures of R35 are in quarantine on Nexus, waiting for a manual review. [What each file does and how to check it](../ANTIVIRUS.md).
+- **The antivirus warns, or Nexus doesn't let you download a file.** Some antivirus flag small unsigned plugins with generic names. Sharp Textures is withdrawn since R36, waiting for a manual review of Nexus. [What each file does and how to check it](../ANTIVIRUS.md).
 - **Your saves:** the mod does not delete them, and removing it leaves them where they are. The launcher copies them before each game.
