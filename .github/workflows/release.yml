@@ -2,7 +2,7 @@
 name: Release
 on:
   workflow_dispatch:
-    inputs: { tag: { description: 'v2.11.8-r35', required: true } }
+    inputs: { tag: { description: 'v2.11.8-r35', required: true }, title: { description: 'Title of the release', required: false } }
 permissions: { contents: write }
 jobs:
   release:
@@ -25,5 +25,5 @@ jobs:
           else
             cat .github/sponsors.md "$source" > "$notes"
           fi
-          gh release create "$TAG" out/* --draft --target "$GITHUB_SHA" --title "Rogue Overhaul ${TAG#v} - HaDezOG" --notes-file "$notes"
-        env: { GH_TOKEN: "${{ github.token }}", TAG: "${{ inputs.tag }}" }
+          gh release create "$TAG" out/* --draft --target "$GITHUB_SHA" --title "${TITLE:-Rogue Overhaul ${TAG#v} - HaDezOG}" --notes-file "$notes"
+        env: { GH_TOKEN: "${{ github.token }}", TAG: "${{ inputs.tag }}", TITLE: "${{ inputs.title }}" }
