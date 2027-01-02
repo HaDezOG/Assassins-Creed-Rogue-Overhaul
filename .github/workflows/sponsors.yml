@@ -39,7 +39,8 @@ jobs:
               path = '/releases/' + str(int(rid))
               release = api(path)
               body = release['body'] or ''
-              if release['draft'] or body.startswith(header.rstrip()):
+              # A release published from the web page has Windows line ends
+              if release['draft'] or body.replace('\r\n', '\n').startswith(header.rstrip()):
                   continue
               updated = header + body
               if release['tag_name'] == 'v2.11.9-r36':
