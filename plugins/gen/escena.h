@@ -2,12 +2,12 @@
    While one plays, how Shay looks is the game's business: what the mod had put on him is taken away for as long as it lasts, and comes back when he can be played again. What the player chose is never touched: only what is seen.
    Seen on 29 December 2026: the neckerchief stayed over his face for a whole scene, because the order to take it off waits until he moves by himself again. */
 enum { ES_JUEGO, ES_ENTRA, ES_ACTIVA, ES_SALE };
-static struct { int fase, larga, n, vel; Q c; ULONGLONG t0, t1, tl; int masc, dicho, mira; } esc_;
+static struct { int fase, larga, n, vel; Q c; ULONGLONG t0, t1, tl, tr; /* when this one began, or began again */ int masc, dicho, mira; } esc_;
 static volatile LONG escOrig = 1, escPelo = 1; /* [Cinematics] PreserveOriginalCutscenes, PreserveOriginalHair */
 static float cineDura; /* how long the longest scene playing lasts: a gesture is not a scene */
 #define ESC_LARGA 5.f
 static int enCine(void) { return escOrig && esc_.fase != ES_JUEGO; } static int enCineLargo(void) { return enCine() && esc_.larga; }
-static int escTarda(void) { return enCine() && GetTickCount64() - esc_.t0 > 1500; }
+static int escTarda(void) { return enCine() && GetTickCount64() - esc_.tr > 1500; }
 /* what goes with the hood and the hair, and how the game itself had it the last time he went bareheaded without anything of the mod's */
 static const Q CABEZA[] = { PELO_BAJO, PELO_ALTO, PELO_CORTO, PELO, CAP_SI, CAP_NO, PAN_NO, PAN_SI };
 #define NCAB ((int)(sizeof CABEZA / sizeof *CABEZA))
@@ -33,10 +33,10 @@ static void escSigue(Q c, ULONGLONG t, int n) { Q v[MAXV], h; int np, k; if (!es
   case ES_JUEGO: if (n <= 0) { static ULONGLONG ta; if (t - ta > 700) { ta = t; np = piezas(c, v, MAXV); if (np > 4 && !lookId) { escAprende(c, h, v, np);
       /* His ponytail is a piece of its own. With the hood up when he was dressed as somebody else, it was not among what he had on, and he came back without it (seen on 29 December 2026) */
       if (nAje && ajeC == c && !otroAspecto()) { esc_.n = 0; esc_.masc = 0; if ((k = escCabeza(c, h, v, np)) && esc_.dicho < 40) { esc_.dicho++; nota("Hair: %d pieces of his own put back", k); } } } } return; }
-    esc_.fase = ES_ENTRA; esc_.t0 = t; esc_.larga = esc_.n = esc_.mira = 0; esc_.masc = panPuse && conMasc(h); nota("Scene: it begins, the mod steps back%s", esc_.masc ? " (neckerchief off his face)" : ""); /* fall through */
+    esc_.fase = ES_ENTRA; esc_.t0 = esc_.tr = t; esc_.larga = esc_.n = esc_.mira = 0; esc_.masc = panPuse && conMasc(h); nota("Scene: it begins, the mod steps back%s", esc_.masc ? " (neckerchief off his face)" : ""); /* fall through */
   case ES_ENTRA: case ES_ACTIVA: if (n > 0) { esc_.t1 = t; if (cineDura >= ESC_LARGA && !esc_.larga) { esc_.larga = 1; if (!tRapido && velMenu() != 1) { esc_.vel = 1; velocidad(1); } } }
     if (n <= 0 && t - esc_.t1 > 250) { esc_.fase = ES_SALE; break; } if (t - esc_.t0 > 120) esc_.fase = ES_ACTIVA; break;
-  case ES_SALE: if (n > 0) { esc_.fase = ES_ACTIVA; esc_.t1 = t; break; } if (t - esc_.t1 < 600 || (np = piezas(c, v, MAXV)) < 5) break;
+  case ES_SALE: if (n > 0) { esc_.fase = ES_ACTIVA; esc_.t1 = esc_.tr = t; /* another one right behind: what came back in between goes away again (1 January 2027, 15:15: the hood stayed up for a whole scene) */ break; } if (t - esc_.t1 < 1000 || (proF.hay & NU_QUIETO) /* the game still has his hands */ || (np = piezas(c, v, MAXV)) < 5) break;
     if (esc_.masc) { int m = conMasc(h); for (k = 0; k < np; k++) { Q id = idPieza(v[k]); if ((id == PAN_SI && SEVE(v[k]) != m) || (id == PAN_NO && SEVE(v[k]) == m)) veVer(v[k], id == PAN_SI ? m : !m); } esc_.masc = 0; }
     if (esc_.vel) { esc_.vel = 0; esc_.fase = ES_JUEGO; if (!tRapido) velocidad(velMenu()); } esc_.fase = ES_JUEGO; nota("Scene: over after %.1f s, what was chosen comes back", (esc_.t1 - esc_.t0) / 1000.); return; }
   if (esc_.masc && !conMasc(h) && esc_.n > 5) esc_.masc = 0; /* the game got to it by itself */

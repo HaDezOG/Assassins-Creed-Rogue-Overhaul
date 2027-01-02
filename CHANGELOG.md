@@ -2,6 +2,32 @@
 
 # Changelog
 
+## 2.12.0 R37 (2 January 2027)
+
+**Added**
+- Allies and enemies with the class, weapons and way of fighting the game gives them: 40 characters, on either side. Until R36 everybody was a line soldier inside, whoever he looked like. Asked for by ZackZen
+- Another class or another weapon for them, one to five at a time, and how far they appear
+- Groups: eight squads, and orders for allies: follow and fight, stay, or follow without fighting. Allies can be told to fall like anybody else
+- The look of the Morrigan: 17 sails, 16 figureheads and 16 wheels, with pictures. From land she changes at once. Asked for by BigJubs
+- Eagle Vision your way: natural, no filter, more contrast or your own, and other colours for enemies, allies and targets. Asked for by BigJubs
+- DualSense and DualShock 4 read directly, by cable or Bluetooth, with no other program, and their icons on their own
+- A Controller page in the launcher and in the debug menu: what it presses, buttons, dead zones, sensitivity, triggers, vibration and the centre of the sticks, for each controller
+- Experimental: fighting with the sword alone, and a crew of Templars, Assassins or both. Asked for by BigJubs
+- The switch of the Templar outfit, in the debug menu, when its plugin is installed
+- Up to five throwing knives instead of one. Asked for by BigJubs
+- Mission zones on the Templar map, in four ways or your own
+- Protection: the mod asks the game what Shay may do in each mission, and in fights, scenes and lessons the buttons, the hood and the weapons are the game's
+- Adaptive triggers on the DualSense, by cable: pistols, rifle, knives and the ship's guns. Off as it comes
+- A Debug Menu page: its key, its buttons, how long it waits and how it moves
+
+**Fixed**
+- Debug menu: the names of the categories were squeezed until they couldn't be read
+- The debug menu and the game's pause could open together, and a button of one reached the other
+- A DualSense that was connected by Bluetooth and then by cable wasn't noticed
+- Outfits didn't show with a Character or Clothes of on. Choosing an outfit now goes back to Shay, and says so if it can't be put on
+- Long explanations use several lines
+- Fast start is no longer ticked as it comes: the opening videos of the game stay. Uninstalling always gives them back
+
 ## 2.11.9 R36 (31 December 2026)
 
 Only the launcher and the packages change. The plugins are the same files as in R35.

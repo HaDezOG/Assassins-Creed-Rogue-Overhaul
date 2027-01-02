@@ -23,7 +23,7 @@ En `plugins\AC-Rogue-Menu-Background.ini`; los cambios entran con el juego abier
 
 En `plugins\AC-Rogue-Cheats.ini`, sección `[Stance]`, o en el menú, en Ajustes y Capucha.
 
-- Un toque del botón (Círculo o B de serie) agacha. Agachado y quieto, un toque silba y mantener levanta; andando, un toque levanta. En combate hay que mantenerlo medio segundo. [Cómo funciona](agacharse.md).
+- Un toque del botón (Círculo o B de serie) agacha. Agachado y quieto, un toque silba y mantener levanta; andando, un toque levanta. En combate el botón es del juego: defiende. [Cómo funciona](agacharse.md).
 - `Hold = 1` vuelve a lo de antes, mantener para agacharse. `Whistle = 0` quita el silbido.
 - `Crouch`: 0 Círculo/B, 1 Cruz/A, 2 Cuadrado/X, 3 toque de L2/LT, 4 R2+R3, 5 ninguno. `ScanCode` es la tecla, 29 es Ctrl izquierda.
 - `Sight`: cuánto les cuesta verte agachado. 0 como el juego, 1 un 35 % menos, 2 un 60 % menos.

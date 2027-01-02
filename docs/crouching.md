@@ -36,7 +36,7 @@ Circle (or B) also loots bodies and opens chests. So the button is shared by tim
 | Tap, crouched and still | He whistles |
 | Hold, crouched and still | He stands up |
 | On a wall or in the water | Everything is for the game |
-| In a fight | The game gets it with no delay; holding it for half a second crouches |
+| In a fight | The game gets it with no delay: it defends. He doesn't crouch |
 
 Some controllers reach the game two ways at once. One press counts as one change: in the test, 200 taps of 40 to 270 ms crouched him 200 times.
 

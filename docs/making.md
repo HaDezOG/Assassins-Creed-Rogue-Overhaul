@@ -108,7 +108,7 @@ The animation of the game goes at 1.4 m/s whatever speed it is told. So he is mo
 | Templar outfits | `AC-Rogue-Templar-Outfit.asi` | [`traje/`](../traje) |
 | Ultrawide and FPS | `AC.Rogue.PatchFix.asi` | [PatchFix](https://github.com/playday3008/PatchFix) + [our change](../menus-panoramicos.patch) |
 | Sharp textures, withdrawn for now | `AC-Rogue-Sharp-Textures.asi` | [`nitidez.c`](../nitidez.c) |
-| Controller that reconnects | `AC-Rogue-Controller.asi` | [`mando.c`](../mando.c) |
+| Controllers: DualSense and DualShock 4 read directly, and reconnecting | `AC-Rogue-Controller.asi` | [`mando.cpp`](../mando.cpp), [`mando/`](../mando) |
 | Protection of the start (HDR) | `AC-Rogue-Compatibility.asi` | [`compat.c`](../compat.c) |
 
 To build everything and compare it:

@@ -1,0 +1,11 @@
+/* ---- What he has in his hands, for who makes the controller feel it ---- MIT License.
+   The triggers of a DualSense can hold and give way. What moves them is AC-Rogue-Controller.asi (mando/hacs.h); here it is told what the game says: which weapon is in his hands, how many shots are in it, and when one has really gone out.
+   Never the button: a pistol that the game doesn't fire gives no kick. If this stops telling (a pause, a loading, a scene, the debug menu, a game that is stuck), in little more than half a second the triggers are free */
+static int taCual(int a, int b) { int i; for (i = 0; i < 2; i++) { int k = i ? b : a; if (k == 0x1a || k == 0xe) return 1; if (k == 0x21) return 2; if (k == 0x10) return 3; } return 0; }
+static void taSigue(Q c, Q e, ULONGLONG t) { static void (*di_)(int, int, int); static ULONGLONG tb, tl, tk; static Bala b0[8]; static int nb0 = -1, kn = -1, an = -2, bn = -2, van, uq = -1; Bala b[8]; int a = -1, z = -1, que = 0, carga = -1, golpe = 0, i, j, nb; Q h; if (t - tl < 40) return; tl = t;
+  if (!di_) { HMODULE m; if (t - tb < 3000) return; tb = t; if (!(m = GetModuleHandleW(L"AC-Rogue-Controller.asi")) || !(di_ = (void *)GetProcAddress(m, "RO_Hacs"))) return; }
+  if (abierto || !(h = cap(c))) { nb0 = -1; kn = -1; if (uq) { uq = 0; di_(0, -1, 0); } return; }
+  if (((Q (*)(Q))D(92))(objeto)) que = 4; else { unaArma(h, 1, &a); unaArma(h, 2, &z); que = taCual(a, z); if ((a != an || z != bn) && van++ < 80) nota("Touch: in his hands %d %d", a, z); an = a; bn = z; }
+  if (que < 3 || nb0 < 0) { nb = balasLee(h, b); for (i = 0; i < nb; i++) { int k = b[i].t == 0x21 ? 2 : b[i].t == 0x1a || b[i].t == 0xe ? 1 : 0; if (k && k == que) carga = (carga < 0 ? 0 : carga) + b[i].n; for (j = 0; j < nb0; j++) if (b0[j].d == b[i].d && k) { if (b[i].n < b0[j].n) golpe = k; else if (b[i].n > b0[j].n && !golpe) golpe = 5; } } if (nb > 0) { memcpy(b0, b, sizeof b); nb0 = nb; } }
+  if (que == 3 || t - tk > 250) { Q x = e; int n = 0; tk = t; if (F_CUENTA(&x, CU_ID, &n) != 3) { if (kn >= 0 && n == kn - 1) golpe = 3; kn = n; if (que == 3) carga = n; } }
+  if (que || golpe || uq) di_(que, carga, golpe); uq = que; if (golpe && van++ < 80) nota("Touch: %s, %d left", golpe == 1 ? "a pistol fired" : golpe == 2 ? "the rifle fired" : golpe == 3 ? "a knife thrown" : "a barrel loaded", carga); }

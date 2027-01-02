@@ -36,7 +36,7 @@ Círculo (o B) también registra cadáveres y abre cofres. Por eso el botón se 
 | Toque, agachado y quieto | Silba |
 | Mantener, agachado y quieto | Se levanta |
 | En una pared o en el agua | Todo es del juego |
-| En combate | El juego lo recibe sin retraso; mantenerlo medio segundo agacha |
+| En combate | El juego lo recibe sin retraso: defiende. No se agacha |
 
 Algunos mandos llegan al juego por dos caminos a la vez. Una pulsación cuenta como un solo cambio: en la prueba, 200 toques de 40 a 270 ms agacharon 200 veces.
 

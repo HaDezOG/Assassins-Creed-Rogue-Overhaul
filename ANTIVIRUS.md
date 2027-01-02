@@ -2,7 +2,7 @@
 
 # Security
 
-What each download carries, what the antivirus engines say about it today, and how to check it yourself. Read on **31 December 2026**, for **2.11.9 R36**.
+What each download carries, what the antivirus engines say about it today, and how to check it yourself. For **2.12.0 R37**. The engines were read on 31 December 2026.
 
 **In short**
 - Nexus Mods is for copying by hand: no installer, no program to run. The launcher is only here, on GitHub.
@@ -14,9 +14,9 @@ What each download carries, what the antivirus engines say about it today, and h
 | Download | Launcher | Sharp textures | Where |
 | --- | --- | --- | --- |
 | Standard, Light, Update, Debug menu, Visual only, Ultrawide and FPS, Red swords, Custom backgrounds | No | No | Nexus Mods |
-| `Rogue-Overhaul-R36-Manual.zip`, `Rogue-Overhaul-R36-Update.zip` | No | No | GitHub |
-| `Rogue-Overhaul-R36-Universal.zip`, `RogueOverhaul-Setup.exe` | Yes | No | GitHub |
-| R35 and earlier releases | | **Yes** | GitHub, kept as history. Use R36 |
+| `Rogue-Overhaul-R37-Manual.zip`, `Rogue-Overhaul-R37-Update.zip` | No | No | GitHub |
+| `Rogue-Overhaul-R37-Universal.zip`, `RogueOverhaul-Setup.exe` | Yes | No | GitHub |
+| R35 and earlier releases | | **Yes** | GitHub, kept as history. Use R37 |
 
 **Do you already have it?** With the launcher of R36, press **Update**: your copy moves to `_RogueOverhaul_backup`, the launcher tells you, and **Undo last change** brings it back. By hand, delete `AC-Rogue-Sharp-Textures.asi` and its `.ini` from `plugins`. Don't open the launcher of R35 afterwards: that one still installs it.
 
@@ -26,15 +26,15 @@ What each download carries, what the antivirus engines say about it today, and h
 | --- | --- | --- |
 | `dinput8.dll` | [0 of 68](https://www.virustotal.com/gui/file/c4248c3cf49f2647d15a32d546cd30bfb5f572e5c95c80e62b0389baf8920d68) | |
 | `AC-Rogue-Compatibility.asi` | [0 of 70](https://www.virustotal.com/gui/file/b9dd849bd5a1ac01a70f9ab6009c9ae14667101ad462af7b68d45f5ef1c010e2) | |
-| `AC-Rogue-Controller.asi` | [0 of 70](https://www.virustotal.com/gui/file/dcf4b91d2d53ddc9e21ffb6eb854966c5e36dc4a99b367c9d211d990e2362463) | |
+| `AC-Rogue-Controller.asi`, new in R37 | Not analysed there yet | The one of R36 had [0 of 70](https://www.virustotal.com/gui/file/dcf4b91d2d53ddc9e21ffb6eb854966c5e36dc4a99b367c9d211d990e2362463) |
 | `AC.Rogue.PatchFix.asi` | [0 of 69](https://www.virustotal.com/gui/file/805b30615d38486461cc2f7ecee873df91bafa099d2e1b6da4dcb200b226d87f) | |
 | `AC-Rogue-Red-Blades.asi` | [0 of 57](https://www.virustotal.com/gui/file/47917279dba28d30edbcd062538c66fb5616e6e216ce77f4bee2c4fabb4a9826) | |
 | `AC-Rogue-Templar-Outfit.asi` | [0 of 69](https://www.virustotal.com/gui/file/acfba77b43b5f366f67aa8d8d775a8e7d0a971602d47590dbfd24c7937dcbd9f) | |
-| `AC-Rogue-Cheats.asi` | [1 of 70](https://www.virustotal.com/gui/file/d3374fef9589559701688dfee1b8a22a46dc6f86fd918687a3d4f0986e9038f5) | DeepInstinct |
-| `AC-Rogue-Menu-Background.asi` | [1 of 69](https://www.virustotal.com/gui/file/08e7b21666b385b9559e4d386d07a720e289241534afd6af82848e7762cee81d) | Microsoft, `Wacatac.C!ml` |
+| `AC-Rogue-Cheats.asi`, new in R37 | Not analysed there yet | The one of R36 had [1 of 70](https://www.virustotal.com/gui/file/d3374fef9589559701688dfee1b8a22a46dc6f86fd918687a3d4f0986e9038f5), DeepInstinct |
+| `AC-Rogue-Menu-Background.asi`, new in R37 | Not analysed there yet | The one of R36 had [1 of 69](https://www.virustotal.com/gui/file/08e7b21666b385b9559e4d386d07a720e289241534afd6af82848e7762cee81d), Microsoft `Wacatac.C!ml` |
 | `AC-Rogue-Menu-Pointer.asi` | [1 of 70](https://www.virustotal.com/gui/file/4ecd9de7d1098ca99a7fc3ac80597c32bdf0a09660898ce00705a775b746ea8f) | Bkav Pro |
 | **`AC-Rogue-Sharp-Textures.asi`** | **[16 of 65](https://www.virustotal.com/gui/file/0091d635d4bdbf60f0cefe92c1615e61e164008fff78a99d1165d179b05c4a60)** | BitDefender, ESET, Microsoft, Sophos, Symantec and others |
-| `RogueOverhaul-Setup.exe`, R36 | Not analysed there yet | It no longer carries the sharp textures |
+| `RogueOverhaul-Setup.exe`, R37 | Not analysed there yet | It carries no sharp textures |
 
 These numbers change: the same Sharp textures file had 3 of 69 on 29 December. The links show the ones of today. The `!ml` at the end of a Microsoft name means that an automatic model made the decision.
 
@@ -50,16 +50,16 @@ It has not changed since revision 29. The file built from today's source is the 
 
 ## Check the files yourself
 
-**1. That you have ours.** In PowerShell, `Get-FileHash .\plugins\AC-Rogue-Cheats.asi`. The packages of Nexus Mods bring a `SHA256SUMS.txt`, and so does each release of GitHub. Those of R36, where only the launcher has changed since R35:
+**1. That you have ours.** In PowerShell, `Get-FileHash .\plugins\AC-Rogue-Cheats.asi`. The packages of Nexus Mods bring a `SHA256SUMS.txt`, and so does each release of GitHub. Those of R37:
 
 ```
-34277f30fae026aa5e441fc026643b22545088a5db2f9c4e3b01192b80069da4  RogueOverhaul-Setup.exe
+3be5e409e18f2936d24bc765f474394467ae771550bad884059ac4e2754d3033  RogueOverhaul-Setup.exe
 c4248c3cf49f2647d15a32d546cd30bfb5f572e5c95c80e62b0389baf8920d68  dinput8.dll
-d3374fef9589559701688dfee1b8a22a46dc6f86fd918687a3d4f0986e9038f5  AC-Rogue-Cheats.asi
-08e7b21666b385b9559e4d386d07a720e289241534afd6af82848e7762cee81d  AC-Rogue-Menu-Background.asi
+1a05726e9b931c3982f6f011901e0b0e5539477ce04fafdcc4004cc16102ee93  AC-Rogue-Cheats.asi
+bc1615ff16ea65aba8850e947020b4636fd974ef2487befb7cfa1b25d04ac93a  AC-Rogue-Menu-Background.asi
 4ecd9de7d1098ca99a7fc3ac80597c32bdf0a09660898ce00705a775b746ea8f  AC-Rogue-Menu-Pointer.asi
 b9dd849bd5a1ac01a70f9ab6009c9ae14667101ad462af7b68d45f5ef1c010e2  AC-Rogue-Compatibility.asi
-dcf4b91d2d53ddc9e21ffb6eb854966c5e36dc4a99b367c9d211d990e2362463  AC-Rogue-Controller.asi
+8a1ad77e1830e7ec247673ad13c497c3fb8f1296f45c9b1f21bbe7fd9887c474  AC-Rogue-Controller.asi
 805b30615d38486461cc2f7ecee873df91bafa099d2e1b6da4dcb200b226d87f  AC.Rogue.PatchFix.asi
 ```
 
@@ -103,7 +103,7 @@ Whether to use a file is always your decision. The launcher never adds exclusion
 
 ## Español
 
-Qué lleva cada descarga, qué dicen hoy los antivirus y cómo comprobarlo por tu cuenta. Consultado el **31 de diciembre de 2026**, para la **2.11.9 R36**.
+Qué lleva cada descarga, qué dicen hoy los antivirus y cómo comprobarlo por tu cuenta. Para la **2.12.0 R37**. Los motores se consultaron el 31 de diciembre de 2026.
 
 **En corto**
 - Nexus Mods es para copiar a mano: sin instalador ni programas que abrir. El launcher está solo aquí, en GitHub.
@@ -115,9 +115,9 @@ Qué lleva cada descarga, qué dicen hoy los antivirus y cómo comprobarlo por t
 | Descarga | Launcher | Texturas nítidas | Dónde |
 | --- | --- | --- | --- |
 | Standard, Light, Update, Debug menu, Visual only, Ultrawide and FPS, Red swords, Custom backgrounds | No | No | Nexus Mods |
-| `Rogue-Overhaul-R36-Manual.zip`, `Rogue-Overhaul-R36-Update.zip` | No | No | GitHub |
-| `Rogue-Overhaul-R36-Universal.zip`, `RogueOverhaul-Setup.exe` | Sí | No | GitHub |
-| R35 y anteriores | | **Sí** | GitHub, como historial. Usa la R36 |
+| `Rogue-Overhaul-R37-Manual.zip`, `Rogue-Overhaul-R37-Update.zip` | No | No | GitHub |
+| `Rogue-Overhaul-R37-Universal.zip`, `RogueOverhaul-Setup.exe` | Sí | No | GitHub |
+| R35 y anteriores | | **Sí** | GitHub, como historial. Usa la R37 |
 
 **¿Ya lo tienes?** Con el launcher de la R36, pulsa **Actualizar**: tu copia pasa a `_RogueOverhaul_backup`, el launcher te lo dice y **Deshacer último cambio** la devuelve. A mano, borra `AC-Rogue-Sharp-Textures.asi` y su `.ini` de `plugins`. Después no abras el launcher de la R35: ese todavía lo instala.
 

@@ -4,7 +4,7 @@
   <sub>Sponsorship is optional. All public releases stay free. · El apoyo es voluntario. Todas las versiones públicas seguirán siendo gratuitas.</sub>
 </p>
 
-<p align="center"><img src="docs/banner-r35.jpg" alt="Rogue Overhaul" width="100%"></p>
+<p align="center"><img src="docs/banner-r37.jpg" alt="Rogue Overhaul" width="100%"></p>
 
 <h1 align="center">Assassin's Creed Rogue Overhaul</h1>
 
@@ -43,6 +43,8 @@ A free single-player mod for Assassin's Creed Rogue on PC. It does not change `A
 Real captures of the game with the mod, at 2560x1080.
 
 <table>
+<tr><td width="50%"><img src="docs/captures/r37-sails-french.jpg" alt="The Morrigan with French sails"></td><td width="50%"><img src="docs/captures/r37-wheel.jpg" alt="Another wheel at the helm"></td></tr>
+<tr><td width="50%"><img src="docs/captures/r37-brutes.jpg" alt="Brutes as allies"></td><td width="50%"><img src="docs/captures/r37-settlement.jpg" alt="Hood and neckerchief in a settlement"></td></tr>
 <tr><td width="50%"><img src="docs/captures/night.jpg" alt="Night in the woods"></td><td width="50%"><img src="docs/captures/redcoats.jpg" alt="Lead a company"></td></tr>
 <tr><td width="50%"><img src="docs/captures/story.jpg" alt="The story, in full 21:9"></td><td width="50%"><img src="docs/captures/deck.jpg" alt="On the deck of the Morrigan"></td></tr>
 <tr><td width="50%"><img src="docs/captures/assassin.jpg" alt="Clothes of an Assassin"></td><td width="50%"><img src="docs/captures/soldier.jpg" alt="Clothes of a British soldier"></td></tr>
@@ -72,6 +74,23 @@ Left, the game with only the ultrawide part, so that both fill the same screen. 
 
 ## What's New
 
+**2.12.0, Revision 37**
+
+<p align="center"><img src="docs/captures/r37-gunners.jpg" alt="Allies with their own weapons: a brute with his axe and two gunners with their muskets" width="1000"></p>
+
+Most of this update was asked for by players on Nexus Mods.
+
+- **Allies and enemies as they are in the game.** 40 characters, on either side, each with their own class, weapons and way of fighting: brutes with their axe, gunners with their musket. Liam and Haytham can be allies or enemies. Asked for by **ZackZen**.
+- **Groups.** Eight squads in one press, and orders for your allies: follow and fight, stay here, or follow without fighting.
+- **The look of the Morrigan.** 17 sails, 16 figureheads and 16 wheels, with pictures. From land, she changes in front of you, with no restart. Only the look: her upgrades and your save stay the same. Asked for by **BigJubs**.
+- **DualSense and DualShock 4 straight in,** by cable or Bluetooth, with no other program and with their own button icons. A Controller page shows what each one presses and lets you change it.
+- **Eagle Vision your way,** and the mission zones stand out on the Templar map.
+- **Up to five throwing knives** instead of one. Each one is still picked up as always.
+- **The game goes first.** In fights, scenes, lessons and when Shay is wounded, the buttons, the hood and the weapons are the game's.
+- **Adaptive triggers** on the DualSense by cable, off until you turn them on.
+
+**[Guide to the new pages, with pictures](docs/guide-r37.md)**
+
 **2.11.9, Revision 36**
 
 - **Sharp Textures, temporarily withdrawn** while it goes through an additional security review. No package carries it, and the launcher no longer puts it back when you update or repair. If you had it, it is moved to the backup and the launcher tells you. [Details](ANTIVIRUS.md)
@@ -100,7 +119,8 @@ Left, the game with only the ultrawide part, so that both fill the same screen. 
 | **35 characters, 30 outfits of other people** | Be them completely, or wear their clothes and stay Shay |
 | **Hood and neckerchief** | By themselves when he needs them, or with your own key |
 | **Crouch and whistle** | One button for both |
-| **Allies and enemies** | Bring them, and choose how tough they are |
+| **Allies and enemies** | 40 characters on either side, with their own class and weapons, and eight squads |
+| **The look of the Morrigan** | Sails, figurehead and wheel, changed from land |
 | **Weather and time of day** | They follow the clock of the game, or you pick them |
 | **Three maps, a new HUD and menus** | And real 21:9 and 32:9, with no FPS cap |
 | **Launcher** | Installs, updates, repairs, looks after your saves and your pictures |
@@ -120,7 +140,13 @@ It opens while you play, with controller, keyboard or mouse, in 12 languages.
 | **Hood** | Automatic, by hand, always up or always down, with a switch for each reason |
 | **Neckerchief** | The same choices, together with the hood or on its own. It still protects him from smoke and gas |
 | **Morrigan** | Can't sink, invisible, no headwind |
-| **People** | Bring allies or enemies, their strength, and enemies nearby who join you |
+| **Ship look** | 17 sails, 16 figureheads, 16 wheels |
+| **People** | Bring allies or enemies: who, how many, how far, their class, weapons and strength, and enemies nearby who join you |
+| **Groups** | Eight squads, orders for your allies, and who leaves |
+| **Eagle Vision** | How it looks, and the colour of enemies, allies and targets |
+| **Map** | The mission zones |
+| **Controller** | Buttons, dead zones, sensitivity, triggers and vibration |
+| **Protection** | What the mod leaves to the game in missions, scenes and fights |
 | **World** | Weather, time of day, game speed, cutscenes, end the fight |
 | **Travel** | To the objective, your marker, your ship or back |
 | **Resources** | Money and materials, also in the pause menu |
@@ -153,7 +179,18 @@ A tap crouches him, with the hood and the neckerchief. Crouched and still, a tap
 
 <p align="center"><img src="docs/fight.gif" alt="Allies fighting beside Shay" width="820"></p>
 
-Allies run, climb and fight at your pace, and come back to you after a fight. Every enemy has its own health, and you can make them two or four times tougher.
+Allies run, climb and fight at your pace, and come back to you after a fight. You can make enemies two or four times tougher.
+
+<table><tr><td width="50%" valign="top"><img src="docs/captures/r37-axes.jpg" alt="A fight on the dock: two brutes, one on each side, with their axes"><br>Two brutes, one on each side, each with his axe</td><td width="50%" valign="top"><img src="docs/captures/r37-haytham.jpg" alt="Shay against Haytham"><br>Haytham as an enemy. He can also fight beside you</td></tr>
+<tr><td width="50%" valign="top"><img src="docs/captures/r37-company.jpg" alt="A mixed squad walking behind Shay"><br>A whole squad in one press</td><td width="50%" valign="top"><img src="docs/captures/r37-menu-people.jpg" alt="The People page of the debug menu, with the squad on the deck"><br>The People page, with the squad on board</td></tr></table>
+
+Since R37 each one is born with the class the game gives them, and with it come their weapons and their way of fighting. You can also mix: another class, another weapon, one to five at a time. Up to 6 allies and 8 enemies.
+
+### The look of the Morrigan
+
+<p align="center"><img src="docs/captures/r37-sails.jpg" alt="Four sails of the Morrigan: Templar, French, Kraken and red" width="1000"></p>
+
+Sails, figurehead and wheel, in **Ship look**. On land and near her, she is put together again with what you chose. At sea, it waits until you land. Nothing is bought, and her upgrades stay as they are.
 
 ### Outfits, weather and time of day
 
@@ -222,7 +259,7 @@ Your file is never changed: a copy is kept in `Documents\RogueOverhaul\CustomIma
 
 - **By themselves.** Up when he fights, runs, climbs, crouches or is seen, and down when it is over. Each reason has its own switch.
 - **Together or apart.** The neckerchief can follow the hood or go its own way, and it protects him from smoke and gas.
-- **By hand.** **H** the hood, **J** the neckerchief, **K** both. On the controller, hold up or down on the D-pad.
+- **By hand.** **H** the hood, **J** the neckerchief, **K** both. On the controller, L1 / LB and up or down on the D-pad.
 - **With the keys you want.** In the debug menu, **Buttons**: choose the row and press it. If that key already did something, you decide: swap, replace, choose another or leave it.
 - In the scenes of the story, his face is always seen.
 
@@ -232,7 +269,9 @@ Your file is never changed: a copy is kept in `Documents\RogueOverhaul\CustomIma
 
 ## Controller Support
 
-Everything works with an Xbox or a DualSense controller, and the menu shows the buttons of yours. A controller that disconnects comes back without closing the game.
+The DualSense works by cable or Bluetooth with no other program, and the game shows its own icons. Xbox controllers work as always. DualShock 4 is read the same way, but it has only been tested simulated. A controller that disconnects comes back without closing the game.
+
+In the **Controller** page, of the debug menu and of the launcher, you can change buttons, dead zones, sensitivity, triggers and vibration. [What works with each one](docs/controllers.md)
 
 The launcher too, with the buttons drawn at the bottom, in a window or full screen. Its controller part has been tested with a simulated one: if yours does not answer, [tell us which one it is](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues).
 
@@ -306,11 +345,11 @@ For Windows 10 (64-bit) and 11. For Linux and Steam Deck, see [docs/linux.md](do
 | File | For whom |
 | --- | --- |
 | **RogueOverhaul-Setup.exe** | The launcher on its own. It installs, updates, repairs and removes |
-| **Rogue-Overhaul-R36-Universal.zip** | The launcher, the files to copy by hand and the guides, all in one |
-| **Rogue-Overhaul-R36-Manual.zip** | No installer: extract it and copy what is inside next to `ACC.exe` |
-| **Rogue-Overhaul-R36-Update.zip** | You already have R30 or later installed by hand. It has no settings files, so yours stay |
+| **Rogue-Overhaul-R37-Universal.zip** | The launcher, the files to copy by hand and the guides, all in one |
+| **Rogue-Overhaul-R37-Manual.zip** | No installer: extract it and copy what is inside next to `ACC.exe` |
+| **Rogue-Overhaul-R37-Update.zip** | You already have R30 or later installed by hand. It has no settings files, so yours stay |
 
-Climbing anything and the Templar outfit are still being tested. They stay in the [experimental package of R34](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.7-r34) and are not part of R36.
+Climbing anything and the Templar outfit are still being tested. They stay in the [experimental package of R34](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.7-r34) and are not part of R37.
 
 **You already have the mod?** The same button updates it, whatever your version. Your settings, your picture and the parts you had switched off stay as they were, and the old files are kept in `_RogueOverhaul_backup`.
 
@@ -330,8 +369,8 @@ Windows may say that it does not know the file, because it is not signed. Compar
 | Crouch | Ctrl | Tap Circle / B |
 | Whistle | Tap crouch while crouched and still | Tap Circle / B while crouched and still |
 | Run crouched | Your run key | RT / R2 |
-| Hood | H | Hold up on the D-pad, 0.3 s |
-| Neckerchief | J | Hold down on the D-pad, 0.3 s |
+| Hood | H | L1 / LB and up on the D-pad |
+| Neckerchief | J | L1 / LB and down on the D-pad |
 | Both | K | None: choose one |
 
 The hood and the neckerchief can be changed in **Buttons**, the menu in **Settings**. [All the controls, with those of the launcher](CONTROLS.md)
@@ -423,6 +462,8 @@ After verifying the files, open the launcher again: it shows whether anything ha
 
 | Version | What came |
 | --- | --- |
+| **2.12.0** | Allies and enemies with their own class and weapons, squads, the look of the Morrigan, Eagle Vision, DualSense and DualShock 4 directly, and the game first in missions and scenes |
+| **2.11.9** | Sharp Textures withdrawn while it is reviewed |
 | **2.11.8** | The start with Windows Auto HDR, a launcher for the controller, and a debug menu that is ready sooner |
 | **2.11.7** | Pistols that keep loading at the speed you chose until both are ready. The hood and the neckerchief go up together in a fight, on being seen, running or crouching, and each reason has its own switch. [Known problems](docs/problems.md) |
 | **2.11.6** | The game no longer closes on starting with ReShade and the Ubisoft overlay. A debug menu where one press does one thing. Two new menu backgrounds, or your own, from the launcher. Whole health bars. The scenes of the story keep the original Shay. Clothes of Haytham and 29 others with his own face. [Known problems](docs/problems.md) |
@@ -533,6 +574,7 @@ Thank you for being part of this journey.
 
 ## Credits
 
+- **Ideas from the community:** BigJubs (the look of the Morrigan, Eagle Vision, knives, fighting with one sword and the crew), ZackZen (allies and enemies with their own class and weapons), Igor4Gunner and Fryeexe (choosing the class), CloudieX12365 (a key for the hood and the mask).
 - [PatchFix](https://github.com/playday3008/PatchFix), PlayDay (MIT): ultrawide.
 - [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader), ThirteenAG (MIT): loads the plugins.
 - Pirata One (OFL): the letters of your name on the outfit.

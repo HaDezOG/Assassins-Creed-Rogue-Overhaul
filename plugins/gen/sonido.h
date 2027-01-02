@@ -1,0 +1,38 @@
+/* ---- Where the sound comes out ---- MIT License.
+   Seen on 1 January 2027: a DualSense by cable is also a sound card. When it arrives, Windows turns to it, the program of the speakers arranges itself again, and the engine of the game (XAudio2 2.7) dies under it: motor.h tells the rest and is what the game gets instead.
+   Here is what goes around: which output is used. The game goes on with the speakers it was using when the new one is a controller's ([Audio] KeepSpeakers=0 to follow Windows), one can be chosen by name ([Audio] Output), and it can be changed while playing.
+   [Audio] Enabled=1 turns all this on; without it the game has its own engine, as always. Nothing of Windows is changed and no other program notices. This first half is tried on its own (sonido_prueba.c) */
+#define AU_MAX 9
+typedef struct { wchar_t id[256], nombre[256]; } AuSal;
+/* the sound cards that come inside a controller */
+static int auDeMando(const wchar_t *n) { static const wchar_t *const Q_[] = { L"DualSense", L"DualShock", L"Wireless Controller", L"MAGIC-NS2", L"Pro Controller", L"Xbox Controller" }; wchar_t a[256]; int i, k; for (i = 0; i < 255 && n[i]; i++) a[i] = n[i] >= 'A' && n[i] <= 'Z' ? n[i] + 32 : n[i]; a[i] = 0;
+  for (k = 0; k < 6; k++) { wchar_t b[32]; for (i = 0; Q_[k][i]; i++) b[i] = Q_[k][i] >= 'A' && Q_[k][i] <= 'Z' ? Q_[k][i] + 32 : Q_[k][i]; b[i] = 0; if (wcsstr(a, b)) return 1; } return 0; }
+static int auMisma(const wchar_t *a, const wchar_t *b) { return *a && *b && (wcsstr(a, b) || wcsstr(b, a)); }
+/* l: what there is, the first one is the one of Windows. quiere: the one he chose. ultima: the last one in use that wasn't of a controller */
+static int auCual(const AuSal *l, int n, const wchar_t *quiere, const wchar_t *ultima, int conserva) { int i; if (*quiere) for (i = 0; i < n; i++) if (auMisma(l[i].id, quiere)) return i;
+  if (conserva && n > 1 && auDeMando(l[0].nombre)) for (i = 1; i < n; i++) if (auMisma(l[i].id, ultima)) return i; return 0; }
+#ifndef SOLO_PURO
+#include <mmdeviceapi.h>
+#pragma pack(push, 1)
+typedef struct { wchar_t id[256], nombre[256]; DWORD papel; B forma[40]; } AuDet;
+#pragma pack(pop)
+static HWND juego; static wchar_t ini[MAX_PATH]; static ULONGLONG auTarda; static volatile LONG auFila, auNueva, auPide, auAviso /* 2 it came back, 3 it doesn't */, auConserva = 1, auBien, auIntentos, auHay, auDS; static int auSi; /* off until it is asked for: it hasn't been seen in the game yet, and only the Developer edition can turn it on */ static SRWLOCK auCs = SRWLOCK_INIT;
+static AuSal auL[AU_MAX]; static int auN; static wchar_t auQuiere[256], auUlt[256], auAhora[256], auError[64]; static HRESULT (WINAPI *auCoR)(REFCLSID, LPUNKNOWN, DWORD, REFIID, LPVOID *) = CoCreateInstance; static void auBusca(void);
+#include "motor.h"
+static int auCambia(void **l, void *f) { DWORD p; if (!VirtualProtect(l, 8, PAGE_READWRITE, &p)) return 0; InterlockedExchangePointer(l, f); VirtualProtect(l, 8, p, &p); return 1; }
+static HRESULT WINAPI auCo(REFCLSID c, LPUNKNOWN u, DWORD m, REFIID i, LPVOID *p) { static const GUID X27 = { 0x5a508685, 0xa254, 0x4fba, { 0x9b, 0x82, 0x9a, 0x24, 0xb0, 0x03, 0x06, 0xaf } }; if (c && p && !memcmp(c, &X27, 16)) { void *e = moCrea(); InterlockedIncrement(&auIntentos); if (e) { InterlockedExchange(&auHay, 1); *p = e; return 0; } } return auCoR(c, u, m, i, p); }
+static void auLee(void) { wchar_t f[MAX_PATH], *b; GetModuleFileNameW(yo, f, MAX_PATH - 5); b = wcsrchr(f, L'.'); if (b) *b = 0; wcscat(f, L".ini"); GetPrivateProfileStringW(L"Audio", L"Output", L"", auQuiere, 256, f); auConserva = GetPrivateProfileIntW(L"Audio", L"KeepSpeakers", 1, f) != 0; 
+}
+/* the game's own table of borrowed functions. At the very start, before it makes any sound */
+static void auEmpieza(void) { B *b = (B *)GetModuleHandleA(0); IMAGE_NT_HEADERS *n = (void *)(b + ((IMAGE_DOS_HEADER *)b)->e_lfanew); IMAGE_DATA_DIRECTORY *d = &n->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT]; IMAGE_IMPORT_DESCRIPTOR *i; InitializeCriticalSection(&moEnCs); auLee(); if (!d->VirtualAddress || !auSi) return;
+  for (i = (void *)(b + d->VirtualAddress); i->Name; i++) { IMAGE_THUNK_DATA *a = (void *)(b + i->FirstThunk), *o = (void *)(b + i->OriginalFirstThunk); if (!i->OriginalFirstThunk || _stricmp((char *)b + i->Name, "ole32.dll")) continue; for (; o->u1.AddressOfData; o++, a++) if (!IMAGE_SNAP_BY_ORDINAL(o->u1.Ordinal) && !strcmp((char *)((IMAGE_IMPORT_BY_NAME *)(b + o->u1.AddressOfData))->Name, "CoCreateInstance")) { auCoR = (void *)a->u1.Function; auCambia((void **)&a->u1.Function, auCo); return; } } }
+static void auSirve(void) { if (auTarda && GetTickCount64() > auTarda) { auTarda = 0; auPide = 1; } if (InterlockedExchange(&auPide, 0)) InterlockedIncrement(&moCamb); }
+/* what there is to choose from, with the names of Windows. In our own thread */
+static void auBusca(void) { static const PROPERTYKEY NOM = { { 0xa45c254e, 0xdf1c, 0x4efd, { 0x80, 0x20, 0x67, 0xd1, 0x46, 0xa8, 0x50, 0xe0 } }, 14 }; static const GUID CE = { 0xbcde0395, 0xe52f, 0x467c, { 0x8e, 0x3d, 0xc4, 0x57, 0x92, 0x91, 0x69, 0x2e } }, IE = { 0xa95664d2, 0x9614, 0x4f35, { 0xa7, 0x46, 0xde, 0x8d, 0xb6, 0x36, 0x17, 0xe6 } }; static IMMDeviceEnumerator *e; IMMDeviceCollection *c = 0; IMMDevice *d = 0; AuSal l[AU_MAX]; UINT n = 0, i; int k = 0; LPWSTR s = 0, pre = 0;
+  if (!e && FAILED(auCoR(&CE, 0, CLSCTX_ALL, &IE, (void **)&e))) { e = 0; return; } memset(l, 0, sizeof l); if (SUCCEEDED(e->lpVtbl->GetDefaultAudioEndpoint(e, eRender, eConsole, &d)) && d) { d->lpVtbl->GetId(d, &pre); d->lpVtbl->Release(d); d = 0; } if (FAILED(e->lpVtbl->EnumAudioEndpoints(e, eRender, DEVICE_STATE_ACTIVE, &c)) || !c) { if (pre) CoTaskMemFree(pre); return; } c->lpVtbl->GetCount(c, &n);
+  for (i = 0, k = 1; i < n && k < AU_MAX; i++) { IPropertyStore *p = 0; PROPVARIANT v; int q; if (FAILED(c->lpVtbl->Item(c, i, &d)) || !d) continue; if (SUCCEEDED(d->lpVtbl->GetId(d, &s)) && s) { q = pre && !wcscmp(pre, s) ? 0 : k++; wcsncpy(l[q].id, s, 255); CoTaskMemFree(s); s = 0; memset(&v, 0, sizeof v); if (SUCCEEDED(d->lpVtbl->OpenPropertyStore(d, STGM_READ, &p)) && p) { if (SUCCEEDED(p->lpVtbl->GetValue(p, &NOM, &v)) && v.vt == VT_LPWSTR) wcsncpy(l[q].nombre, v.pwszVal, 255); CoTaskMemFree(v.vt == VT_LPWSTR ? v.pwszVal : 0); p->lpVtbl->Release(p); } } d->lpVtbl->Release(d); d = 0; }
+  c->lpVtbl->Release(c); if (pre) CoTaskMemFree(pre); if (!*l[0].id) { memmove(l, l + 1, sizeof l - sizeof *l); k--; } AcquireSRWLockExclusive(&auCs); if (k != auN || memcmp(l, auL, sizeof(AuSal) * k)) { static int van; if (van++ < 40) nota("Audio: %d outputs, the one of Windows is \"%ls\"", k, k ? l[0].nombre : L"-"); memcpy(auL, l, sizeof l); auN = k; for (i = 0, auFila = 0; *auQuiere && i < (UINT)k; i++) if (auMisma(l[i].id, auQuiere)) auFila = i + 1; InterlockedExchange(&auNueva, 1); } ReleaseSRWLockExclusive(&auCs); }
+/* in our own thread, twice a second: what there is, and whether it should be another one */
+static void auMira(ULONGLONG t) { static ULONGLONG tl, tm; static int avisa; if (t - tl > 2000) { tl = t; auBusca(); if (auHay && auBien && auN) { int k; AcquireSRWLockExclusive(&auCs); k = auCual(auL, auN, auQuiere, auUlt, auConserva); k = *moId && wcscmp(moId, auL[k].id) != 0; ReleaseSRWLockExclusive(&auCs); if (k) { nota("Audio: another output is the good one now"); InterlockedIncrement(&moCamb); } } } if (!auHay || !moMotores) return; if (auBien) { tm = t; if (avisa) { avisa = 0; InterlockedExchange(&auAviso, 2); } } else if (!tm) tm = t; else if (!avisa && t - tm > 6000) { avisa = 1; InterlockedExchange(&auAviso, 3); nota("Audio: 6 s without anywhere to sound; the game goes on"); } }
+static int auEstado(void) { return auHay ? auBien ? 2 : moMotores ? 4 : 1 : 0; }
+#endif

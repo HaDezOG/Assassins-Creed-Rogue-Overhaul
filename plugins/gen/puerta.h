@@ -25,5 +25,7 @@ static int puerta(Puerta*p,ULONGLONG t,int pausa,Q c,Q e,int valid,float x,float
  if(d>900){ p->x=x;p->y=y;p->sample=t; return 0; }
  if(t-p->g.since>=ESPERA_CARGA&&t-p->sample>=1500&&d>=.25f){ p->ready=p->abre=1; }
  return p->ready; }
+/* The game has put its world away (title, loading, starting again from somewhere): whoever was there is nobody now, even if the next one is in the same address. fuerte: another game or a whole load, and then not even the place where he was is good */
+static void puertaSuelta(Puerta*p,int fuerte){ Puerta v=*p; *p=(Puerta){.nuevo=v.g.player!=0}; p->antes=v.antes; p->corte=v.corte||fuerte; if(fuerte) p->antes.vale=0; }
 /* which scene can be ended: not a gesture in the middle of the game, and not one that has just begun or is about to end */
 static int saltable(float p,float d,int solo){ return d>=(solo?8.f:4.f)&&d<1200&&p>=(solo?1.5f:.7f)&&d-p>1.f; }

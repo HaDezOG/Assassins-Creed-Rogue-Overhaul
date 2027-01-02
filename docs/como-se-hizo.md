@@ -108,7 +108,7 @@ La animación del juego va a 1,4 m/s, se le diga la velocidad que se le diga. As
 | Trajes templarios | `AC-Rogue-Templar-Outfit.asi` | [`traje/`](../traje) |
 | Pantalla ancha y FPS | `AC.Rogue.PatchFix.asi` | [PatchFix](https://github.com/playday3008/PatchFix) + [nuestro cambio](../menus-panoramicos.patch) |
 | Texturas nítidas, retiradas por ahora | `AC-Rogue-Sharp-Textures.asi` | [`nitidez.c`](../nitidez.c) |
-| Mando que se reconecta | `AC-Rogue-Controller.asi` | [`mando.c`](../mando.c) |
+| Mandos: DualSense y DualShock 4 leídos directamente, y reconexión | `AC-Rogue-Controller.asi` | [`mando.cpp`](../mando.cpp), [`mando/`](../mando) |
 | Protección del arranque (HDR) | `AC-Rogue-Compatibility.asi` | [`compat.c`](../compat.c) |
 
 Para compilarlo todo y compararlo:

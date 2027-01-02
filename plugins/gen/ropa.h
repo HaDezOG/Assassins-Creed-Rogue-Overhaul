@@ -1,7 +1,7 @@
 /* ---- Outfits ---- Any of the ones the game made for Shay. What the story had on him is kept, to give it back.
    They all carry the face of the older Shay: while the story is in his younger years his own face, hair and beard are put back over the outfit */
 static struct { Q suyo, llevo, c; int hecho, van, pelo; ULONGLONG t, tl, tv; } ropa;
-static int otroAspecto(void); static Q ropaId(int k); static volatile LONG ropaK; static volatile LONG ropaMenu; /* the one picked: it is put back on when the story takes him to another stage of his life */
+static int otroAspecto(void); static Q ropaId(int k); static volatile LONG ropaK; static volatile LONG ropaMenu, ropaMal; /* ropaMal: it could not be put on, and the menu said it was */ /* the one picked: it is put back on when the story takes him to another stage of his life */
 /* how the story itself has him, stage by stage. Anything else is a disguise of a mission, or something he bought, and is left alone */
 static int etapa(Q y) { return y == 72563284420ull || y == 74807302277ull || y == 67705142909ull; }
 static int comprado(Q y) { int k; Q x; for (k = 1; (x = ropaId(k)); k++) if (x == y) return 1; return 0; }

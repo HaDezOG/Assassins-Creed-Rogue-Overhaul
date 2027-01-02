@@ -4,7 +4,7 @@
 
 What has been seen working, and what hasn't been tried. "In the game" means played; "simulated" means tested on Wine with a stand-in game.
 
-| | R35 and R36 |
+| | R35 to R37 |
 | --- | --- |
 | Windows 11, Ubisoft Connect | In the game |
 | Windows 10 | Not tried by us |
@@ -15,6 +15,7 @@ What has been seen working, and what hasn't been tried. "In the game" means play
 | NVIDIA RTX 5060 Ti | In the game |
 | AMD, Intel | Not tried by us |
 | DualSense and Xbox controllers, in the game | In the game |
+| DualShock 4, adaptive triggers in the game | Simulated. [Controllers](docs/controllers.md) |
 | Controller in the launcher | Simulated |
 | Linux and Steam Deck | [Not played yet](docs/linux.md) |
 
@@ -30,7 +31,7 @@ What has been seen working, and what hasn't been tried. "In the game" means play
 
 ## Español
 
-| | R35 y R36 |
+| | R35 a R37 |
 | --- | --- |
 | Windows 11, Ubisoft Connect | En el juego |
 | Windows 10 | No lo hemos probado |
@@ -41,6 +42,7 @@ What has been seen working, and what hasn't been tried. "In the game" means play
 | NVIDIA RTX 5060 Ti | En el juego |
 | AMD, Intel | No lo hemos probado |
 | DualSense y mandos de Xbox, en el juego | En el juego |
+| DualShock 4, gatillos adaptativos en el juego | Simulado. [Mandos](docs/controllers.md#español) |
 | Mando en el launcher | Simulado |
 | Linux y Steam Deck | [Sin jugar todavía](docs/linux.md) |
 

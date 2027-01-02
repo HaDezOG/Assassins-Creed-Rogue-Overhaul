@@ -4,7 +4,7 @@
   <sub>Sponsorship is optional. All public releases stay free. · El apoyo es voluntario. Todas las versiones públicas seguirán siendo gratuitas.</sub>
 </p>
 
-<p align="center"><img src="docs/banner-r35.jpg" alt="Rogue Overhaul" width="100%"></p>
+<p align="center"><img src="docs/banner-r37.jpg" alt="Rogue Overhaul" width="100%"></p>
 
 <h1 align="center">Assassin's Creed Rogue Overhaul</h1>
 
@@ -43,6 +43,8 @@ Un mod gratuito, de un jugador, para Assassin's Creed Rogue en PC. No cambia `AC
 Capturas reales del juego con el mod, a 2560x1080.
 
 <table>
+<tr><td width="50%"><img src="docs/captures/r37-sails-french.jpg" alt="El Morrigan con velas francesas"></td><td width="50%"><img src="docs/captures/r37-wheel.jpg" alt="Otro timón"></td></tr>
+<tr><td width="50%"><img src="docs/captures/r37-brutes.jpg" alt="Brutos de aliados"></td><td width="50%"><img src="docs/captures/r37-settlement.jpg" alt="Capucha y pañoleta en un asentamiento"></td></tr>
 <tr><td width="50%"><img src="docs/captures/night.jpg" alt="Noche en el bosque"></td><td width="50%"><img src="docs/captures/redcoats.jpg" alt="Dirige una compañía"></td></tr>
 <tr><td width="50%"><img src="docs/captures/story.jpg" alt="La historia, en 21:9 completo"></td><td width="50%"><img src="docs/captures/deck.jpg" alt="En la cubierta del Morrigan"></td></tr>
 <tr><td width="50%"><img src="docs/captures/assassin.jpg" alt="Ropa de un Asesino"></td><td width="50%"><img src="docs/captures/soldier.jpg" alt="Ropa de un soldado británico"></td></tr>
@@ -72,6 +74,23 @@ A la izquierda, el juego solo con la parte de pantalla ancha, para que las dos l
 
 ## Novedades
 
+**2.12.0, Revisión 37**
+
+<p align="center"><img src="docs/captures/r37-gunners.jpg" alt="Aliados con sus armas: un bruto con su hacha y dos fusileros con su mosquete" width="1000"></p>
+
+Casi todo lo de esta actualización lo pidieron jugadores en Nexus Mods.
+
+- **Aliados y enemigos como son en el juego.** 40 personajes, en cualquiera de los dos bandos, cada uno con su clase, sus armas y su forma de pelear: los brutos con su hacha, los fusileros con su mosquete. Liam y Haytham pueden ser aliados o enemigos. Lo pidió **ZackZen**.
+- **Grupos.** Ocho escuadras con una sola pulsación, y órdenes para tus aliados: que te sigan y peleen, que se queden, o que te sigan sin pelear.
+- **El aspecto del Morrigan.** 17 velas, 16 mascarones y 16 timones, con imagen. Desde tierra, cambia delante de ti y sin reiniciar. Solo el aspecto: las mejoras y tu partida siguen igual. Lo pidió **BigJubs**.
+- **DualSense y DualShock 4 directos,** por cable o Bluetooth, sin otro programa y con sus propios iconos. Una página Mando enseña lo que pulsa cada uno y deja cambiarlo.
+- **Vista de Águila a tu gusto,** y las zonas de las misiones destacan en el mapa templario.
+- **Hasta cinco cuchillos arrojadizos** en lugar de uno. Cada uno se consigue como siempre.
+- **El juego va primero.** En peleas, cinemáticas, tutoriales y cuando Shay está herido, los botones, la capucha y las armas son del juego.
+- **Gatillos adaptativos** en el DualSense por cable, apagados hasta que los actives.
+
+**[Guía de las páginas nuevas, con imágenes](docs/guide-r37.md#español)**
+
 **2.11.9, Revisión 36**
 
 - **Sharp Textures, retirado temporalmente** mientras pasa una revisión de seguridad adicional. Ningún paquete lo lleva, y el launcher ya no lo repone al actualizar o reparar. Si lo tenías, lo aparta al respaldo y te lo dice. [Detalles](ANTIVIRUS.md#español)
@@ -100,7 +119,8 @@ A la izquierda, el juego solo con la parte de pantalla ancha, para que las dos l
 | **35 personajes, 30 ropas de otros** | Sé ellos por completo, o ponte su ropa y sigue siendo Shay |
 | **Capucha y pañoleta** | Solas cuando las necesita, o con tu propia tecla |
 | **Agacharse y silbar** | Un solo botón para las dos |
-| **Aliados y enemigos** | Tráelos y elige lo duros que son |
+| **Aliados y enemigos** | 40 personajes en los dos bandos, con su clase y sus armas, y ocho grupos |
+| **El aspecto del Morrigan** | Velas, mascarón y timón, desde tierra |
 | **Clima y hora del día** | Siguen el reloj del juego, o los eliges tú |
 | **Tres mapas, HUD y menús nuevos** | Y 21:9 y 32:9 de verdad, sin límite de FPS |
 | **Launcher** | Instala, actualiza, repara y cuida tus partidas y tus imágenes |
@@ -120,7 +140,13 @@ Se abre mientras juegas, con mando, teclado o ratón, en 12 idiomas.
 | **Capucha** | Automática, a mano, siempre puesta o siempre quitada, con un interruptor para cada motivo |
 | **Pañoleta** | Lo mismo, junto con la capucha o por su cuenta. Sigue protegiéndolo del humo y del gas |
 | **Morrigan** | No se hunde, invisible, sin viento en contra |
-| **Personajes** | Traer aliados o enemigos, su fuerza, y que los enemigos cercanos se unan a ti |
+| **Aspecto del barco** | 17 velas, 16 mascarones, 16 timones |
+| **Personajes** | Traer aliados o enemigos: quién, cuántos, a qué distancia, su clase, sus armas y su fuerza, y que los enemigos cercanos se unan a ti |
+| **Grupos** | Ocho escuadras, órdenes para tus aliados, y quién se va |
+| **Vista de Águila** | Cómo se ve, y el color de enemigos, aliados y objetivos |
+| **Mapa** | Las zonas de las misiones |
+| **Mando** | Botones, zonas muertas, sensibilidad, gatillos y vibración |
+| **Protección** | Lo que el mod deja al juego en misiones, escenas y peleas |
 | **Mundo** | Clima, hora del día, velocidad del juego, escenas, terminar la pelea |
 | **Viajar** | Al objetivo, a tu marcador, a tu barco o de vuelta |
 | **Recursos** | Dinero y materiales, también en el menú de pausa |
@@ -153,7 +179,18 @@ Un toque lo agacha, con la capucha y el pañuelo. Agachado y quieto, un toque si
 
 <p align="center"><img src="docs/fight.gif" alt="Aliados peleando junto a Shay" width="820"></p>
 
-Los aliados corren, trepan y pelean a tu ritmo, y vuelven contigo después. Cada enemigo tiene su propia vida, y puedes hacerlos dos o cuatro veces más duros.
+Los aliados corren, trepan y pelean a tu ritmo, y vuelven contigo después. Puedes hacer a los enemigos dos o cuatro veces más duros.
+
+<table><tr><td width="50%" valign="top"><img src="docs/captures/r37-axes.jpg" alt="Una pelea en el muelle: dos brutos, uno en cada bando, con su hacha"><br>Dos brutos, uno en cada bando, cada uno con su hacha</td><td width="50%" valign="top"><img src="docs/captures/r37-haytham.jpg" alt="Shay contra Haytham"><br>Haytham de enemigo. También puede pelear a tu lado</td></tr>
+<tr><td width="50%" valign="top"><img src="docs/captures/r37-company.jpg" alt="Un grupo mixto detrás de Shay"><br>Un grupo entero con una pulsación</td><td width="50%" valign="top"><img src="docs/captures/r37-menu-people.jpg" alt="La página Personajes del menú debug, con el grupo en la cubierta"><br>La página Personajes, con el grupo a bordo</td></tr></table>
+
+Desde la R37, cada uno nace con la clase que le da el juego, y con ella vienen sus armas y su forma de pelear. También puedes mezclar: otra clase, otra arma, de uno a cinco a la vez. Hasta 6 aliados y 8 enemigos.
+
+### El aspecto del Morrigan
+
+<p align="center"><img src="docs/captures/r37-sails.jpg" alt="Cuatro velas del Morrigan: templaria, francesa, Kraken y roja" width="1000"></p>
+
+Velas, mascarón y timón, en **Aspecto del barco**. En tierra y cerca de él, el barco se vuelve a montar con lo que elegiste. En el mar, espera a que bajes. No se compra nada, y sus mejoras siguen igual.
 
 ### Trajes, clima y hora del día
 
@@ -222,7 +259,7 @@ Tu archivo no se toca: se guarda una copia en `Documentos\RogueOverhaul\CustomIm
 
 - **Solas.** Suben al pelear, correr, trepar, agacharse o ser visto, y bajan cuando termina. Cada motivo tiene su interruptor.
 - **Juntas o separadas.** La pañoleta puede seguir a la capucha o ir por su cuenta, y protege del humo y del gas.
-- **A mano.** **H** la capucha, **J** la pañoleta, **K** las dos. En el mando, mantén arriba o abajo en la cruceta.
+- **A mano.** **H** la capucha, **J** la pañoleta, **K** las dos. En el mando, L1 / LB y arriba o abajo en la cruceta.
 - **Con las teclas que quieras.** En el menú debug, **Controles**: elige la fila y púlsala. Si esa tecla ya hacía algo, decides tú: intercambiar, reemplazar, elegir otra o dejarlo.
 - En las escenas de la historia siempre se le ve la cara.
 
@@ -232,7 +269,9 @@ Tu archivo no se toca: se guarda una copia en `Documentos\RogueOverhaul\CustomIm
 
 ## Mando
 
-Todo funciona con un mando de Xbox o un DualSense, y el menú enseña los botones del tuyo. Un mando que se desconecta vuelve sin cerrar el juego.
+El DualSense funciona por cable o Bluetooth sin otro programa, y el juego enseña sus propios iconos. Los de Xbox van como siempre. El DualShock 4 se lee igual, pero solo se ha probado simulado. Un mando que se desconecta vuelve sin cerrar el juego.
+
+En la página **Mando**, del menú debug y del launcher, se cambian los botones, las zonas muertas, la sensibilidad, los gatillos y la vibración. [Qué funciona con cada uno](docs/controllers.md#español)
 
 El launcher también, con los botones dibujados abajo, en ventana o a pantalla completa. Esa parte se ha probado con un mando simulado: si el tuyo no responde, [cuéntanos cuál es](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues).
 
@@ -306,11 +345,11 @@ Para Windows 10 (64 bits) y 11. Para Linux y Steam Deck, mira [docs/linux.md](do
 | Archivo | Para quién |
 | --- | --- |
 | **RogueOverhaul-Setup.exe** | El launcher solo. Instala, actualiza, repara y desinstala |
-| **Rogue-Overhaul-R36-Universal.zip** | El launcher, los archivos para copiar a mano y las guías, todo junto |
-| **Rogue-Overhaul-R36-Manual.zip** | Sin instalador: extráelo y copia lo que trae junto a `ACC.exe` |
-| **Rogue-Overhaul-R36-Update.zip** | Ya tienes la R30 o posterior, puesta a mano. No trae ajustes, así que los tuyos se quedan |
+| **Rogue-Overhaul-R37-Universal.zip** | El launcher, los archivos para copiar a mano y las guías, todo junto |
+| **Rogue-Overhaul-R37-Manual.zip** | Sin instalador: extráelo y copia lo que trae junto a `ACC.exe` |
+| **Rogue-Overhaul-R37-Update.zip** | Ya tienes la R30 o posterior, puesta a mano. No trae ajustes, así que los tuyos se quedan |
 
-Escalar cualquier cosa y el traje templario siguen en pruebas. Se quedan en el [paquete experimental de la R34](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.7-r34) y no forman parte de la R36.
+Escalar cualquier cosa y el traje templario siguen en pruebas. Se quedan en el [paquete experimental de la R34](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases/tag/v2.11.7-r34) y no forman parte de la R37.
 
 **¿Ya tienes el mod?** El mismo botón lo pone al día, tengas la versión que tengas. Tus ajustes, tu imagen y las partes que tenías apagadas se quedan igual, y los archivos viejos se guardan en `_RogueOverhaul_backup`.
 
@@ -330,8 +369,8 @@ Windows puede decir que no conoce el archivo, porque no está firmado. Compara s
 | Agacharse | Ctrl | Toque de Círculo / B |
 | Silbar | Toque de agacharse, agachado y quieto | Toque de Círculo / B, agachado y quieto |
 | Correr agachado | Tu tecla de correr | RT / R2 |
-| Capucha | H | Mantener arriba en la cruceta, 0,3 s |
-| Pañoleta | J | Mantener abajo en la cruceta, 0,3 s |
+| Capucha | H | L1 / LB y arriba en la cruceta |
+| Pañoleta | J | L1 / LB y abajo en la cruceta |
 | Las dos | K | Ninguno: elige uno |
 
 La capucha y la pañoleta se cambian en **Controles**, y el menú en **Ajustes**. [Todos los controles, con los del launcher](CONTROLS.md#español)
@@ -423,6 +462,8 @@ Después de verificar los archivos, abre otra vez el launcher: verás si hay que
 
 | Versión | Qué llegó |
 | --- | --- |
+| **2.12.0** | Aliados y enemigos con su clase y sus armas, grupos, el aspecto del Morrigan, Vista de Águila, DualSense y DualShock 4 directos, y el juego primero en misiones y escenas |
+| **2.11.9** | Sharp Textures retirado mientras lo revisan |
 | **2.11.8** | El arranque con el HDR automático de Windows, un launcher para el mando y un menú debug que está listo antes |
 | **2.11.7** | Pistolas que siguen cargando a la velocidad que elegiste hasta que están las dos. La capucha y la pañoleta se ponen juntas en combate, al ser visto, al correr o al agacharse, y cada motivo tiene su interruptor. [Problemas conocidos](docs/problems.md#español) |
 | **2.11.6** | El juego ya no se cierra al arrancar con ReShade y el overlay de Ubisoft. Un menú debug donde una pulsación hace una cosa. Dos fondos nuevos para el menú, o el tuyo, desde el launcher. Barras de salud enteras. Las escenas de la historia conservan al Shay original. Ropa de Haytham y de otros 29 con su propio rostro. [Problemas conocidos](docs/problems.md) |
@@ -533,6 +574,7 @@ Gracias por ser parte de este camino.
 
 ## Créditos
 
+- **Ideas de la comunidad:** BigJubs (el aspecto del Morrigan, la Vista de Águila, los cuchillos, pelear con una sola espada y la tripulación), ZackZen (aliados y enemigos con su clase y sus armas), Igor4Gunner y Fryeexe (elegir la clase), CloudieX12365 (una tecla para la capucha y la máscara).
 - [PatchFix](https://github.com/playday3008/PatchFix), PlayDay (MIT): pantalla ancha.
 - [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader), ThirteenAG (MIT): carga los complementos.
 - Pirata One (OFL): las letras de tu nombre en el traje.

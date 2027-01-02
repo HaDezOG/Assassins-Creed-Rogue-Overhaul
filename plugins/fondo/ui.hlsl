@@ -1,10 +1,19 @@
 Texture2D t:register(t0);SamplerState s:register(s0);
 cbuffer g:register(b0){float4 G[137];}
-cbuffer x:register(b13){float Tm,Solido,Blanco,Arte;float Ui,An,Bot,Jue;float Est,Ma1,Ma2,Ma3;}
+cbuffer x:register(b13){float Tm,Solido,Blanco,Arte;float Ui,An,Bot,Jue;float Est,Ma1,Ma2,Ma3;float Gra,Zx1,Zx2,Zx3;}
 struct S{float4 p:SV_Position;float2 u:TEXCOORD0;float4 c:COLOR0;};
 float3 calido(float3 c){float m=max(c.r,max(c.g,c.b)),l=dot(c,float3(.3,.55,.15));float k=saturate((c.b-c.r)/max(m,.02)*3.4-.18)*smoothstep(.74,.88,c.b/max(c.g,.01));float3 r=lerp(float3(.085,.045,.03),float3(.80,.58,.25),saturate(l*1.7));r=lerp(r,float3(.98,.91,.72),saturate(l*1.7-.75));return lerp(c*lerp(1,float3(1,.975,.90),saturate(m*2-1)),r,k);}
 float3 cal(float3 c){float m=dot(c,float3(.3,.55,.15)),mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));return Est>2.5?c:lerp(m.xxx,c,1-.34*smoothstep(.25,.9,(mx-mn)/max(mx,.02)));}
 float3 verde(float3 c){float m=max(c.r,c.b),k=saturate((c.g-m)/max(c.g,.02)*1.7-.45)*step(Est,2.5);return lerp(c,c.g*float3(.90,.86,.70),k);} /* the bright green of names and routes on the big map */
+/* Zones of the missions. The bright green was turned into the ivory of the names, and the small map cut everything that is not an icon to half: on the dark look nothing was left of them (told by the player, 1 January 2027).
+   Whatever has a colour of its own (green, gold, red) keeps it, stronger and less see-through; what is white, grey or blue is the glass of the game and stays as it was designed.
+   Ma1: how strong, over 1 with a colour for each kind. Ma2: its edge. Ma3: how much darker the rest of the big map */
+float esZona(float3 c){float a=max(c.r,max(c.g,c.b)),b=min(c.r,min(c.g,c.b));return smoothstep(.20,.42,(a-b)/max(a,.02))*step(c.b,max(c.r,c.g)*.97)*step(.04,a);}
+float3 colorZona(float3 c){float a=max(c.r,max(c.g,c.b)),l=dot(c,float3(.3,.59,.11));float3 h=c/max(a,.02);h=saturate(lerp(dot(h,float3(.3,.59,.11)).xxx,h,1.25));h=max(h,.10)*lerp(.82,1,saturate(a*1.4));
+ if(Ma1>1.01){float3 f=c.r>c.g*1.35?float3(1,.27,.20):c.g>c.r*1.15?float3(.36,1,.42):float3(1,.80,.18);h=lerp(h,f,saturate(Ma1-1));}return h;}
+/* a: how see-through it was. bo: how much of an edge there is here */
+float4 zona(float4 c,float bo){float k=esZona(c.rgb)*saturate(Ma1);if(k<=0)return c;float3 h=colorZona(c.rgb);float4 r=float4(h,1-pow(saturate(1-c.a),1+.9*min(Ma1,1.8)));r.rgb=lerp(r.rgb,lerp(h,1,.55),bo*Ma2);r.a=lerp(r.a,saturate(r.a+.55),bo*Ma2);return lerp(c,r,k);}
+float filo(float a){return saturate(length(float2(ddx(a),ddy(a)))*5);}
 float4 bl(float4 c){if(Jue>.5)return float4(calido(c.rgb),c.a);float m=max(c.r,max(c.g,c.b));float k=saturate((c.b-c.r)/max(m,.02)*2.6-.25)*Blanco;return float4(verde(lerp(c.rgb,m.xxx,k)),c.a);}
 /* upscaling: Catmull-Rom plus a little sharpening, only where a texture is being enlarged */
 float4 tn(Texture2D x,float2 u){float2 z;x.GetDimensions(z.x,z.y);float2 g=float2(length(float2(ddx(u.x),ddy(u.x))),length(float2(ddx(u.y),ddy(u.y))))*z;float4 b=x.Sample(s,u);if(max(g.x,g.y)>.95||min(z.x,z.y)<24)return b;
@@ -15,14 +24,14 @@ float4 tn(Texture2D x,float2 u){float2 z;x.GetDimensions(z.x,z.y);float2 g=float
  float4 q=(l+d+a+v)*.25,mn=min(min(l,d),min(a,min(v,b))),mx=max(max(l,d),max(a,max(v,b)));return clamp(r+(r-q)*.9,mn-(mx-mn)*.12,mx+(mx-mn)*.12);}
 
 /* small pieces: outlines, glows, icons */
-float4 P(S i):SV_Target{float4 r=tn(t,i.u)*i.c;return bl(r*G[128]+G[129]);}
+float4 P(S i):SV_Target{float4 r=tn(t,i.u);float bo=Gra>.5?filo(r.a):0;r=r*i.c*G[128]+G[129];if(Gra>.5&&Ma1>0&&r.a<.95&&esZona(r.rgb)>.01)return zona(r,bo);return bl(r);}
 /* tiles: the ones not chosen are see-through in the game; here they are solid and darker, so the picture behind does not get in the way */
 float so(float a){return 1-pow(saturate(1-a),Solido>.9?1+5*Solido:1+.9*Solido);} /* gentler in the pause menu: some facets go over the text */
 float4 arte(S i){float4 x=tn(t,i.u);{float m=dot(x.rgb,float3(.35,.5,.15)),k=saturate((x.b-x.r)/max(x.b,.03)*2.4-.12)*.92*Blanco;x.rgb=lerp(x.rgb,m*float3(1,.985,.97)*1.05,k);x.rgb=saturate(lerp(x.rgb,x.rgb*x.rgb*(3-2*x.rgb),.35)*1.12);}float4 c=bl(float4(i.c.rgb*G[128].rgb,1));float al=saturate(i.c.a*G[128].a);float3 k=x.rgb*c.rgb+G[129].rgb;return float4(k*lerp(1,lerp(.6,1,smoothstep(.45,1,al)),saturate(Solido)*step(.9,Solido)),saturate(x.a*(al>.004?so(al):al)+G[129].a));}
 float4 A(S i):SV_Target{return arte(i);}
 float4 pieza(S i){float4 x=tn(t,i.u);float os=1-smoothstep(.06,.2,max(x.r,max(x.g,x.b)));x.a=lerp(x.a,1-pow(saturate(1-x.a),Solido>.9?1+1.6*Solido:1),os);float al=saturate(i.c.a*G[128].a);float3 k=x.rgb*i.c.rgb*G[128].rgb+G[129].rgb;float a=x.a*(al>.004?so(al):al);
  return float4(bl(float4(k,1)).rgb*lerp(1,lerp(.5,1,smoothstep(.45,1,al)),saturate(Solido)),saturate(a+G[129].a));}
-float4 Q(S i):SV_Target{return pieza(i);}
+float4 Q(S i):SV_Target{float4 r=pieza(i);if(Gra<.5||Ma1<=0)return r;float4 x=tn(t,i.u),n=float4(x.rgb*i.c.rgb*G[128].rgb+G[129].rgb,x.a*i.c.a*G[128].a+G[129].a);float k=esZona(n.rgb)*step(n.a,.95)*step(.01,n.a);return k<=0?r:lerp(r,zona(n,filo(x.a)),k*saturate(Ma1));}
 /* story tile with its own picture: recognised by its 4:3 shape and size on screen */
 Texture2D ar:register(t1);
 float4 R(S i):SV_Target{
@@ -45,7 +54,7 @@ float4 X(Z i):SV_Target{
 float4 N(Z i):SV_Target{return float4(0,0,0,1);}
 
 /* glass facets: same shader of the game without vertex colour */
-float4 Y(Z i):SV_Target{float4 r=tn(t,i.u);float al=saturate(G[128].a);r=float4(r.rgb*G[128].rgb+G[129].rgb,r.a*al+G[129].a);return bl(r);}
+float4 Y(Z i):SV_Target{float4 r=tn(t,i.u);float al=saturate(G[128].a);r=float4(r.rgb*G[128].rgb+G[129].rgb,r.a*al+G[129].a);if(Gra>.5&&Ma1>0&&r.a<.95&&esZona(r.rgb)>.01)return zona(r,0);return bl(r);}
 /* ---- controller buttons and pointer, drawn as shapes ---- */
 struct B{float4 p:SV_Position;float2 u:TEXCOORD0;float4 c:COLOR0;nointerpolation float n:TEXCOORD1;float2 l:TEXCOORD2;};
 static const float4 rc[8]={float4(262,14,277,34),float4(349,14,361,34),float4(303,26,323,43),float4(320,21,335,42),float4(192,14,214,34),float4(214,14,236,34),float4(276,14,294,34),float4(494,0,512,18)};
@@ -146,6 +155,10 @@ float4 M(S i):SV_Target{
  float ha=ln(frac((p.x+p.y)*22)-.5,.10,.08);k=lerp(k,lerp(k*.62,k*.45,ha),(1-fo)*.75);
  if(Est<2.5){bool osc=Est>1.5;float2 h=mini?p*.5:i.p.xy/Ui*1.6;float3 S1=agua(h),T1=suelo(h,lu);k=lerp(S1,T1,smoothstep(.42,.58,A));float cer=(1-smoothstep(.02,.30,abs(A-.16)))*(1-smoothstep(.4,.6,A));k=lerp(k,S1*(osc?2.1:.78),cer*.45);k=lerp(k,osc?float3(.66,.62,.56):float3(.10,.10,.105),cos_*(osc?.80:.85));
   float nie=smoothstep(.12,.75,1-fo),h2=ln(frac((i.p.x+i.p.y)/Ui*46)-.5,.09,.10);k=lerp(k,k*lerp(.80,.62,h2),nie*(mini?.5:.7));k*=lados(i.p.xy);}
+ /* The game marks a region with its colour (v2 and 128), with a light towards white (133) and with an addition (49), in its own shader: the chart drew its two materials and none of that was seen */
+ if(!mini&&Ma1>0){float mc=max(col.r,max(col.g,col.b)),nc=min(col.r,min(col.g,col.b)),sc=smoothstep(.10,.45,(mc-nc)/max(mc,.02)),lz=saturate(G[133].x);float3 su=saturate(G[49].rgb);float lk=dot(k,float3(.3,.59,.11));
+  k*=1-.55*Ma3*(1-saturate(sc+lz));float3 hz_=max(col/max(mc,.02),.12);if(Ma1>1.01)hz_=lerp(hz_,colorZona(col),saturate(Ma1-1));k=lerp(k,hz_*(.22+lk*1.5),sc*.72*saturate(Ma1)*smoothstep(.42,.58,A));k=lerp(k,Est>1.5&&Est<2.5?float3(.86,.78,.60):float3(1,.97,.88),lz*.42*saturate(Ma1)*smoothstep(.42,.58,A));k+=su*.5*saturate(Ma1);
+  float fr=max(sc,lz)*cos_;k=lerp(k,lerp(hz_,1,.45),fr*Ma2);}
  float al=.96;
  if(mini){
   k=anillo(trazo(k,p,e),p,e);float lt=0;float3 cn=Est>2.5?float3(.62,.05,.05):float3(.50,.07,.07),cp=Est>2.5?float3(.90,.82,.63):Est>1.5?float3(.13,.13,.14):float3(.80,.77,.69);
@@ -163,7 +176,7 @@ float4 H(S i):SV_Target{float4 x=tn(t,i.u);x=float4(saturate(x.rgb),saturate(x.a
 /* health: crimson for the hull and Shay, gold for the crew. Each piece is .0465 wide and they start at -.668: until revision 31 this stopped at -.36, so the seventh piece of an upgraded bar stayed white */
 float3 barra(float3 c,float2 p){float2 q=float2((p.x-Ui*An*.5)/Ui,p.y/Ui);float en=step(-.74,q.x)*step(q.x,-.08)*step(.085,q.y)*step(q.y,.146)*smoothstep(.45,.7,min(c.r,min(c.g,c.b)));bool h=q.y<.1215;float s=saturate((q.y-(h?.097:.124))/.012);float3 a=h?lerp(float3(.90,.13,.10),float3(.56,.02,.04),s):lerp(float3(1,.86,.45),float3(.80,.53,.17),s);return lerp(c,cal(a),en);}
 float4 J(S i):SV_Target{float4 r=tn(t,i.u)*i.c*G[128]+G[129];return float4(barra(calido(r.rgb),i.p.xy),r.a);}
-float4 C(Z i):SV_Target{float4 r=t.Sample(s,i.u)*G[128]+G[129];float mr=length(mini_(i.p.xy));if(Jue>.5&&mr<1.25){r.a*=(1-smoothstep(.79,.82,mr))*.55;return r;}return float4(barra(calido(r.rgb),i.p.xy),r.a);}
+float4 C(Z i):SV_Target{float4 r=t.Sample(s,i.u)*G[128]+G[129];float mr=length(mini_(i.p.xy));if(Jue>.5&&mr<1.25){float k=esZona(r.rgb)*saturate(Ma1);float d_=1-smoothstep(.79,.82,mr);if(k>0){float4 z=zona(r,0);z.a*=d_;r.a*=d_*.55;return lerp(r,z,k);}r.a*=d_*.55;return r;}return float4(barra(calido(r.rgb),i.p.xy),r.a);}
 /* minimap sheet: the glass disc becomes the compass, the ship and the arrow keep their shape */
 float4 D(S i):SV_Target{float2 a=float2(i.u.x,1-i.u.y)*256;if((a.x>17&&a.x<133.5&&a.y<118)||(a.y>118&&a.x<208))return 0;float4 x=tn(t,i.u)*i.c*G[128]+G[129];float mr=length(mini_(i.p.xy));if(a.x<228&&mr<1.25)x.a*=(1-smoothstep(.79,.82,mr))*.7;return float4(x.rgb*(a.x>228?float3(1,.93,.74):1),x.a);}
 /* places without a map, like the training grounds: the game draws only its glass disc, and D hides it. The whole compass goes there, without letters: the game does not say where north is */
@@ -179,4 +192,4 @@ float4 L(S i):SV_Target{float w;t.GetDimensions(w,w);float a=saturate(tn(t,i.u).
  else if(k>0&&k<14&&(mx-mn)/max(mx,.02)<.45&&mx>.4)c=cal(PA[k]*mx*lerp(.86,1.1,saturate(a*a)));
  else{c=barra(v,i.p.xy);c=lerp(calido(v),c,any(c!=v));}
  return float4(c,a*i.c.a*G[128].a+G[129].a);}
-float4 I(S i):SV_Target{if(length(mini_(i.p.xy))<1.25&&Jue>.5)return 0;float a=t.Sample(s,i.u).g;return float4(barra(calido(saturate(i.c.rgb*G[128].rgb+G[129].rgb)),i.p.xy),a*i.c.a*G[128].a+G[129].a);}
+float4 I(S i):SV_Target{float mr=length(mini_(i.p.xy));float a=t.Sample(s,i.u).g;if(mr<1.25&&Jue>.5){float4 n=float4(saturate(i.c.rgb*G[128].rgb+G[129].rgb),a*i.c.a*G[128].a+G[129].a);float k=esZona(n.rgb)*saturate(Ma1);return k<=0?0:float4(colorZona(n.rgb),n.a*k*(1-smoothstep(.79,.82,mr)));}return float4(barra(calido(saturate(i.c.rgb*G[128].rgb+G[129].rgb)),i.p.xy),a*i.c.a*G[128].a+G[129].a);}

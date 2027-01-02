@@ -11,7 +11,10 @@
 | Hood | Auto, always up, always down, by hand or as the game. Each reason to put it on has its own switch: a fight, being seen, running, hiding, crouching, smoke, enemies near (off). Hood for more outfits |
 | Neckerchief | The same modes and reasons, together with the hood or on its own, and how long both wait before going down |
 | Morrigan | Can't sink, invisible ship, no headwind |
-| People | Bring allies (up to 6) or enemies (up to 8), enemy strength x1, x2 or x4, enemies nearby join you |
+| Ship look | Sails, figurehead and wheel of the Morrigan |
+| People | Bring allies (up to 6) or enemies (up to 8), their class, weapons, how many and how far, enemy strength x1, x2 or x4, enemies nearby join you |
+| Groups | Eight squads, which side they are on, orders for allies, whether allies can fall |
+| Eagle Vision, Map, Controller, Protection | [With pictures, in the guide](guide-r37.md) |
 | World | Weather, time of day, game speed, skip cutscenes, end the fight, lose the wanted level |
 | Travel | To the objective, your marker, your ship or back |
 | Resources | Money and materials, also with the pause menu open |
@@ -45,7 +48,7 @@ Before deleting this plugin, start the game once with `Enabled = 0`, or use opti
 
 In `plugins\AC-Rogue-Cheats.ini`, section `[Stance]`, or in the menu, in Settings and Hood.
 
-- A tap of the button (Circle or B at first) crouches. Crouched and still, a tap whistles and holding stands up; walking, a tap stands up. In a fight it has to be held for half a second. [How it works](crouching.md).
+- A tap of the button (Circle or B at first) crouches. Crouched and still, a tap whistles and holding stands up; walking, a tap stands up. In a fight the button is the game's: it defends. [How it works](crouching.md).
 - `Hold = 1` goes back to holding the button to crouch. `Whistle = 0` takes off the whistle.
 - `Crouch`: 0 Circle/B, 1 Cross/A, 2 Square/X, 3 a tap of L2/LT, 4 R2+R3, 5 none. `ScanCode` is the key, 29 is left Ctrl.
 - `Sight`: how hard it is to see you crouched. 0 as the game, 1 35% less, 2 60% less.

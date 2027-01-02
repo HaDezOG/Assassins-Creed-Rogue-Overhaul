@@ -6,8 +6,15 @@
 
 ## English
 
-| What | Status in revision 36 | Evidence |
+| What | Status in revision 37 | Evidence |
 | --- | --- | --- |
+| Everybody brought by the menu fought like a line soldier with sword and pistol | Corrected | Game, on 2 January: brutes with their axe on both sides, gunners with their musket. The log of the game gives each one his own class. The other characters, one by one: simulated |
+| The game closed on the way to the main menu, at `ACC.exe+919F7E`, with five people brought by the menu still around | Cause not confirmed | Once, in the menus of the game itself. In the next game, after **Everyone leaves**, it went back well. Until it is known, use it before leaving |
+| The look of the Morrigan | New | Game: sails, figureheads and wheels, changed from land with no restart. Not every one of them has been looked at |
+| DualSense without other programs | New | Game: by cable and by Bluetooth. Every press that was made reached the game |
+| No sound, or a loading that never ends, after plugging a DualSense by cable with the game open | Open | It is the sound engine of the game, when Windows finds a new sound card. Plug it in before opening the game |
+| The sword that a mission left without giving back, and up to five knives | New | Game, on 1 January |
+| DualShock 4, adaptive triggers in the game, mission zones on the map, Eagle Vision colours | New, pending | Simulated, or compared with the game's own shaders. The triggers were felt on a real DualSense with a test program |
 | The game closed two seconds after opening, at `ACC.exe+6E077C`, with the HDR of Windows and Auto HDR on | Corrected | Game: three closes in a row before, and none in four sessions at 4K after it, one of 1 h 26 min. The log says that Direct3D refused the picture twice in each one, and that the game went on. If the colours look odd to you with HDR, tell us |
 | On Steam, the dark Templar map doesn't show, and the colours of the resources in the menu don't match the rest (one report) | Open | The map works on our PC and it hasn't been repeated. We need the `AC-Rogue-Menu-Background.log` of a game where it happens |
 | Your own keys and buttons for the hood and the neckerchief | New | Game, on 31 December: H and J worked, new keys were chosen in the menu and answered at once. The menu also took a button of the controller. Simulated: holding the D-pad, the wheel and the buttons of the mouse, and two or three buttons together |

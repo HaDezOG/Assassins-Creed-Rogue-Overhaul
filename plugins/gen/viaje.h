@@ -71,7 +71,8 @@ static int puesta(Q h) { return ((int (*)(Q))(*(Q **)h)[0x6f8 / 8])(h) != 1; } /
 /* The game's own gesture, with the hands. It only starts it when he stands still or walks: here it's started right away, and the hood changes when the hands get there instead of waiting for the end */
 static struct { ULONGLONG t; int si, f; } gesto; static int CUANDO = 1300; /* only if something cut the gesture short */
 static int empieza(Q h, int si); /* starts the gesture; 0 if he can't this instant */
-static int ponCap(Q h, int si, int ya) { Q g = 0, y = h - 0x1f0, v; if (!*(volatile B *)(h + 0x155)) { *(volatile B *)(h + 0x155) = 1; nota("Hood unlocked for this outfit"); }
+static Q capMia; /* the body the mod put the hood on, 0 when it was not the mod */
+static int ponCap(Q h, int si, int ya) { Q g = 0, y = h - 0x1f0, v; capMia = si ? h : 0; if (!*(volatile B *)(h + 0x155)) { *(volatile B *)(h + 0x155) = 1; nota("Hood unlocked for this outfit"); }
   (void)g; (void)y; (void)v; if (!ya) { int f = empieza(h, si); if (f < 0) return 0; gesto.t = GetTickCount64(); gesto.si = si; gesto.f = f; return 1; }
   gesto.t = 0; return ((B (*)(Q, B, B, B))(*(Q **)h)[(si ? 0x710 : 0x708) / 8])(h, 1, 1, 0); }
 static int empieza(Q h, int si) { Q g = 0, y = h - 0x1f0, v, o = 0, l = 0; int fue; if (leeq(y, &v) && v) g = ((Q (*)(Q, int))(*(Q **)y)[0x90 / 8])(y, 0x4b); if (!g) return -1; /* in the air: later */
@@ -85,6 +86,7 @@ static int sinCapucha(void); /* the looks of somebody who has no hood: nothing t
 static void sigueGesto(Q c) { Q h; static ULONGLONG tr; if (gesto.t && !gesto.f && GetTickCount64() - tr > 60 && (h = cap(c))) { tr = GetTickCount64(); gesto.f = empieza(h, gesto.si); if (gesto.f < 0) gesto.f = 0; if (gesto.f) gesto.t = tr; } if (!gesto.t || (int)(GetTickCount64() - gesto.t) < CUANDO) return; gesto.t = 0; if ((h = cap(c)) && puesta(h) != gesto.si) ((B (*)(Q, B, B, B))(*(Q **)h)[(gesto.si ? 0x710 : 0x708) / 8])(h, 1, 1, 0); }
 static int cine(int);
 static volatile int mano; /* by hand. 1: put on, stays on until it's taken off by hand. 2: taken off, stays off until there's a new reason to put it on */
+static ULONGLONG manoT; static volatile LONG manoS = 60; /* seconds that what he did by hand rules over the rules, when they are on. 0: until he changes it. Until the R36 it was always 0: one press in the wheel and the hood was nailed for the whole session (1 January 2027) */
 static int escondido(Q c); static volatile LONG agachado; /* by hand: see sigilo.h */
 #ifdef LAB
 static int labAuto;
@@ -108,12 +110,15 @@ static void cuidaCap(Q c) { static ULONGLONG tl, tMal, tGesto; static int antesQ
 #ifdef LAB
   if (!labAuto) return; /* the lab moves it by hand */
 #endif
-  tl = t; if (!(h = cap(c))) return; esc = cine(0) > 0; trig = moCuales(t, MO_CAP);
+  tl = t; if (!(h = cap(c))) return; esc = cine(0) > 0; trig = moCuales(t, MO_CAP); if (capMia && (capMia != h || (!puesta(h) && !gesto.t))) capMia = 0;
 #define HACE(x, ms) (x && t - x < ms)
   /* Always on means always: with the switch for scenes, going aboard took it down and put it back with his hands (reported by BigJubs) */
   if (esc && !quiero[T_CCIN] && capucha != 2 && escTarda()) return; /* down when it begins; after that the scene decides */
+  /* A scene, or the story has his hands: he looks as the story says. Only the hood the mod had put on goes down; one that the game itself put on is left alone. What he chose is kept, and comes back when he can really be played again */
+  if (proV[PV_ROPA] && esc && !quiero[T_CCIN] && capucha != 2) { if (gesto.t && gesto.si) { gesto.t = 0; capMia = h; } if (!capMia) return; }
+  else if (!esc && (proNo[PR_CAPA] || (!mano && proV[PV_ROPA] && proV[PV_MISION] && proF.sabe > 0 && !(proF.deja & PP_ARMAS) && !puesta(h) /* wounded, or among people without his weapons: nothing is put on him */))) return;
   q = esc ? quiero[T_CCIN] || capucha == 2 : capucha == 4 ? mano == 1 : capucha != 1 ? capucha == 2 : ((Q (*)(Q))D(92))(objeto) ? quiero[T_CTIM] : trig; q = q != 0;
-  if (mano == 2 && q && !antesQ) mano = 0; antesQ = q; if (mano && !esc) q = mano == 1; /* in a scene only its own switch counts */ if (gesto.t || puesta(h) == q) { tMal = 0; return; }
+  if (mano == 2 && q && !antesQ) mano = 0; if (mano && capucha == 1 && manoS && manoT && t - manoT > (ULONGLONG)manoS * 1000) { mano = 0; nota("Hood: what was done by hand ends after %ld s, the rules go on", manoS); } antesQ = q; if (mano && !esc) q = mano == 1; /* in a scene only its own switch counts */ if (gesto.t || puesta(h) == q) { tMal = 0; return; }
   /* Seen in the game: he ran, stopped to aim, and in the middle of it his hands went to the hood; and with short runs, up and down every second. While he aims, and a moment after, his hands stay on the weapon;
      and it never goes down right after going up. Crouching always puts it on at once, and so does whatever is done by hand */
   if (!mano && !esc && !(q && agachado) && (HACE(tApunta, 1500) || (!q && HACE(tGesto, 4000)))) return; tGesto = t;

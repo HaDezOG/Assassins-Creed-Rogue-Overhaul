@@ -19,7 +19,7 @@ int main(void) { static const Q IDS_[16] = { 1055499200ull, 60039333567ull, BARB
  cineDura = 12; corre(50, 1); assert(enCine() && !vis(PAN_SI) && vis(PAN_NO)); puts("ok la panoleta cae en el primer instante de la escena");
  arriba = 0; pon_(CAP_SI, 0); pon_(CAP_NO, 1); pon_(PELO_CORTO, 0); corre(200, 1); assert(vis(PELO_BAJO) == 1 && !vis(PELO_ALTO)); puts("ok el pelo vuelve a ser el suyo con la capucha abajo"); assert(vis(BARBA_J) && vis(1) && vis(PELO_CORTO)); assert(enCineLargo() && velPuesta() == 1);
  pon_(PAN_SI, 1); corre(100, 1); assert(!vis(PAN_SI)); puts("ok si el juego la vuelve a ensenar, otra vez fuera");
- corre(3000, 1); corre(150, 0); assert(enCine()); corre(500, 1); assert(enCine()); puts("ok dos escenas seguidas son una");
+ corre(3000, 1); corre(150, 0); assert(enCine()); corre(500, 1); assert(enCine()); corre(500, 0); assert(enCine() && esc_.fase == ES_SALE); corre(500, 1); assert(enCine() && esc_.tr > esc_.t0 && T - esc_.tr <= 500); puts("ok dos escenas seguidas son una, y la segunda vuelve a quitar lo que haya vuelto");
  corre(700, 0); assert(enCine() || esc_.fase == ES_JUEGO); corre(400, 0); assert(!enCine() && vis(PAN_SI) && !vis(PAN_NO)); puts("ok al acabar, la panoleta vuelve a donde el juego la tiene");
  /* the scene of a gas mission: the mask is the game's, not ours */
  panPuse = 0; corre(1000, 0); corre(500, 1); assert(vis(PAN_SI)); corre(1500, 0); puts("ok la mascara que pone la mision no se toca");

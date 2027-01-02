@@ -21,6 +21,7 @@
 119 RCDATA "../payload/plugins/Backgrounds/Arctic-Templar-Expedition.jpg"
 120 RCDATA "../payload/plugins/Backgrounds/Templar-Crimson.jpg"
 121 RCDATA "../payload/plugins/AC-Rogue-Compatibility.asi"
+122 RCDATA "../payload/plugins/AC-Rogue-Controller.ini"
 200 RCDATA "simbolo.png"
 201 RCDATA "github.png"
 202 RCDATA "nexusmods.png"
