@@ -25,7 +25,7 @@ for x in sorted(glob.glob(sys.argv[1]+'/v*.exe'),key=lambda p:int(re.search(r'-r
     for k in b:
         if k.endswith('.ini') and k in c and k.startswith('plugins/A'):
             p,q=lee(b[k]),lee(c[k]); per+=[(k.split('/')[-1],*z,p[z],q.get(z)) for z in p if z in q and p[z]!=q[z]]
-    ck(f'{v}: conserva cada ajuste que existe en las dos',not per) or (per and print('      ',per[:6])); ck(f'{v}: lo de otros y la imagen propia, intactos',all(c.get(k)==b[k] for k in('plugins/OtroMod.asi','plugins/OtroMod.ini','scripts/ajeno.asi','plugins/AC-Rogue-Menu-Background.jpg','ACC.exe'))); ck(f'{v}: sin Sharp Textures',not any('Sharp' in k for k in c))
+    ck(f'{v}: conserva cada ajuste que existe en las dos',not per) or (per and print('      ',per[:6])); ck(f'{v}: lo de otros y la imagen propia, intactos',all(c.get(k)==b[k] for k in('plugins/OtroMod.asi','plugins/OtroMod.ini','scripts/ajeno.asi','plugins/AC-Rogue-Menu-Background.jpg','ACC.exe'))); ck(f'{v}: sin Sharp Textures ni el puntero, que estaba',not any('Sharp' in k or 'Menu-Pointer' in k for k in c) and 'plugins/AC-Rogue-Menu-Pointer.asi' in b and 'menu pointer is temporarily' in m and len(glob.glob(R+'/_RogueOverhaul_backup/*/plugins/AC-Rogue-Menu-Pointer.asi.bak'))==1)
     d=snap(); run('install'); ck(f'{v}: repetir no cambia nada',snap()==d); put('plugins/AC-Rogue-Cheats.asi','roto'); r,_=run('repair'); ck(f'{v}: reparar la arregla y guarda los ajustes',r==0 and snap()==d)
     for _ in range(6):
         if snap()==b: break

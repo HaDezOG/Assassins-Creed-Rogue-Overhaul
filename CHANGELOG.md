@@ -28,6 +28,10 @@
 - Long explanations use several lines
 - Fast start is no longer ticked as it comes: the opening videos of the game stay. Uninstalling always gives them back
 
+**Withdrawn for now**
+- The menu pointer (`AC-Rogue-Menu-Pointer.asi`), while it is reviewed. Nexus Mods held the three files of R37 that carried it, and it is the only part those three have and the others don't. No package and no launcher carries it. The menus use the cursor of the game, and its Templar drawing stays. Its source is still in [`puntero.c`](puntero.c). [Details](ANTIVIRUS.md)
+- If you had it, **Update** or **Repair** in the launcher moves it to `_RogueOverhaul_backup`, only if it is one of the three we published, and tells you. By hand, delete it and its `.ini` from `plugins`
+
 ## 2.11.9 R36 (31 December 2026)
 
 Only the launcher and the packages change. The plugins are the same files as in R35.

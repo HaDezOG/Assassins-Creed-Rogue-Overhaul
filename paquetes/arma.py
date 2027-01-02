@@ -4,11 +4,11 @@ python3 paquetes/arma.py folder-with-AC-Rogue-Templar-Outfit out-folder"""
 import sys, zipfile, hashlib, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent; P = R/'payload'; leeme = R/'paquetes/LEEME.txt'; traje, sale = map(pathlib.Path, sys.argv[1:3]); V = '2.12.0-r37'
 BASE = ['AC-Rogue-Compatibility.asi', 'AC-Rogue-Cheats.asi', 'AC-Rogue-Menu-Background.asi', 'AC-Rogue-Menu-Background.ini', 'AC-Rogue-Menu-Background-Story.jpg', 'AC.Rogue.PatchFix.asi', 'AC.Rogue.PatchFix.ini']
-MAS = ['AC-Rogue-Controller.asi', 'AC-Rogue-Controller.ini', 'AC-Rogue-Menu-Pointer.asi', 'AC-Rogue-Menu-Pointer.ini']
+MAS = ['AC-Rogue-Controller.asi', 'AC-Rogue-Controller.ini']
 LLEVA = {1: 'FPS-Ultrawide-HUD-Maps-DebugMenu', 2: 'Light-Controller-RedBlades-Characters-Crouch-Whistle', 3: 'Standard-ClimbAnything-TemplarOutfit'}
 ED = {
  1: ('Light', BASE, dict(Enabled=0, Whistle=0, Label=0, RedBlades=0, HoodCrouch=0), 0, 'LIGHT: frame rate, widescreen and ultrawide, map, HUD, menus and the debug menu. No crouching, no whistle, no characters.', 'LIGHT: FPS, pantalla ancha y ultrawide, mapa, HUD, menús y el menú debug. Sin agacharse, sin silbido y sin personajes.'),
- 2: ('Standard', BASE + MAS, {}, 0, 'STANDARD: everything in Light, plus controller buttons, Templar pointer, red blades, characters, crouching and the whistle.', 'STANDARD: todo lo de Light, más botones del mando, puntero templario, espadas rojas, personajes, agacharse y silbar.'),
+ 2: ('Standard', BASE + MAS, {}, 0, 'STANDARD: everything in Light, plus controller buttons, red blades, characters, crouching and the whistle.', 'STANDARD: todo lo de Light, más botones del mando, espadas rojas, personajes, agacharse y silbar.'),
  3: ('Experimental', BASE + MAS, {}, 1, 'EXPERIMENTAL: everything in Standard, plus climbing anything and the Templar outfit (off until you turn it on). It is still being tested: use it if you want the newest things and can put up with a fault.', 'EXPERIMENTAL: todo lo de Standard, más escalar cualquier cosa y el traje templario (apagado hasta que lo enciendas). Sigue en pruebas: úsala si quieres lo más nuevo y no te importa encontrar algún fallo.')}
 def ini(n, cambia, trepa):
     out = []

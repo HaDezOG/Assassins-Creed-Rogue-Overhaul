@@ -18,8 +18,8 @@ pay=lambda p:open(PAY+'/'+p,'rb').read()
 def ck(n,c):
     global bad; print(('ok    ' if c else 'FALLA ')+n); bad+=not c
 def states(): return [l.split(' ')[0] for l in run('status')[1].splitlines()[:8]]
-ASI=['AC-Rogue-Cheats','AC-Rogue-Menu-Background','AC-Rogue-Menu-Pointer','AC-Rogue-Controller','AC.Rogue.PatchFix']
-DLL='dinput8.dll'; TODO=['0']*4+['2']+['0']*3 # la quinta es Sharp Textures, retirada: nunca se instala
+ASI=['AC-Rogue-Cheats','AC-Rogue-Menu-Background','AC-Rogue-Controller','AC.Rogue.PatchFix']
+DLL='dinput8.dll'; TODO=['0']*3+['2']*2+['0']*3 # la cuarta y la quinta son el puntero y Sharp Textures, retirados: nunca se instalan
 new(); a=snap(); ck('vacio: nada instalado',states()==['2']*7+['0'])
 r,_=run('install'); b=snap(); ck('instala todo',r==0 and states()==TODO and all(b['plugins/%s.asi'%x]==pay('plugins/%s.asi'%x) for x in ASI) and b[DLL]==pay(DLL))
 r,m=run('install'); ck('repetir no cambia nada',r==0 and snap()==b and 'nothing' in m and len(os.listdir(R+'/_RogueOverhaul_backup'))==1)
@@ -32,7 +32,7 @@ r,_=run('extra','/file:plugins\\OptiPatcher.asi.ro-off'); ck('lo vuelve a activa
 [run('undo') for _ in range(3)]; ck('deshacer tres veces vuelve al inicio',snap()==a)
 run('install'); put('plugins/AC-Rogue-Controller.asi','roto'); r,_=run('repair'); b=snap(); ck('reparar arregla y conserva ajustes',r==0 and states()==TODO and b['plugins/AC-Rogue-Cheats.ini']==a['plugins/AC-Rogue-Cheats.ini'])
 r,_=run('repair','/reset'); ck('reparar no toca la imagen propia',snap()['plugins/AC-Rogue-Menu-Background.jpg']==b'mine'); ck('reparar con ajustes de fabrica',snap()['plugins/AC-Rogue-Cheats.ini']==pay('plugins/AC-Rogue-Cheats.ini'))
-r,_=run('uninstall','/parts:32'); s=states(); ck('quita solo una parte',s==['0','0','0','0','2','2','0','0'])
+r,_=run('uninstall','/parts:32'); s=states(); ck('quita solo una parte',s==['0','0','0','2','2','2','0','0'])
 r,_=run('uninstall'); b=snap(); ck('desinstala y deja el cargador para el plugin ajeno',r==0 and DLL in b and not any(k.endswith('.asi') and 'Rogue' in k for k in b) and 'plugins/AC-Rogue-Menu-Background.jpg' in b)
 new(); a=snap(); run('install'); r,_=run('uninstall'); ck('desinstalar todo deja el juego original',snap()==a and not os.path.exists(R+'/plugins'))
 new(); put(DLL,b'MZ'+b'\0'*58+(64).to_bytes(4,'little')+b'PE\0\0'+(0x8664).to_bytes(2,'little')+b'\0'*600); a=snap(); run('install'); b=snap(); ck('encadena un dinput8 de otro mod',b.get('dinput8Hooked.dll')==a[DLL] and b[DLL]==pay(DLL)); run('uninstall'); ck('y lo devuelve al quitar',snap()==a)
@@ -40,8 +40,8 @@ new(); put(DLL,b'MZ'+b'\0'*58+(64).to_bytes(4,'little')+b'PE\0\0'+(0x14c).to_byt
 new(); put(DLL,b'MZ'+b'\0'*58+(64).to_bytes(4,'little')+b'PE\0\0'+(0x8664).to_bytes(2,'little')+b'\0'*600+'Ultimate ASI Loader'.encode('utf-16le')); a=snap(); s=states()[0]; run('install'); ck('conserva otro cargador compatible',s=='3' and snap()[DLL]==a[DLL])
 new(); put('plugins/AC-Rogue-Templar-Outfit.asi','t'); put('plugins/AC-Rogue-Templar-Outfit.ini','[Outfit]\r\nEnabled = 1\r\n'); r,m=run('extra','/file:plugins\\AC-Rogue-Templar-Outfit.asi'); b=snap(); ck('traje: primero lo apaga y conserva el plugin',b'Enabled = 0' in b['plugins/AC-Rogue-Templar-Outfit.ini'] and 'plugins/AC-Rogue-Templar-Outfit.asi' in b and 'outfit' in m); run('extra','/file:plugins\\AC-Rogue-Templar-Outfit.asi'); ck('traje: despues lo desactiva','plugins/AC-Rogue-Templar-Outfit.asi.ro-off' in snap())
 new(); put('plugins/.owner16','abc'); a=snap(); r,_=run('install'); ck('no toca una sesion pendiente del lanzador RC',r==2 and snap()==a)
-new(); os.makedirs(R+'/plugins/AC-Rogue-Menu-Pointer.asi/x'); a=snap(); r,m=run('install'); ck('fallo a mitad: todo vuelve (carpeta con nombre de archivo)',(r==1 and snap()==a) or states()==TODO); print('      codigo',r)
-new(); put('plugins/AC-Rogue-Menu-Pointer.asi','viejo'); os.makedirs(R+'/plugins/AC-Rogue-Controller.asi.ro-new'); a=snap(); r,_=run('install'); ck('fallo real a mitad: vuelve todo atras',r==1 and snap()==a)
+new(); os.makedirs(R+'/plugins/AC.Rogue.PatchFix.asi/x'); a=snap(); r,m=run('install'); ck('fallo a mitad: todo vuelve (carpeta con nombre de archivo)',(r==1 and snap()==a) or states()==TODO); print('      codigo',r)
+new(); put('plugins/AC-Rogue-Menu-Background.asi','viejo'); os.makedirs(R+'/plugins/AC-Rogue-Controller.asi.ro-new'); a=snap(); r,_=run('install'); ck('fallo real a mitad: vuelve todo atras',r==1 and snap()==a)
 new(); os.remove(R+'/DataPC_RiverValley.forge'); ck('rechaza una carpeta que no es Rogue',run('install')[0]==2)
 new(); shutil.copy('/usr/lib/x86_64-linux-gnu/wine/x86_64-windows/notepad.exe',R+'/ACC.exe'); p=subprocess.Popen(['wine',R+'/ACC.exe'],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(5); a=snap(); r,_=run('install'); ck('se niega con el juego abierto',r==2 and snap()==a); subprocess.run(['wine','taskkill','/f','/im','ACC.exe'],env=env,capture_output=True)
 put('plugins/AC-Rogue-Cheats.log','17:07:09 Another version17:07:09 Rogue Debug Menu 2.11.3\nC:\\users\\root\\x\n'); r,m=run('report'); ck('informe: doble inicio y rutas ocultas','looks mixed' in m and '/ro test' not in m and 'ro test' not in m); open('/tmp/informe.txt','w').write(m)
@@ -169,4 +169,20 @@ import re as _r
 for f in fs: d=open(f,'rb').read(); e='utf-16le' if b'\0' in d else 'latin-1'; open(f,'wb').write(_r.sub(r'Parts=\d+','Parts=127',d.decode(e)).encode(e))
 r=run('heal'); ck('retirada: el perfil de la r35 la pedia (Parts=127) y no vuelve',len(fs)>0 and r==(0,'') and lim())
 new(); run('install'); put(Sh+'.asi','r35'); run('uninstall'); ck('retirada: desinstalar se lleva la copia',not any('.asi' in k for k in snap()))
+# El puntero de los menus, retirado en la r37: se aparta solo si es uno de los nuestros, por su huella
+Pu='plugins/AC-Rogue-Menu-Pointer'; hist=[]
+for c,f in (('85c2299','payload/plugins/'),('0f8c37a',''),('6fb0422','')):
+    o=next((o for d in (here+'/..',here+'/../../assassins-creed-rogue-overhaul') for o in [sp.run(['git','-C',d,'show',c+':'+f+'AC-Rogue-Menu-Pointer.asi'],capture_output=True).stdout] if o),b''); hist.append(o)
+ck('puntero: estan los tres que publicamos',[hashlib.sha256(o).hexdigest()[:8] for o in hist]==['4ecd9de7','bac634fd','c021a9bd']); sinP=lambda:not any('Menu-Pointer' in k for k in snap())
+new(); run('install'); run('repair'); run('repair','/reset'); run('install','/parts:255'); run('repair','/parts:8'); ck('puntero: ningun camino lo pone',sinP() and states()==TODO)
+ck('puntero: tampoco viaja dentro del launcher',all(o[k:k+2048] not in open(X,'rb').read() for o in hist for k in range(2048,20480,2048)) and 'Menu pointer for Assassin'.encode('utf-16le') not in open(X,'rb').read())
+for i,o in enumerate(hist):
+    for q in ('install','repair'):
+        new(); run('install'); b=snap(); put(Pu+'.asi',o); put(Pu+'.ini','[Pointer]\nSpeed = 2\n'); put(Pu+'.log','x'); a=snap(); s_=states(); r,m=run(q); bk=[f for f in glob.glob(R+'/_RogueOverhaul_backup/*/plugins/*Menu-Pointer.asi.bak')]; ck('puntero %d: %s lo aparta al respaldo, lo dice y deja lo demas igual'%(i+1,q),s_[3]=='1' and r==0 and 'menu pointer is temporarily withdrawn' in m and snap()==b and states()==TODO and len(bk)==1 and open(bk[0],'rb').read()==o); r,_=run('undo'); ck('  y Deshacer lo devuelve entero',r==0 and snap()==a)
+new(); run('install'); put(Pu+'.asi.ro-off',hist[0]); run('install'); ck('puntero: tambien si estaba apagado',sinP())
+new(); run('install'); put(Pu+'.asi',b'MZ de otro autor'); put(Pu+'.ini','a=1'); b=snap(); r,m=run('install'); r2,_=run('repair'); run('uninstall'); c=snap(); ck('puntero: uno con otra huella no se toca, ni sus ajustes','pointer' not in m and b[Pu+'.asi']==c.get(Pu+'.asi') and c.get(Pu+'.ini')==b'a=1' and states()[3]=='2')
+new(); run('install'); put(Pu+'.asi',hist[0]); put(Sh+'.asi','r35'); r,m=run('install'); ck('puntero: con las texturas a la vez, se dicen los dos',r==0 and 'Sharp Textures is' in m and 'menu pointer is' in m and sinP() and lim())
+new(); run('install'); a=run('install'); ck('puntero: si no estaba, no se nombra','pointer' not in a[1])
+new(); run('install'); put(Pu+'.asi',hist[0]); put(Pu+'.ini','x'); os.remove(R+'/plugins/AC-Rogue-Controller.asi'); r=run('heal'); ck('puntero: antes de jugar repone lo demas y lo aparta',r[0]==0 and sinP() and states()==TODO)
+new(); run('install'); put(Pu+'.asi',hist[0]); run('uninstall'); ck('puntero: desinstalar se lleva la copia',not any('.asi' in k for k in snap()))
 print('Fallos:',bad); sys.exit(bad)

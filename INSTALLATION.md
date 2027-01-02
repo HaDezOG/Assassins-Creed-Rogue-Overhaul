@@ -19,7 +19,7 @@ You can do all of it [with a controller](CONTROLS.md#the-launcher).
 ## Updating
 
 - **With the launcher, from any version:** press **Update**. Your settings stay.
-- **By hand, from R30 to R36:** close the game, extract `Rogue-Overhaul-R37-Update.zip` and copy what is inside next to `ACC.exe`, replacing. It has no settings files, so yours are kept.
+- **By hand, from R30 to R36:** close the game, extract `Rogue-Overhaul-R37-Update.zip` and copy what is inside next to `ACC.exe`, replacing. It has no settings files, so yours are kept. Then delete `AC-Rogue-Menu-Pointer.asi`, `AC-Rogue-Sharp-Textures.asi` and their `.ini` from `plugins`, if they are there.
 - **By hand, from an older version:** delete first the files of `plugins` that start with `AC-Rogue` or `AC.Rogue`, and use the Manual package. If you had the Templar outfit on, set `Enabled = 0` in its `.ini` and start the game once before deleting it.
 
 Don't open the launcher of an older revision afterwards: it may put its own files back.
@@ -47,7 +47,7 @@ Each release has `SHA256SUMS.txt`, and each package has a `MANIFEST.json` with t
 
 **Actualizar**
 - Con el launcher, desde cualquier versión: **Actualizar**. Tus ajustes se quedan.
-- A mano, desde la R30 a la R36: copia encima `Rogue-Overhaul-R37-Update.zip`. No trae ajustes, así que los tuyos se conservan.
+- A mano, desde la R30 a la R36: copia encima `Rogue-Overhaul-R37-Update.zip`. No trae ajustes, así que los tuyos se conservan. Después borra de `plugins`, si están, `AC-Rogue-Menu-Pointer.asi`, `AC-Rogue-Sharp-Textures.asi` y sus `.ini`.
 - A mano, desde una anterior: borra antes los archivos de `plugins` que empiezan por `AC-Rogue` o `AC.Rogue` y usa el paquete Manual. Si tenías el traje templario, pon `Enabled = 0` en su `.ini` y abre el juego una vez antes de borrarlo.
 
 Después no abras el launcher de una revisión anterior: puede volver a poner sus archivos.

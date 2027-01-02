@@ -88,6 +88,7 @@ Most of this update was asked for by players on Nexus Mods.
 - **Up to five throwing knives** instead of one. Each one is still picked up as always.
 - **The game goes first.** In fights, scenes, lessons and when Shay is wounded, the buttons, the hood and the weapons are the game's.
 - **Adaptive triggers** on the DualSense by cable, off until you turn them on.
+- **The menu pointer is withdrawn for now**, while it is reviewed. The menus use the cursor of the game, and the launcher moves the old one to the backup. [Details](ANTIVIRUS.md)
 
 **[Guide to the new pages, with pictures](docs/guide-r37.md)**
 
@@ -283,7 +284,7 @@ The launcher too, with the buttons drawn at the bottom, in a window or full scre
 
 ## Rogue Overhaul Launcher
 
-<p align="center"><img src="docs/launcher.gif" alt="The launcher moving: install, see the mods and switch them on" width="860"></p>
+<p align="center"><img src="docs/launcher-en.png" alt="The launcher of R37 with everything installed" width="860"></p>
 
 One file, [`RogueOverhaul-Setup.exe`](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases). It installs on a clean copy, updates 2.11.3 and older keeping your settings, and you play from it.
 
@@ -445,7 +446,7 @@ After verifying the files, open the launcher again: it shows whether anything ha
 
 ### If something fails
 
-- **Your antivirus takes a file away:** [what the engines say about each file, and how to check it](ANTIVIRUS.md). `AC-Rogue-Sharp-Textures.asi` is withdrawn for now.
+- **Your antivirus takes a file away:** [what the engines say about each file, and how to check it](ANTIVIRUS.md). `AC-Rogue-Sharp-Textures.asi` and `AC-Rogue-Menu-Pointer.asi` are withdrawn for now.
 - **Other mods with `.asi` files:** one `dinput8.dll` is enough for all. Use the one of this download.
 - **A menu looks wrong in ultrawide:** `WidescreenMenus=false` in `plugins\AC.Rogue.PatchFix.ini`.
 - **Anything else:** [open an issue](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues) with the `.log` files of `plugins`.

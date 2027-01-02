@@ -104,7 +104,8 @@ La animación del juego va a 1,4 m/s, se le diga la velocidad que se le diga. As
 | --- | --- | --- |
 | Launcher e instalador | `RogueOverhaul-Setup.exe` | [`launcher/`](../launcher) |
 | Menú debug | `AC-Rogue-Cheats.asi` | [`plugins/gen/`](../plugins/gen) |
-| Mapa, HUD y menús | `AC-Rogue-Menu-Background.asi`<br>`AC-Rogue-Menu-Pointer.asi` | [`plugins/fondo/`](../plugins/fondo), [`puntero.c`](../puntero.c) |
+| Mapa, HUD y menús | `AC-Rogue-Menu-Background.asi` | [`plugins/fondo/`](../plugins/fondo) |
+| Puntero de los menús, retirado por ahora | `AC-Rogue-Menu-Pointer.asi` | [`puntero.c`](../puntero.c) |
 | Trajes templarios | `AC-Rogue-Templar-Outfit.asi` | [`traje/`](../traje) |
 | Pantalla ancha y FPS | `AC.Rogue.PatchFix.asi` | [PatchFix](https://github.com/playday3008/PatchFix) + [nuestro cambio](../menus-panoramicos.patch) |
 | Texturas nítidas, retiradas por ahora | `AC-Rogue-Sharp-Textures.asi` | [`nitidez.c`](../nitidez.c) |

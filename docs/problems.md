@@ -44,12 +44,14 @@
 | 16:9, 16:10, 32:9, other cards, Windows 10, Switch Pro | Simulated or pending | Only played at 2560x1080 on Windows 11, with DualSense and Xbox controllers |
 | Climbing anything, the Templar outfit | Experimental | |
 | `AC-Rogue-Sharp-Textures.asi`: 16 of 65 engines flag it, and Nexus Mods put its file in quarantine | Withdrawn in R36 | [What it does, and why](../ANTIVIRUS.md). No download carries it, and the launcher no longer installs it: simulated. The rest works without it |
+| `AC-Rogue-Menu-Pointer.asi`: Nexus Mods held the three files of R37 that carried it | Withdrawn in R37 | [What we know](../ANTIVIRUS.md). The menus use the cursor of the game, so on a wide screen the arrow and what it selects can be a few pixels apart, and the Windows cursor can show too. The launcher moves the old one to the backup: simulated |
 
 ## Español
 
 | Qué | Estado en la revisión 36 | Prueba |
 | --- | --- | --- |
 | `AC-Rogue-Sharp-Textures.asi`: lo marcan 16 de 65 motores, y Nexus Mods puso su archivo en cuarentena | Retirado en la R36 | [Qué hace y por qué](../ANTIVIRUS.md#español). Ninguna descarga lo lleva, y el launcher ya no lo instala: simulado. Lo demás funciona sin él |
+| `AC-Rogue-Menu-Pointer.asi`: Nexus Mods retuvo los tres archivos de la R37 que lo llevaban | Retirado en la R37 | [Lo que sabemos](../ANTIVIRUS.md#español). Los menús usan el cursor del juego: en pantalla ancha, la flecha y lo que elige pueden quedar a unos píxeles, y puede verse también el cursor de Windows. El launcher aparta el antiguo al respaldo: simulado |
 | El juego se cerraba a los dos segundos de abrirlo, en `ACC.exe+6E077C`, con el HDR y el HDR automático de Windows | Corregido | En el juego: tres cierres seguidos antes, y ninguno en cuatro sesiones a 4K después, una de 1 h 26 min. El registro dice que Direct3D negó la imagen dos veces en cada una y que el juego siguió. Si con HDR ves raros los colores, cuéntalo |
 | En Steam no sale el mapa templario oscuro, y los colores de los recursos del menú no casan (un informe) | Abierto | En nuestro PC el mapa funciona y no se ha podido repetir. Hace falta el `AC-Rogue-Menu-Background.log` de una partida donde pase |
 | Tus teclas y botones para la capucha y la pañoleta | Nuevo | Juego, el 31 de diciembre: H y J funcionaron, y las teclas nuevas elegidas en el menú respondieron al momento. El menú también tomó un botón del mando. Simulado: mantener la cruceta, la rueda y los botones del ratón, y dos o tres botones a la vez |

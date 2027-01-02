@@ -88,6 +88,7 @@ Casi todo lo de esta actualización lo pidieron jugadores en Nexus Mods.
 - **Hasta cinco cuchillos arrojadizos** en lugar de uno. Cada uno se consigue como siempre.
 - **El juego va primero.** En peleas, cinemáticas, tutoriales y cuando Shay está herido, los botones, la capucha y las armas son del juego.
 - **Gatillos adaptativos** en el DualSense por cable, apagados hasta que los actives.
+- **El puntero de los menús está retirado por ahora**, mientras lo revisan. Los menús usan el cursor del juego, y el launcher aparta el antiguo al respaldo. [Detalles](ANTIVIRUS.md#español)
 
 **[Guía de las páginas nuevas, con imágenes](docs/guide-r37.md#español)**
 
@@ -283,7 +284,7 @@ El launcher también, con los botones dibujados abajo, en ventana o a pantalla c
 
 ## El launcher de Rogue Overhaul
 
-<p align="center"><img src="docs/launcher.gif" alt="El launcher en movimiento: instalar, ver los mods y encenderlos" width="860"></p>
+<p align="center"><img src="docs/launcher-es.png" alt="El launcher de la R37 con todo instalado" width="860"></p>
 
 Un solo archivo, [`RogueOverhaul-Setup.exe`](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/releases). Instala en una copia limpia, pone al día la 2.11.3 y anteriores conservando tus ajustes, y desde él se juega.
 
@@ -445,7 +446,7 @@ Después de verificar los archivos, abre otra vez el launcher: verás si hay que
 
 ### Si algo falla
 
-- **Tu antivirus se lleva un archivo:** [qué dicen los motores de cada uno y cómo comprobarlo](ANTIVIRUS.md#español). `AC-Rogue-Sharp-Textures.asi` está retirado por ahora.
+- **Tu antivirus se lleva un archivo:** [qué dicen los motores de cada uno y cómo comprobarlo](ANTIVIRUS.md#español). `AC-Rogue-Sharp-Textures.asi` y `AC-Rogue-Menu-Pointer.asi` están retirados por ahora.
 - **Otros mods con archivos `.asi`:** basta un `dinput8.dll` para todos. Usa el de esta descarga.
 - **Un menú se ve mal en pantalla ancha:** `WidescreenMenus=false` en `plugins\AC.Rogue.PatchFix.ini`.
 - **Otra cosa:** [abre un issue](https://github.com/HaDezOG/Assassins-Creed-Rogue-Overhaul/issues) con los archivos `.log` de `plugins`.

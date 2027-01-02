@@ -19,7 +19,7 @@ Build the plugins first: the launcher carries them inside. The SHA-256 of each f
 | `AC-Rogue-Compatibility.asi` | Protects the start when Direct3D refuses a picture | `compat.c` |
 | `AC-Rogue-Cheats.asi` | Debug menu, crouching, whistle, hood, clothes | `plugins/gen/` |
 | `AC-Rogue-Menu-Background.asi` | Map, HUD and menus | `plugins/fondo/` |
-| `AC-Rogue-Menu-Pointer.asi` | Pointer of the menus | `puntero.c` |
+| `AC-Rogue-Menu-Pointer.asi` | Pointer of the menus. Withdrawn for now: it is in no package | `puntero.c` |
 | `AC-Rogue-Sharp-Textures.asi` | 16x filtering. Withdrawn for now: it is in no package | `nitidez.c` |
 | `AC-Rogue-Controller.asi` | DualSense and DualShock 4 read directly, buttons and sticks to taste, and a controller that reconnects | `mando.cpp`, `mando/` (until revision 36, `mando.c`) |
 | `AC.Rogue.PatchFix.asi` | Widescreen and frame rate. [PatchFix](https://github.com/playday3008/PatchFix), by PlayDay | `menus-panoramicos.patch` |
